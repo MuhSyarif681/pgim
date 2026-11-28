@@ -1,9 +1,9 @@
 using System;
 using System.Collections;
-using System.Text;
 using TheSending.Core;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.TextCore.Text;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -14,28 +14,64 @@ namespace TheSending.Runtime
     {
         const int MaksPilihan = PemeriksaDialog.MaksPilihan;
 
-        GameObject panel;
-        Text pembicara, teks, terjemahan, pilihan;
+        VisualElement kotak, daftarPilihan;
+        Label pembicara, ucapan, terjemahan, petunjuk;
         JalannyaDialog dialog;
         DataDialog sumber;
         Action saatSelesai;
         int frameMulai;
+        string teksPenuh = "";
+        float waktuKetik;
+        bool terjemahanTampil;
 
         public bool Terbuka => dialog != null;
 
         void Awake()
         {
-            var akar = UiPabrik.BuatCanvas("Dialog", 20).transform;
-            akar.SetParent(transform, false);
-            var latar = UiPabrik.BuatPanel(akar, "Latar", new Color(0.03f, 0.03f, 0.04f, 0.88f), new Vector2(0.1f, 0.03f), new Vector2(0.9f, 0.33f));
-            panel = latar.gameObject;
-            pembicara = UiPabrik.BuatTeks(latar.transform, "Pembicara", 30, TextAnchor.UpperLeft, new Vector2(0.03f, 0.78f), new Vector2(0.97f, 0.95f));
-            teks = UiPabrik.BuatTeks(latar.transform, "Teks", 30, TextAnchor.UpperLeft, new Vector2(0.03f, 0.45f), new Vector2(0.97f, 0.78f));
-            terjemahan = UiPabrik.BuatTeks(latar.transform, "Terjemahan", 24, TextAnchor.UpperLeft, new Vector2(0.03f, 0.3f), new Vector2(0.97f, 0.45f));
-            terjemahan.fontStyle = FontStyle.Italic;
-            pilihan = UiPabrik.BuatTeks(latar.transform, "Pilihan", 26, TextAnchor.UpperLeft, new Vector2(0.05f, 0.03f), new Vector2(0.97f, 0.3f));
-            panel.SetActive(false);
+            var akar = UiTk.BuatDokumen(transform, "Dialog", 20);
+            kotak = UiTk.Kotak(akar);
+            kotak.pickingMode = PickingMode.Ignore;
+            kotak.style.position = Position.Absolute;
+            kotak.style.left = kotak.style.right = Length.Percent(8);
+            kotak.style.bottom = Length.Percent(4);
+            kotak.style.maxHeight = Length.Percent(40);
+            kotak.style.backgroundColor = new Color(0.04f, 0.035f, 0.03f, 0.95f);
+            kotak.style.borderTopWidth = 4;
+            kotak.style.borderTopColor = (Color)new Color32(0x7B, 0x5B, 0x3A, 255);
+            kotak.style.borderLeftWidth = kotak.style.borderRightWidth = kotak.style.borderBottomWidth = 2;
+            kotak.style.borderLeftColor = kotak.style.borderRightColor = kotak.style.borderBottomColor = (Color)new Color32(0x3A, 0x2C, 0x1E, 255);
+            kotak.style.paddingLeft = kotak.style.paddingRight = 44;
+            kotak.style.paddingTop = 40;
+            kotak.style.paddingBottom = 28;
+
+            pembicara = UiTk.Teks(kotak, "", "kertas-sobek");
+            pembicara.style.position = Position.Absolute;
+            pembicara.style.left = 36;
+            pembicara.style.top = -24;
+
+            var gulir = UiTk.Gulir(kotak);
+            gulir.style.flexShrink = 1;
+            ucapan = UiTk.Teks(gulir, "", "teks");
+            ucapan.style.fontSize = 30;
+            terjemahan = UiTk.Teks(gulir, "", "teks");
+            terjemahan.style.fontSize = 24;
+            terjemahan.style.unityFontStyleAndWeight = FontStyle.Italic;
+            terjemahan.style.opacity = 0.7f;
+            terjemahan.style.marginTop = 6;
+            daftarPilihan = UiTk.Kotak(gulir);
+            daftarPilihan.style.marginTop = 14;
+
+            petunjuk = UiTk.Teks(kotak, "[E] lanjut ▸", "kedip");
+            petunjuk.style.alignSelf = Align.FlexEnd;
+            petunjuk.style.fontSize = 22;
+            var syne = Resources.Load<FontAsset>("Font_SyneMono");
+            if (syne != null) petunjuk.style.unityFontDefinition = FontDefinition.FromSDFFont(syne);
+            foreach (var e in new VisualElement[] { pembicara, ucapan, terjemahan, daftarPilihan, petunjuk }) e.pickingMode = PickingMode.Ignore;
+            Tampilkan(false);
         }
+
+        // Jangan menonaktifkan GameObject UIDocument (UI-nya hilang saat diaktifkan lagi): sembunyikan lewat display.
+        void Tampilkan(bool ya) => kotak.style.display = ya ? DisplayStyle.Flex : DisplayStyle.None;
 
         // Panel dimatikan atau dihancurkan saat dialog terbuka (misalnya ganti scene): lepaskan jeda tanpa memanggil callback.
         void OnDisable()
@@ -43,7 +79,7 @@ namespace TheSending.Runtime
             if (!Terbuka) return;
             dialog = null;
             saatSelesai = null;
-            if (panel != null) panel.SetActive(false);
+            if (kotak != null) Tampilkan(false);
             if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
         }
 
@@ -69,7 +105,7 @@ namespace TheSending.Runtime
             }
             frameMulai = Time.frameCount;   // tombol E yang membuka dialog tidak ikut melanjutkannya
             gm.Jeda(true);
-            panel.SetActive(true);
+            Tampilkan(true);
             Gambar();
             return true;
         }
@@ -94,12 +130,19 @@ namespace TheSending.Runtime
                     {
                         if (!k.PilihanAngka[i].WasPressedThisFrame()) continue;
                         dialog.Pilih(i);
-                        break;
+                        Maju();
+                        return;
                     }
                 }
                 else if (k.Interaksi.WasPressedThisFrame() || k.Klik.WasPressedThisFrame())
                 {
-                    dialog.Lanjut();
+                    if (!EfekKetik.Selesai(waktuKetik, teksPenuh.Length)) waktuKetik = SelesaiKetik();
+                    else
+                    {
+                        dialog.Lanjut();
+                        Maju();
+                        return;
+                    }
                 }
             }
             catch (Exception e) when (e is FormatException || e is ArgumentException || e is InvalidOperationException)
@@ -107,33 +150,71 @@ namespace TheSending.Runtime
                 Gagal(e);
                 return;
             }
+            Ketik();
+        }
 
+        float SelesaiKetik() => teksPenuh.Length / EfekKetik.HurufPerDetik + 1f;
+
+        void Maju()
+        {
             if (dialog.Selesai) Tutup();
             else Gambar();
+        }
+
+        void Ketik()
+        {
+            waktuKetik += Time.unscaledDeltaTime;
+            ucapan.text = teksPenuh.Substring(0, EfekKetik.HurufTampil(waktuKetik, teksPenuh.Length));
+            bool selesai = EfekKetik.Selesai(waktuKetik, teksPenuh.Length);
+            if (selesai != terjemahanTampil) AturSelesai(selesai);
+        }
+
+        // Terjemahan dan petunjuk baru tampil setelah ucapan selesai diketik; petunjuk tidak ada di baris pilihan.
+        void AturSelesai(bool selesai)
+        {
+            terjemahanTampil = selesai;
+            terjemahan.style.display = selesai && terjemahan.text != "" ? DisplayStyle.Flex : DisplayStyle.None;
+            petunjuk.style.display = selesai && !dialog.MenungguPilihan ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         void Gambar()
         {
             var b = dialog.Sekarang;
             pembicara.text = b.Pembicara;
-            teks.text = b.Teks;
+            pembicara.style.display = string.IsNullOrEmpty(b.Pembicara) ? DisplayStyle.None : DisplayStyle.Flex;
+            teksPenuh = b.Teks ?? "";
             terjemahan.text = string.IsNullOrEmpty(b.Terjemahan) ? "" : $"({b.Terjemahan})";
-            if (!dialog.MenungguPilihan)
+            daftarPilihan.Clear();
+            // Baris pilihan: ucapan langsung penuh, pilihan langsung tampil.
+            waktuKetik = dialog.MenungguPilihan ? SelesaiKetik() : 0f;
+            if (dialog.MenungguPilihan)
             {
-                pilihan.text = "[E] Lanjut";
-                return;
+                if (b.Pilihan.Length > MaksPilihan)
+                    Debug.LogWarning($"Dialog '{sumber.name}' baris {dialog.Indeks}: {b.Pilihan.Length} pilihan, hanya {MaksPilihan} yang tampil.", sumber);
+                var syne = Resources.Load<FontAsset>("Font_SyneMono");
+                for (int i = 0; i < b.Pilihan.Length && i < MaksPilihan; i++)
+                {
+                    var baris = UiTk.Kotak(daftarPilihan);
+                    baris.style.flexDirection = FlexDirection.Row;
+                    baris.style.marginBottom = 6;
+                    baris.pickingMode = PickingMode.Ignore;
+                    var no = UiTk.Teks(baris, $"{i + 1}.", "teks");
+                    no.style.color = (Color)new Color32(0xE2, 0xA0, 0x8F, 255);
+                    no.style.marginRight = 12;
+                    if (syne != null) no.style.unityFontDefinition = FontDefinition.FromSDFFont(syne);
+                    var isi = UiTk.Teks(baris, b.Pilihan[i].Teks, "teks");
+                    isi.style.flexShrink = 1;
+                    no.pickingMode = isi.pickingMode = PickingMode.Ignore;
+                }
             }
-            if (b.Pilihan.Length > MaksPilihan)
-                Debug.LogWarning($"Dialog '{sumber.name}' baris {dialog.Indeks}: {b.Pilihan.Length} pilihan, hanya {MaksPilihan} yang tampil.", sumber);
-            var sb = new StringBuilder();
-            for (int i = 0; i < b.Pilihan.Length && i < MaksPilihan; i++) sb.AppendLine($"{i + 1}. {b.Pilihan[i].Teks}");
-            pilihan.text = sb.ToString();
+            terjemahanTampil = !EfekKetik.Selesai(waktuKetik, teksPenuh.Length);   // paksa AturSelesai di Ketik
+            Ketik();
         }
 
         void Tutup()
         {
             dialog = null;
-            panel.SetActive(false);
+            Tampilkan(false);
             GameManager.Instance.Jeda(false);
             var selesai = saatSelesai;
             saatSelesai = null;
