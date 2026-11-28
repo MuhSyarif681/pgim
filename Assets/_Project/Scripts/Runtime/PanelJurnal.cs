@@ -48,7 +48,8 @@ namespace TheSending.Runtime
 
             var buku = UiTk.Kotak(layar, "kertas");
             buku.style.position = Position.Absolute;
-            buku.style.left = buku.style.right = Length.Percent(6);
+            buku.style.left = Length.Percent(6);
+            buku.style.right = 230; // ruang kolom pembatas (label ~190 px + geser 8 px) agar tidak keluar layar
             buku.style.top = Length.Percent(7);
             buku.style.bottom = Length.Percent(9);
             buku.style.flexDirection = FlexDirection.Row;
@@ -77,10 +78,12 @@ namespace TheSending.Runtime
             nomorKanan.style.color = Karat;
             judulKanan = UiTk.Teks(kanan, "");
             Isi(judulKanan, 30, Tinta);
+            judulKanan.enableRichText = false;
             judulKanan.style.marginBottom = 14;
             gulirKanan = Gulir(kanan);
             isiKanan = UiTk.Teks(gulirKanan, "");
             Isi(isiKanan, 24, Tinta);
+            isiKanan.enableRichText = false;
 
             // Pembatas di tepi kanan buku.
             var kolom = UiTk.Kotak(buku);
@@ -302,6 +305,7 @@ namespace TheSending.Runtime
             var j = UiTk.Teks(kotak, b.Judul, b.Tangan ? new[] { "tangan" } : new string[0]);
             Isi(j, 24, Tinta);
             j.style.flexShrink = 1;
+            j.enableRichText = false;
             j.style.flexGrow = 1;
             if (b.Pudar) kotak.style.opacity = 0.35f;
             else
