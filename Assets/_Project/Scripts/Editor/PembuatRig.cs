@@ -94,7 +94,7 @@ namespace TheSending.EditorTools
             var pengaturan = ui.AddComponent<PanelPengaturan>();
             Set(ui.AddComponent<MenuJeda>(), "pengaturan", pengaturan);
             Set(ui.AddComponent<AlatUji>(), "hud", hud);
-            ui.AddComponent<PanelInventaris>();
+            PembuatIkonBarang.Pasang(ui.AddComponent<PanelInventaris>());
             var gembok = ui.AddComponent<PanelGembok>();
             Set(gembok, "hud", hud);
             var adegan = ui.AddComponent<KameraAdegan>();

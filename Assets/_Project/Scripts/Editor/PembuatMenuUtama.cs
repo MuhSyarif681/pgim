@@ -20,6 +20,7 @@ namespace TheSending.EditorTools
             PembuatGayaPsx.Pasang();
             PembuatPengganti.Buat();
             PembuatAsetAsli.Buat();
+            PembuatIkonBarang.Buat();   // sebelum scene dibangun: PembuatRig memasang ikonnya
             PembuatDataFase1.Buat();
             PembuatDataFase2.Buat();
             PembuatDataFase3.Buat();
