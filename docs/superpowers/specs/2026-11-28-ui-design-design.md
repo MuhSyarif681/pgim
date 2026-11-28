@@ -111,7 +111,7 @@ Palet: kertas `#D9CBA6`, kertas gelap `#CDBB90`, tinta `#2A1D12`, karat `#6B2A1A
 - Migrasi panel demi panel di dalam branch ini; branch digabung ke `main` setelah semua panel selesai. Urutan: kartu, dialog, HUD; lalu Jurnal dan inventaris; lalu menu, Daftar Ending, dan panel puzzle. Jika terlambat, dilaporkan ke tim, tidak dipotong.
 - Zona kuning bar tempo kerekan mulai 75% dari `KecepatanTarikMaks` (tampilan saja; batas jatuh tidak berubah).
 - Baris uji `AlatUji` (angka Kondisi Ibu, F5/F6/F9) tetap ada di editor dan development build untuk daftar cek tim; di build rilis tidak ada angka Kondisi Ibu.
-- Tagline menu "Tujuh malam sebelum weton Ibu" ditulis Claude; tim boleh mengganti atau menghapusnya. Label versi hanya di development build.
+- Tagline menu "Tujuh malam sebelum hari lahir Ibu" ditulis Claude, diganti tim menjadi "Tujuh malam sebelum hari lahir Ibu" (28 Nov). Label versi hanya di development build.
 
 ## 8. Diserahkan ke pembangun
 
