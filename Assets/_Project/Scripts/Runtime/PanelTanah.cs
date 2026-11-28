@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -10,30 +10,67 @@ namespace TheSending.Runtime
     {
         static readonly string[] NamaBaris = { "Warna", "Tekstur", "Bau" };
 
-        GameObject panel;
-        Text judulSampel, kolomKendi, kolomSampel;
+        VisualElement panel;
+        Label judulSampel;
+        readonly Label[] kendiSel = new Label[3], sampelSel = new Label[3];
         Action saatSelesai;
         int frameBuka;
 
-        public bool Terbuka => panel != null && panel.activeSelf;
+        public bool Terbuka => panel != null && panel.style.display == DisplayStyle.Flex;
 
         void Awake()
         {
-            var akar = UiPabrik.BuatCanvas("Tanah", 16).transform;
-            akar.SetParent(transform, false);
-            var latar = UiPabrik.BuatPanel(akar, "Latar", new Color(0.05f, 0.04f, 0.03f, 0.96f), new Vector2(0.15f, 0.2f), new Vector2(0.85f, 0.8f));
-            panel = latar.gameObject;
-            var t = latar.transform;
-            UiPabrik.BuatTeks(t, "Judul", 30, TextAnchor.UpperLeft, new Vector2(0.04f, 0.86f), new Vector2(0.96f, 0.97f)).text = "PERBANDINGAN TANAH";
-            UiPabrik.BuatTeks(t, "Baris", 26, TextAnchor.UpperLeft, new Vector2(0.04f, 0.3f), new Vector2(0.24f, 0.76f)).text =
-                "\n" + string.Join("\n", NamaBaris);
-            UiPabrik.BuatTeks(t, "JudulKendi", 26, TextAnchor.UpperLeft, new Vector2(0.26f, 0.68f), new Vector2(0.6f, 0.76f)).text = "Tanah kendi";
-            judulSampel = UiPabrik.BuatTeks(t, "JudulSampel", 26, TextAnchor.UpperLeft, new Vector2(0.62f, 0.68f), new Vector2(0.96f, 0.76f));
-            kolomKendi = UiPabrik.BuatTeks(t, "Kendi", 26, TextAnchor.UpperLeft, new Vector2(0.26f, 0.3f), new Vector2(0.6f, 0.68f));
-            kolomSampel = UiPabrik.BuatTeks(t, "Sampel", 26, TextAnchor.UpperLeft, new Vector2(0.62f, 0.3f), new Vector2(0.96f, 0.68f));
-            UiPabrik.BuatTeks(t, "Hasil", 28, TextAnchor.UpperLeft, new Vector2(0.04f, 0.14f), new Vector2(0.96f, 0.26f)).text = "Tidak cocok.";
-            UiPabrik.BuatTeks(t, "Petunjuk", 22, TextAnchor.UpperLeft, new Vector2(0.04f, 0.03f), new Vector2(0.96f, 0.12f)).text = "[E] / [Esc] tutup";
-            panel.SetActive(false);
+            var akar = UiTk.BuatDokumen(transform, "Tanah", 16);
+            panel = UiTk.Kotak(akar);
+            panel.style.position = Position.Absolute;
+            panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = 0;
+            panel.style.backgroundColor = new Color(0f, 0f, 0f, 0.67f);
+            panel.style.alignItems = Align.Center;
+            panel.style.justifyContent = Justify.Center;
+            var kertas = UiTk.Kotak(panel, "kertas");
+            kertas.style.width = 1200;
+            kertas.style.paddingLeft = kertas.style.paddingRight = 48;
+            var judul = UiTk.Teks(kertas, "Perbandingan Tanah", "judul-besar");
+            judul.style.fontSize = 46;
+            judul.style.marginBottom = 24;
+
+            var tabel = UiTk.Kotak(kertas);
+            Baris(tabel, "", "Tanah kendi", null, true);
+            judulSampel = (Label)tabel[0][2];
+            for (int i = 0; i < NamaBaris.Length; i++)
+            {
+                var b = Baris(tabel, NamaBaris[i], "", null, false);
+                kendiSel[i] = (Label)b[1];
+                sampelSel[i] = (Label)b[2];
+            }
+            var hasil = UiTk.Teks(kertas, "Tidak cocok.", "cap", "cap-bukti");
+            hasil.style.fontSize = 40;
+            hasil.style.alignSelf = Align.FlexStart;
+            hasil.style.marginTop = 24;
+            hasil.style.unityFontStyleAndWeight = FontStyle.Italic;
+            hasil.style.color = (Color)new Color32(0x8A, 0x1A, 0x12, 255);
+            var petunjuk = UiTk.Teks(kertas, "[E] / [Esc] tutup");
+            petunjuk.style.fontSize = 22;
+            petunjuk.style.marginTop = 16;
+            panel.style.display = DisplayStyle.None;
+        }
+
+        static VisualElement Baris(VisualElement induk, string nama, string kendi, string sampel, bool kepala)
+        {
+            var b = UiTk.Kotak(induk);
+            b.style.flexDirection = FlexDirection.Row;
+            b.style.paddingTop = b.style.paddingBottom = 10;
+            b.style.borderBottomWidth = 1;
+            b.style.borderBottomColor = (Color)new Color32(0x7B, 0x5B, 0x3A, 255);
+            for (int i = 0; i < 3; i++)
+            {
+                var l = UiTk.Teks(b, i == 0 ? nama : i == 1 ? kendi : "", kepala ? "tangan" : "teks");
+                l.style.flexBasis = 0;
+                l.style.flexGrow = i == 0 ? 0.6f : 1;
+                l.style.whiteSpace = WhiteSpace.Normal;
+                l.style.color = (Color)new Color32(0x2A, 0x1D, 0x12, 255);
+            }
+            return b;
         }
 
         public void Buka(int sampel, string[] kendi, string[] sampelTeks, Action selesai)
@@ -43,9 +80,12 @@ namespace TheSending.Runtime
             saatSelesai = selesai;
             frameBuka = Time.frameCount;   // tombol E yang membuka panel tidak ikut terbaca
             judulSampel.text = $"Sampel {sampel + 1}";
-            kolomKendi.text = "\n" + string.Join("\n", kendi);
-            kolomSampel.text = "\n" + string.Join("\n", sampelTeks);
-            panel.SetActive(true);
+            for (int i = 0; i < 3; i++)
+            {
+                kendiSel[i].text = i < kendi.Length ? kendi[i] : "";
+                sampelSel[i].text = i < sampelTeks.Length ? sampelTeks[i] : "";
+            }
+            panel.style.display = DisplayStyle.Flex;
             gm.Jeda(true);
         }
 
@@ -62,7 +102,7 @@ namespace TheSending.Runtime
         void Tutup()
         {
             if (!Terbuka) return;
-            panel.SetActive(false);
+            panel.style.display = DisplayStyle.None;
             if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
             var selesai = saatSelesai;
             saatSelesai = null;

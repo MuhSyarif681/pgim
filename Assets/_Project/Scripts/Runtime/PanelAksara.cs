@@ -2,7 +2,7 @@ using System;
 using System.Text;
 using TheSending.Core;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -12,8 +12,7 @@ namespace TheSending.Runtime
     // siku dan tabel sebagai teks, supaya alur tetap bisa diuji.
     public class PanelAksara : MonoBehaviour
     {
-        static readonly Color WarnaTanda = new Color(0.353f, 0.102f, 0.071f, 1f);   // karat #5A1A12
-        static readonly Color WarnaKotak = new Color(0.12f, 0.1f, 0.08f, 1f);
+        static readonly Color Tinta = new Color32(0x2A, 0x1D, 0x12, 255), Darah = new Color32(0x8A, 0x1A, 0x12, 255), Kayu = new Color32(0x7B, 0x5B, 0x3A, 255);
         const string Petunjuk = "[1-4] pilih bacaan aksara yang ditandai     [Esc] tutup";
         const string TabelPengganti =
             "ha  na  ca  ra  ka\nda  ta  sa  wa  la\npa  dha  ja  ya  nya\nma  ga  ba  tha  nga\n\n" +
@@ -22,63 +21,106 @@ namespace TheSending.Runtime
         [SerializeField] Texture2D tabel;
         [SerializeField] Texture2D[] gambarSuku = new Texture2D[0];   // urutan BacaanAksara.Kata, 9 gambar
 
-        GameObject panel;
-        Image[] bingkai;
-        Text[] bacaanSuku;
-        Text pilihan, pesan;
+        VisualElement panel;
+        VisualElement[] bingkai;
+        Label[] bacaanSuku;
+        Label pilihan, pesan;
         readonly BacaanAksara bacaan = new BacaanAksara();
         string[] pilihanSekarang = new string[0];
         Action saatSelesai;
         int frameBuka;
 
-        public bool Terbuka => panel != null && panel.activeSelf;
+        public bool Terbuka => panel != null && panel.style.display == DisplayStyle.Flex;
+
+        static void Garis(VisualElement e, float tebal, Color warna)
+        {
+            e.style.borderTopWidth = e.style.borderBottomWidth = e.style.borderLeftWidth = e.style.borderRightWidth = tebal;
+            e.style.borderTopColor = e.style.borderBottomColor = e.style.borderLeftColor = e.style.borderRightColor = warna;
+        }
 
         void Awake()
         {
-            var akar = UiPabrik.BuatCanvas("Aksara", 16).transform;
-            akar.SetParent(transform, false);
-            var latar = UiPabrik.BuatPanel(akar, "Latar", new Color(0.05f, 0.04f, 0.03f, 0.96f), new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.92f));
-            panel = latar.gameObject;
-            UiPabrik.BuatTeks(latar.transform, "Judul", 30, TextAnchor.UpperLeft, new Vector2(0.03f, 0.9f), new Vector2(0.55f, 0.98f)).text =
-                "TULISAN DI BONEKA";
+            var akar = UiTk.BuatDokumen(transform, "Aksara", 16);
+            panel = UiTk.Kotak(akar);
+            panel.style.position = Position.Absolute;
+            panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = 0;
+            panel.style.backgroundColor = new Color(0f, 0f, 0f, 0.67f);
+            panel.style.alignItems = Align.Center;
+            panel.style.justifyContent = Justify.Center;
+            var kertas = UiTk.Kotak(panel, "kertas");
+            kertas.style.width = 1700;
+            var judul = UiTk.Teks(kertas, "Tulisan di Boneka", "judul-besar");
+            judul.style.fontSize = 46;
+            judul.style.marginBottom = 20;
 
-            var min = new Vector2(0.58f, 0.04f);
-            var maks = new Vector2(0.97f, 0.96f);
-            if (tabel != null) Gambar(latar.transform, "Tabel", tabel, min, maks);
-            else UiPabrik.BuatTeks(latar.transform, "TabelPengganti", 26, TextAnchor.UpperLeft, min, maks).text = TabelPengganti;
+            var isi = UiTk.Kotak(kertas);
+            isi.style.flexDirection = FlexDirection.Row;
+            var kiri = UiTk.Kotak(isi);
+            kiri.style.flexGrow = 1;
+            kiri.style.flexBasis = 0;
+            var kanan = UiTk.Kotak(isi);
+            kanan.style.width = 520;
+            kanan.style.marginLeft = 32;
+            if (tabel != null)
+            {
+                var g = UiTk.Kotak(kanan);
+                g.style.height = 560;
+                Warnai(g, tabel);
+            }
+            else UiTk.Teks(kanan, TabelPengganti).style.whiteSpace = WhiteSpace.Normal;
 
-            bingkai = new Image[BacaanAksara.JumlahSuku];
-            bacaanSuku = new Text[BacaanAksara.JumlahSuku];
+            bingkai = new VisualElement[BacaanAksara.JumlahSuku];
+            bacaanSuku = new Label[BacaanAksara.JumlahSuku];
             int i = 0;
             for (int k = 0; k < BacaanAksara.Kata.Length; k++)
+            {
+                var baris = UiTk.Kotak(kiri);
+                baris.style.flexDirection = FlexDirection.Row;
+                baris.style.marginBottom = 16;
                 for (int n = 0; n < BacaanAksara.Kata[k].Length; n++, i++)
-                    Suku(latar.transform, i, k, n, BacaanAksara.Kata[k][n]);
+                    Suku(baris, i, BacaanAksara.Kata[k][n]);
+            }
 
-            pilihan = UiPabrik.BuatTeks(latar.transform, "Pilihan", 30, TextAnchor.UpperLeft, new Vector2(0.03f, 0.14f), new Vector2(0.55f, 0.34f));
-            pesan = UiPabrik.BuatTeks(latar.transform, "Pesan", 24, TextAnchor.UpperLeft, new Vector2(0.03f, 0.03f), new Vector2(0.55f, 0.13f));
-            panel.SetActive(false);
+            pilihan = UiTk.Teks(kiri, "");
+            pilihan.style.whiteSpace = WhiteSpace.Normal;
+            pilihan.style.fontSize = 30;
+            pilihan.style.paddingTop = pilihan.style.paddingBottom = pilihan.style.paddingLeft = pilihan.style.paddingRight = 14;
+            Garis(pilihan, 2, Kayu);
+            pesan = UiTk.Teks(kiri, "");
+            pesan.style.whiteSpace = WhiteSpace.Normal;
+            pesan.style.fontSize = 24;
+            pesan.style.marginTop = 12;
+            panel.style.display = DisplayStyle.None;
+        }
+
+        // Gambar aksara berwarna putih: diwarnai tinta supaya terbaca di kertas.
+        static void Warnai(VisualElement e, Texture2D tekstur)
+        {
+            e.style.backgroundImage = new StyleBackground(tekstur);
+            e.style.unityBackgroundImageTintColor = Tinta;
+            e.style.unityBackgroundScaleMode = ScaleMode.ScaleToFit;
         }
 
         // Kata pertama di baris atas, kata kedua di baris bawah. Kotak berisi gambar aksara; bacaannya tampil di bawah kotak.
-        void Suku(Transform induk, int i, int kata, int n, string suku)
+        void Suku(VisualElement baris, int i, string suku)
         {
-            float x = 0.03f + n * 0.088f, atas = kata == 0 ? 0.86f : 0.6f;
-            bingkai[i] = UiPabrik.BuatPanel(induk, "Suku " + i, WarnaKotak, new Vector2(x, atas - 0.16f), new Vector2(x + 0.08f, atas));
-            if (i < gambarSuku.Length && gambarSuku[i] != null)
-                Gambar(bingkai[i].transform, "Aksara", gambarSuku[i], new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.95f));
+            var kolom = UiTk.Kotak(baris);
+            kolom.style.width = 110;
+            kolom.style.marginRight = 14;
+            bingkai[i] = UiTk.Kotak(kolom);
+            bingkai[i].style.height = 130;
+            bingkai[i].style.justifyContent = Justify.Center;
+            if (i < gambarSuku.Length && gambarSuku[i] != null) Warnai(bingkai[i], gambarSuku[i]);
             else
-                UiPabrik.BuatTeks(bingkai[i].transform, "Pengganti", 28, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one).text = $"[{suku}]";
-            bacaanSuku[i] = UiPabrik.BuatTeks(induk, "Bacaan " + i, 26, TextAnchor.UpperCenter, new Vector2(x, atas - 0.22f), new Vector2(x + 0.08f, atas - 0.16f));
-        }
-
-        static void Gambar(Transform induk, string nama, Texture tekstur, Vector2 min, Vector2 maks)
-        {
-            var go = new GameObject(nama, typeof(RectTransform), typeof(RawImage));
-            go.transform.SetParent(induk, false);
-            UiPabrik.Isi((RectTransform)go.transform, min, maks);
-            var g = go.GetComponent<RawImage>();
-            g.texture = tekstur;
-            g.raycastTarget = false;
+            {
+                var l = UiTk.Teks(bingkai[i], $"[{suku}]");
+                l.style.unityTextAlign = TextAnchor.MiddleCenter;
+                l.style.color = Tinta;
+            }
+            bacaanSuku[i] = UiTk.Teks(kolom, "", "tangan");
+            bacaanSuku[i].style.unityTextAlign = TextAnchor.MiddleCenter;
+            bacaanSuku[i].style.color = Darah;
+            bacaanSuku[i].style.minHeight = 40;
         }
 
         public void Buka(Action selesai)
@@ -88,7 +130,7 @@ namespace TheSending.Runtime
             saatSelesai = selesai;
             frameBuka = Time.frameCount;   // tombol E yang membuka panel tidak ikut terbaca
             pesan.text = Petunjuk;
-            panel.SetActive(true);
+            panel.style.display = DisplayStyle.Flex;
             gm.Jeda(true);
             Perbarui();
         }
@@ -134,7 +176,7 @@ namespace TheSending.Runtime
             foreach (var kata in BacaanAksara.Kata)
                 foreach (var suku in kata)
                 {
-                    bingkai[i].color = i == bacaan.Terbaca ? WarnaTanda : WarnaKotak;
+                    Garis(bingkai[i], 3, i == bacaan.Terbaca ? Darah : new Color(0.48f, 0.36f, 0.23f, 0.35f));
                     bacaanSuku[i].text = i < bacaan.Terbaca ? suku : "";
                     i++;
                 }
@@ -156,7 +198,7 @@ namespace TheSending.Runtime
         void Tutup()
         {
             if (!Terbuka) return;
-            panel.SetActive(false);
+            panel.style.display = DisplayStyle.None;
             if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
         }
     }

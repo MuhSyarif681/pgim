@@ -1,7 +1,7 @@
 using TheSending.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -13,23 +13,50 @@ namespace TheSending.Runtime
 
         [SerializeField] Hud hud;
 
-        GameObject panel;
-        Text angka, petunjuk;
+        VisualElement panel;
+        readonly Label[] roda = new Label[JumlahAngka];
+        Label petunjuk;
         string kode = "";
 
-        public bool Terbuka => panel != null && panel.activeSelf;
+        public bool Terbuka => panel != null && panel.style.display == DisplayStyle.Flex;
 
         void Awake()
         {
-            var akar = UiPabrik.BuatCanvas("Gembok", 16).transform;
-            akar.SetParent(transform, false);
-            var latar = UiPabrik.BuatPanel(akar, "Latar", new Color(0.05f, 0.04f, 0.03f, 0.95f), new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.7f));
-            panel = latar.gameObject;
-            UiPabrik.BuatTeks(latar.transform, "Judul", 32, TextAnchor.MiddleCenter, new Vector2(0.05f, 0.75f), new Vector2(0.95f, 0.95f)).text =
-                "GEMBOK LEMARI BAPAK";
-            angka = UiPabrik.BuatTeks(latar.transform, "Angka", 110, TextAnchor.MiddleCenter, new Vector2(0.05f, 0.3f), new Vector2(0.95f, 0.75f));
-            petunjuk = UiPabrik.BuatTeks(latar.transform, "Petunjuk", 24, TextAnchor.MiddleCenter, new Vector2(0.05f, 0.05f), new Vector2(0.95f, 0.28f));
-            panel.SetActive(false);
+            var akar = UiTk.BuatDokumen(transform, "Gembok", 16);
+            panel = UiTk.Kotak(akar);
+            panel.style.position = Position.Absolute;
+            panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = 0;
+            panel.style.backgroundColor = new Color(0f, 0f, 0f, 0.67f);
+            panel.style.alignItems = Align.Center;
+            panel.style.justifyContent = Justify.Center;
+            var kertas = UiTk.Kotak(panel, "kertas");
+            kertas.style.width = 900;
+            kertas.style.alignItems = Align.Center;
+            var judul = UiTk.Teks(kertas, "Gembok Lemari Bapak", "judul-besar");
+            judul.style.fontSize = 46;
+            var baris = UiTk.Kotak(kertas);
+            baris.style.flexDirection = FlexDirection.Row;
+            baris.style.marginTop = baris.style.marginBottom = 36;
+            for (int i = 0; i < JumlahAngka; i++)
+            {
+                var r = UiTk.Teks(baris, "_");
+                r.style.width = 130;
+                r.style.height = 190;
+                r.style.marginLeft = r.style.marginRight = 12;
+                r.style.unityTextAlign = TextAnchor.MiddleCenter;
+                r.style.fontSize = 110;
+                r.style.color = (Color)new Color32(0xE6, 0xE0, 0xD1, 255);
+                r.style.backgroundColor = (Color)new Color32(0x3B, 0x27, 0x16, 255);   // satu warna, tanpa gradasi
+                r.style.borderTopWidth = r.style.borderBottomWidth = r.style.borderLeftWidth = r.style.borderRightWidth = 4;
+                var syne = Resources.Load<UnityEngine.TextCore.Text.FontAsset>("Font_SyneMono");
+                if (syne != null) r.style.unityFontDefinition = FontDefinition.FromSDFFont(syne);
+                roda[i] = r;
+            }
+            petunjuk = UiTk.Teks(kertas, "");
+            petunjuk.style.whiteSpace = WhiteSpace.Normal;
+            petunjuk.style.unityTextAlign = TextAnchor.MiddleCenter;
+            petunjuk.style.fontSize = 24;
+            panel.style.display = DisplayStyle.None;
         }
 
         public void Buka()
@@ -38,7 +65,7 @@ namespace TheSending.Runtime
             if (Terbuka || gm == null || gm.Dijeda) return;
             kode = "";
             petunjuk.text = Petunjuk;
-            panel.SetActive(true);
+            panel.style.display = DisplayStyle.Flex;
             gm.Jeda(true);
             Gambar();
         }
@@ -84,10 +111,18 @@ namespace TheSending.Runtime
         void Tutup()
         {
             if (!Terbuka) return;
-            panel.SetActive(false);
+            panel.style.display = DisplayStyle.None;
             if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
         }
 
-        void Gambar() => angka.text = kode.PadRight(JumlahAngka, '_');
+        void Gambar()
+        {
+            for (int i = 0; i < JumlahAngka; i++)
+            {
+                roda[i].text = i < kode.Length ? kode[i].ToString() : "_";
+                var w = i == kode.Length ? (Color)new Color32(0x8A, 0x1A, 0x12, 255) : (Color)new Color32(0x1C, 0x12, 0x0A, 255);
+                roda[i].style.borderTopColor = roda[i].style.borderBottomColor = roda[i].style.borderLeftColor = roda[i].style.borderRightColor = w;
+            }
+        }
     }
 }
