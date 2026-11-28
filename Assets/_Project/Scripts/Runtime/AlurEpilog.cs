@@ -63,8 +63,11 @@ namespace TheSending.Runtime
 
         IEnumerator Putar(GameManager gm)
         {
+            var ending = gm.State.Ending;
+            PenyimpanEnding.Catat(ending);
+            bool sudahDitangkap = false;
             if (musik != null) musik.Putar();
-            foreach (var b in Daftar(gm.State.Ending))
+            foreach (var b in Daftar(ending))
             {
                 Siapkan(b);
                 var director = b.timeline != null ? b.timeline.GetComponent<PlayableDirector>() : null;
@@ -72,6 +75,12 @@ namespace TheSending.Runtime
                 // Kartu memudar keluar ke set (atau ke latar hitam bila tanpa set).
                 if (!string.IsNullOrEmpty(b.judul) || !string.IsNullOrEmpty(b.teks)) yield return kartu.Tampilkan(b.judul, b.teks, b.detik);
                 else yield return kartu.DariHitam();
+                // Gambar Daftar Ending: bidikan pertama yang punya set, begitu kartunya selesai.
+                if (!sudahDitangkap && b.set != null)
+                {
+                    sudahDitangkap = true;
+                    TangkapGambar(ending);
+                }
                 if (b.timeline != null)
                 {
                     yield return b.timeline.PutarDanTunggu();
@@ -87,6 +96,33 @@ namespace TheSending.Runtime
             gm.HapusSave();
             gm.MulaiBaru();
             gm.MuatScene(GameManager.SceneMenuUtama);
+        }
+
+        void TangkapGambar(Ending e)
+        {
+            var rt = new RenderTexture(480, 270, 24);
+            var tex = new Texture2D(480, 270, TextureFormat.RGB24, false);
+            var lama = RenderTexture.active;
+            try
+            {
+                kamera.targetTexture = rt;
+                kamera.Render();
+                RenderTexture.active = rt;
+                tex.ReadPixels(new Rect(0, 0, 480, 270), 0, 0);
+                tex.Apply();
+                System.IO.File.WriteAllBytes(PenyimpanEnding.JalurGambar(e), tex.EncodeToPNG());
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"Gambar ending tidak tersimpan: {ex.Message}");
+            }
+            finally
+            {
+                kamera.targetTexture = null;
+                RenderTexture.active = lama;
+                Destroy(rt);
+                Destroy(tex);
+            }
         }
 
         // Hanya set bidikan ini yang menyala; cahaya pagi atau malam. Tanpa set: latar hitam (kartu memudar tanpa terlihat).
