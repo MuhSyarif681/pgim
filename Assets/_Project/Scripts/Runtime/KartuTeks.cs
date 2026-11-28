@@ -179,8 +179,7 @@ namespace TheSending.Runtime
         public IEnumerator KeHitam()
         {
             while (Tampil) yield return null;
-            judul.text = "";
-            isi.text = "";
+            AturIsi("", "");
             yield return Pudar(latar.style.opacity.value, 1f);
         }
 

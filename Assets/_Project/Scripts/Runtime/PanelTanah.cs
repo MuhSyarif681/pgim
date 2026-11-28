@@ -43,7 +43,7 @@ namespace TheSending.Runtime
                 kendiSel[i] = (Label)b[1];
                 sampelSel[i] = (Label)b[2];
             }
-            var hasil = UiTk.Teks(kertas, "Tidak cocok.", "cap", "cap-bukti");
+            var hasil = UiTk.Teks(kertas, "Tidak cocok.", "cap", "cap-terbantah");
             hasil.style.fontSize = 40;
             hasil.style.alignSelf = Align.FlexStart;
             hasil.style.marginTop = 24;

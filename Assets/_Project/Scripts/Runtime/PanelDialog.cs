@@ -61,7 +61,7 @@ namespace TheSending.Runtime
             daftarPilihan = UiTk.Kotak(gulir);
             daftarPilihan.style.marginTop = 14;
 
-            petunjuk = UiTk.Teks(kotak, "[E] lanjut ▸", "kedip");
+            petunjuk = UiTk.Teks(kotak, "[E] lanjut >", "kedip");
             petunjuk.style.alignSelf = Align.FlexEnd;
             petunjuk.style.fontSize = 22;
             var syne = Resources.Load<FontAsset>("Font_SyneMono");
@@ -206,6 +206,8 @@ namespace TheSending.Runtime
                     isi.style.flexShrink = 1;
                     no.pickingMode = isi.pickingMode = PickingMode.Ignore;
                 }
+                var gl = daftarPilihan.GetFirstAncestorOfType<ScrollView>();
+                if (gl != null) gl.schedule.Execute(() => gl.ScrollTo(daftarPilihan));
             }
             terjemahanTampil = !EfekKetik.Selesai(waktuKetik, teksPenuh.Length);   // paksa AturSelesai di Ketik
             Ketik();

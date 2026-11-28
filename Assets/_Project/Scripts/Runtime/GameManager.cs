@@ -29,6 +29,8 @@ namespace TheSending.Runtime
         public bool PeringatanSudahTampil { get; set; }
         // Diisi KameraAdegan: selama adegan berskrip kursor tetap terkunci walaupun gim dijeda.
         public bool Sinematik { get; set; }
+        // Panel yang butuh mouse saat adegan (sidang): kursor bebas walau Sinematik. Dilepas panelnya sendiri.
+        public bool KursorBebas { get; set; }
 
         // Diteruskan dari GameState aktif. UI berlangganan di sini, bukan ke GameState,
         // karena GameState diganti setiap kali save dimuat.
@@ -80,7 +82,7 @@ namespace TheSending.Runtime
         void Update()
         {
             if (Instance != this) return;
-            bool kunci = KunciKursor && (!Dijeda || Sinematik);
+            bool kunci = KunciKursor && (!Dijeda || Sinematik) && !KursorBebas;
             Cursor.lockState = kunci ? CursorLockMode.Locked : CursorLockMode.None;
             Cursor.visible = !kunci;
             // Jam hanya maju selama pemain dikendalikan: tidak di menu utama, adegan, dialog, Jurnal, inventaris, atau jeda.
@@ -164,6 +166,7 @@ namespace TheSending.Runtime
                 jumlahJeda = 0;
             }
             Sinematik = false;
+            KursorBebas = false;
             keEpilog = false;
             Time.timeScale = 1f;
         }

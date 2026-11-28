@@ -69,7 +69,8 @@ namespace TheSending.Runtime
 
             panel.style.display = DisplayStyle.Flex;
             gm.Jeda(true);
-            UiTk.Pilih(pertama ?? daftar.Q<Button>());
+            gm.KursorBebas = true;
+            panel.schedule.Execute(() => UiTk.Pilih(pertama ?? daftar.Q<Button>()));
             while (!dijawab) yield return null;
         }
 
@@ -86,7 +87,6 @@ namespace TheSending.Runtime
             var entri = item.IsKatanya ? (jurnal != null ? jurnal.Katanya : null) : (jurnal != null ? jurnal.Bukti : null);
             judulTeks = Judul(entri, item.Indeks);
             isi = entri != null && item.Indeks < entri.Length && entri[item.Indeks] != null ? entri[item.Indeks].Isi : "";
-            if (isi != null && isi.Length > 90) isi = isi.Substring(0, 90) + "...";
             bool pudar = false;
             if (!item.IsKatanya) { cap = "BUKTI"; kelas = "cap-bukti"; judulTeks = $"B{item.Indeks + 1} {judulTeks}"; }
             else
@@ -141,7 +141,7 @@ namespace TheSending.Runtime
             panel.style.display = DisplayStyle.None;
             UiTk.Pilih(null);
             dijawab = true;
-            if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
+            if (GameManager.Instance != null) { GameManager.Instance.KursorBebas = false; GameManager.Instance.Jeda(false); }
         }
     }
 }

@@ -63,7 +63,7 @@ Palet: kertas `#D9CBA6`, kertas gelap `#CDBB90`, tinta `#2A1D12`, karat `#6B2A1A
 
 **Dialog (preview 02)**
 - Kotak gelap bergaris kayu di bawah layar, nama pembicara di sobekan kertas.
-- Efek ketik huruf demi huruf (waktu unscaled). E/klik saat mengetik = tampilkan seluruh kalimat; E/klik lagi = lanjut. Terjemahan miring dalam kurung muncul setelah kalimat selesai. Petunjuk "[E] lanjut ▸" berkedip setelah kalimat selesai.
+- Efek ketik huruf demi huruf (waktu unscaled). E/klik saat mengetik = tampilkan seluruh kalimat; E/klik lagi = lanjut. Terjemahan miring dalam kurung muncul setelah kalimat selesai. Petunjuk "[E] lanjut >" berkedip setelah kalimat selesai.
 - Pilihan bernomor 1–4, terpilih ditandai garis merah. Tombol 1–4 tetap.
 
 **Kartu cutscene / pergantian malam (preview 02)**

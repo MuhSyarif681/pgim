@@ -364,7 +364,7 @@ namespace TheSending.Runtime
                 return;
             }
             menu.SetEnabled(false);
-            UiTk.Pilih(null);   // lepas fokus UI Toolkit; panel uGUI memilih tombolnya sendiri
+            UiTk.Pilih(null);   // lepas fokus; PanelPengaturan memilih tombolnya sendiri
             pengaturan.Buka(FokusMenu);
         }
 
