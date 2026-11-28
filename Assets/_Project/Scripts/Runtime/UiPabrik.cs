@@ -115,31 +115,8 @@ namespace TheSending.Runtime
             return tombol;
         }
 
-        // Suara klik lewat grup SFX. AudioSource sementara hidup lewat pergantian scene (tombol yang memuat scene tidak memotong bunyinya).
-        static AudioClip klipKlik;
-        static UnityEngine.Audio.AudioMixerGroup grupKlik;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void BersihkanKlik() { klipKlik = null; grupKlik = null; }
-
-        static void MainkanKlik()
-        {
-            if (klipKlik == null) klipKlik = Resources.Load<AudioClip>("ButtonClick-OldRadio");
-            var klip = klipKlik;
-            if (klip == null) return;
-            var go = new GameObject("KlikTombol");
-            Object.DontDestroyOnLoad(go);
-            var sumber = go.AddComponent<AudioSource>();
-            if (grupKlik == null)
-            {
-                var mixer = Resources.Load<UnityEngine.Audio.AudioMixer>(PenyimpanPengaturan.JalurMixer);
-                var grup = mixer != null ? mixer.FindMatchingGroups("SFX") : null;
-                if (grup != null && grup.Length > 0) grupKlik = grup[0];
-            }
-            sumber.outputAudioMixerGroup = grupKlik;
-            sumber.PlayOneShot(klip);
-            Object.Destroy(go, klip.length + 0.2f);   // timeScale 0: dihapus setelah lanjut, tidak masalah
-        }
+        // Suara klik dipindah ke UiTk (satu sumber selama migrasi ke UI Toolkit).
+        static void MainkanKlik() => UiTk.MainkanKlik();
 
         // Memindahkan pilihan keyboard ke tombol; null melepas pilihan.
         public static void Pilih(Button tombol)

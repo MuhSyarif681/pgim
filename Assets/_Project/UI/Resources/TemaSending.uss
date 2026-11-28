@@ -1,0 +1,202 @@
+/* Tema "Buku Bapak": kertas tua, tinta, tulisan tangan, merah darah.
+   Ukuran px pada acuan 1920x1080 (PanelSending, match 0.5). Font = FontAsset SDF dari menu The Sending > Buat Tema UI. */
+
+:root, .tema-sending {
+    --kertas: #D9CBA6;
+    --kertas-gelap: #CDBB90;
+    --tinta: #2A1D12;
+    --karat: #6B2A1A;
+    --darah: #8A1A12;
+    --kayu: #7B5B3A;
+    --teks-terang: #E6E0D1;
+    --teks-redup: #CDBF9F;
+    --outline-judul: #6E1010;
+    --roda: #3B2716;
+    --napas: #6D86A8;
+    --bayang: rgba(0, 0, 0, 0.55);
+
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_Playfair.asset");
+    font-size: 28px;
+    color: var(--teks-terang);
+}
+
+/* ---- Huruf ---- */
+.judul-besar {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_SyneMono.asset");
+    font-size: 64px;
+    color: #FFFFFF;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--outline-judul);
+    text-shadow: 0 0 6px rgba(58, 5, 5, 0.53);
+    -unity-text-align: middle-center;
+}
+
+.teks {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_Playfair.asset");
+    color: var(--teks-terang);
+    font-size: 28px;
+    white-space: normal;
+}
+
+.tangan {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_Kalam.asset");
+}
+
+/* ---- Kertas (tepi sobek ditiru dengan tepi tak rata + miring kecil; clip-path tidak ada di USS) ---- */
+.kertas {
+    background-color: var(--kertas);
+    color: var(--tinta);
+    padding: 26px 32px;
+    border-left-width: 1px;
+    border-top-width: 2px;
+    border-right-width: 4px;
+    border-bottom-width: 6px;
+    border-left-color: var(--kertas-gelap);
+    border-top-color: var(--kertas-gelap);
+    border-right-color: var(--bayang);
+    border-bottom-color: var(--bayang);
+    rotate: 0.4deg;
+}
+
+.kertas-sobek {
+    background-color: var(--kertas);
+    color: var(--tinta);
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_Kalam.asset");
+    font-size: 30px;
+    padding: 0 24px;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-right-color: var(--bayang);
+    border-bottom-color: var(--bayang);
+    rotate: -1.5deg;
+    align-self: flex-start;
+}
+
+/* ---- Tombol ---- */
+.tombol {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_Playfair.asset");
+    font-size: 38px;
+    color: var(--teks-redup);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+    padding: 4px 44px;
+    margin: 4px;
+    -unity-text-align: middle-center;
+    transition-property: background-color, color;
+    transition-duration: 0.12s;
+}
+
+/* Sapuan merah darah */
+.tombol:hover, .tombol:focus {
+    color: #FFFFFF;
+    background-color: rgba(138, 26, 18, 0.55);
+    border-bottom-color: rgba(138, 26, 18, 0.9);
+}
+
+.tombol:active {
+    background-color: rgba(138, 26, 18, 0.85);
+}
+
+.tombol-kertas {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_SyneMono.asset");
+    font-size: 30px;
+    color: var(--tinta);
+    background-color: var(--kertas);
+    padding: 8px 44px;
+    margin: 4px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-right-width: 4px;
+    border-bottom-width: 5px;
+    border-right-color: var(--bayang);
+    border-bottom-color: var(--bayang);
+    -unity-text-align: middle-center;
+}
+
+.tombol-kertas:hover, .tombol-kertas:focus {
+    color: var(--darah);
+    border-left-color: var(--darah);
+    border-top-color: var(--darah);
+}
+
+/* ---- Cap jurnal/sidang (coret pada cap-terbantah: bungkus teks dengan <s>...</s>) ---- */
+.cap {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_SyneMono.asset");
+    font-size: 19px;
+    padding: 0 12px;
+    border-width: 2px;
+    border-color: var(--tinta);
+    color: var(--tinta);
+    rotate: -2deg;
+    align-self: flex-start;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.cap-bukti { color: #25532D; border-color: #25532D; }
+.cap-katanya { color: #8A5A10; border-color: #8A5A10; }
+.cap-terbantah { color: var(--darah); border-color: var(--darah); }
+.cap-media { color: #3B2A4A; border-color: #3B2A4A; }
+.cap-foto { color: #2A4A5A; border-color: #2A4A5A; }
+
+/* Kotak tombol keyboard, misalnya [E] */
+.tombol-kunci {
+    -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_SyneMono.asset");
+    font-size: 22px;
+    padding: 0 10px;
+    margin-right: 10px;
+    border-width: 1px;
+    border-color: var(--teks-terang);
+    color: var(--teks-terang);
+    -unity-text-align: middle-center;
+}
+
+/* ---- Bar (Keadaan Ibu, napas, kerekan); lebar isi diatur kode lewat style.width (persen) ---- */
+.bar {
+    height: 22px;
+    background-color: #1A0F0C;
+    border-width: 1px;
+    border-color: var(--kayu);
+    overflow: hidden;
+}
+
+.bar-isi {
+    height: 100%;
+    width: 100%;
+    background-color: var(--darah);
+}
+
+/* ---- Gulir: hanya batang vertikal tipis berwarna kayu ---- */
+.gulir .unity-scroller--vertical {
+    width: 10px;
+    background-color: rgba(122, 90, 42, 0.2);
+    border-width: 0;
+}
+
+.gulir .unity-scroller__low-button,
+.gulir .unity-scroller__high-button {
+    display: none;
+}
+
+.gulir .unity-scroller--vertical .unity-base-slider__tracker {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+}
+
+.gulir .unity-scroller--vertical .unity-base-slider__dragger {
+    background-color: var(--kayu);
+    border-width: 0;
+    left: 0;
+    width: 10px;
+}
+
+/* ---- Kedip: UiTk.BuatDokumen menukar kelas kedip-redup setiap 0,5 detik (waktu nyata) ---- */
+.kedip {
+    opacity: 1;
+}
+
+.kedip.kedip-redup {
+    opacity: 0.15;
+}
