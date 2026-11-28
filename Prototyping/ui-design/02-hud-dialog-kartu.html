@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>The Sending — HUD, Dialog, Kartu</title>
+<style>
+@font-face{font-family:Syne;src:url(fonts/SyneMono-Regular.ttf)}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-Regular.ttf)}
+@font-face{font-family:Kalam;src:url(fonts/Kalam-Regular.ttf)}
+:root{--kertas:#d9cba6;--kertasGelap:#b9a77c;--tinta:#2a1d12;--karat:#6b2a1a;--darah:#8a1a12;--kayu:#7b5b3a;--teks:#E6E0D1}
+body{margin:0;background:#0b0c0e;color:var(--teks);font-family:Playfair,serif;padding:28px}
+.judulBesar{font-family:Syne;font-weight:normal;color:#fff;-webkit-text-stroke:2px #6e1010;paint-order:stroke fill;text-shadow:0 0 6px #3a050588}
+h1{font-size:38px;margin:0 0 4px}
+.sub{opacity:.75;margin:0 0 22px;max-width:960px;line-height:1.5}
+section{max-width:1100px;margin-bottom:38px}
+section>h2{font-family:Syne;font-weight:normal;font-size:20px;margin:0 0 4px;color:#fff;-webkit-text-stroke:1px #6e1010;paint-order:stroke fill}
+section>p{margin:0 0 12px;opacity:.75;font-size:14px;line-height:1.5}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cap{font-size:12px;opacity:.6;margin:6px 0 0;font-family:Syne}
+.layar{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;
+ background:radial-gradient(ellipse at 50% 60%,#3a3f44 0%,#1A1F24 45%,#07090b 100%)}
+.layar::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0a0c0e 100%),repeating-linear-gradient(90deg,#0000 0 6px,#ffffff05 6px 7px)}
+.ruang{position:absolute;left:30%;right:30%;top:22%;bottom:30%;background:linear-gradient(#2b2722,#1b1814);opacity:.55;filter:blur(1px)}
+.pintu{position:absolute;left:46%;width:8%;top:34%;bottom:30%;background:#FFB46B22;box-shadow:0 0 40px #FFB46B33}
+.bidik{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:var(--teks);border-radius:50%;opacity:.8}
+.key{display:inline-block;border:1px solid currentColor;padding:0 6px;margin-right:6px;font-family:Syne;font-size:.8em;line-height:1.3}
+.s{font-size:var(--u)} /* skala per layar */
+.layar{--u:1px}
+.besar .layar{font-size:15px}
+
+/* HUD A v2 */
+.hp{position:absolute;left:3%;top:5%;width:24%}
+.hp .lbl{font-family:Kalam;font-size:1.05em;color:#e8dcc0;margin-bottom:2px;text-shadow:1px 1px 0 #000}
+.bar{height:.8em;background:#1a0f0c;border:1px solid var(--kayu);box-shadow:inset 0 0 4px #000}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4a0b07,var(--darah))}
+.jam{position:absolute;left:0;right:0;top:4%;text-align:center}
+.jam b{font-family:Syne;font-weight:normal;font-size:1.9em;color:#e8dcc0;text-shadow:1px 1px 0 #000}
+.jam small{display:block;font-family:Kalam;font-size:.95em;color:#cdbf9f;margin-top:-2px}
+.tujuan{position:absolute;right:3%;top:5%;width:27%;background:var(--kertas);color:var(--tinta);padding:.5em .8em .6em;font-family:Kalam;font-size:1em;line-height:1.25;transform:rotate(1.2deg);box-shadow:2px 3px 0 #0008;
+ background-image:radial-gradient(ellipse at 20% 10%,#0000 40%,#7a5a2a33 100%),linear-gradient(#0000 0,#0000);clip-path:polygon(0 3%,8% 0,22% 2%,40% 0,61% 3%,80% 0,100% 2%,99% 97%,85% 100%,60% 97%,35% 100%,12% 97%,0 100%)}
+.tujuan small{display:block;font-family:Playfair;font-size:.7em;letter-spacing:2px;color:var(--karat)}
+.senter{position:absolute;right:3%;bottom:5%;text-align:right;font-family:Kalam;color:#e8dcc0;font-size:1em;text-shadow:1px 1px 0 #000}
+.senter .bat{display:inline-block;width:4.2em;height:.6em;border:1px solid var(--kayu);vertical-align:middle;margin-left:.4em;position:relative;background:#0008}
+.senter .bat::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:var(--isi,70%);background:#e8dcc0}
+.senter.lemah .bat::after{background:var(--darah)}
+.kompas{position:absolute;right:3%;bottom:13%;width:6.5em;height:6.5em;border-radius:50%;background:radial-gradient(#d9cba6,#b9a77c);border:3px solid var(--kayu);box-shadow:2px 3px 0 #0008}
+.kompas::before{content:"U";position:absolute;top:.2em;left:0;right:0;text-align:center;font-family:Syne;font-size:.8em;color:var(--tinta)}
+.kompas i{position:absolute;left:50%;top:15%;bottom:50%;width:3px;margin-left:-1.5px;background:var(--darah);transform-origin:50% 100%;animation:putar 1.2s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.prompt{position:absolute;left:0;right:0;top:56%;text-align:center;font-size:1em;text-shadow:1px 1px 0 #000}
+.notif{position:absolute;left:3%;bottom:5%;font-size:.9em;border-left:3px solid var(--darah);padding:.25em .7em;background:#000a;max-width:40%}
+.mundur{position:absolute;left:3%;top:13%;font-family:Kalam;font-size:.95em;color:#cdbf9f;text-shadow:1px 1px 0 #000}
+.mundur b{color:#e2a08f;font-weight:normal}
+.napas{position:absolute;left:35%;right:35%;bottom:18%;text-align:center;font-family:Kalam;font-size:.95em}
+.napas .bar{height:.5em;margin-top:.2em}
+.napas .bar i{background:linear-gradient(90deg,#6d86a8,#a9bbd3)}
+
+/* Dialog */
+.dialog{position:absolute;left:8%;right:8%;bottom:4%;background:linear-gradient(#0d0b09f0,#060504f5);border:1px solid #3a2c1e;border-top:2px solid var(--kayu);padding:1.6em 1.6em 1em;box-shadow:0 0 30px #000}
+.nama{position:absolute;left:1.2em;top:-0.95em;background:var(--kertas);color:var(--tinta);font-family:Kalam;font-size:1.1em;padding:.05em .9em;transform:rotate(-1.5deg);box-shadow:2px 2px 0 #0008}
+.ucap{font-size:1.15em;line-height:1.45;min-height:2.9em}
+.terj{font-style:italic;opacity:.7;font-size:.95em;margin-top:.3em;min-height:1.3em}
+.lanjut{text-align:right;font-family:Syne;font-size:.75em;opacity:.7;margin-top:.6em}
+.lanjut.kedip{animation:kedip 1s steps(1) infinite}
+@keyframes kedip{50%{opacity:.15}}
+.pilihan{margin-top:.6em;display:grid;gap:.35em}
+.pilihan div{padding:.3em .7em;border-left:3px solid #0000;font-size:1em}
+.pilihan div.sorot{border-left-color:var(--darah);background:linear-gradient(90deg,#5A1A1255,#0000)}
+.pilihan b{font-family:Syne;font-weight:normal;color:#e2a08f;margin-right:.5em}
+
+/* Kartu */
+.kartu{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12%}
+.kartu .judulBesar{font-size:2.7em;line-height:1.15;letter-spacing:.02em}
+.kartu .pasaran{font-family:Kalam;color:#cdbf9f;font-size:1.1em;margin:.4em 0 1.2em}
+.kartu .garis{width:7em;height:1px;background:linear-gradient(90deg,#0000,#8a1a12,#0000);margin-bottom:1.2em}
+.kartu .isi{font-size:1.05em;line-height:1.6;max-width:36em;opacity:.9}
+.kartu .spasi{position:absolute;bottom:6%;left:0;right:0;font-family:Syne;font-size:.8em;opacity:.65;animation:kedip 1.4s steps(1) infinite}
+</style></head><body style="-webkit-print-color-adjust:exact;print-color-adjust:exact">
+<h1 class="judulBesar">THE SENDING</h1>
+<p class="sub">Langkah 2: HUD versi A dengan tata letak dari Anda, ditambah kotak dialog dan kartu cutscene dengan gaya yang sama. Dialog di bawah benar-benar mengetik huruf demi huruf (klik kotak dialog = tombol E). Komentari per bagian di terminal.</p>
+
+<section class="besar">
+ <h2>1. HUD saat bermain</h2>
+ <p>Bar Keadaan Ibu kiri atas (tanpa angka, muncul setelah sambutan Laras). Jam tengah atas beserta malam pasarannya. Tujuan kanan atas di atas sobekan kertas kuno. Senter kanan bawah. Notifikasi kiri bawah. Hitung mundur Selasa Kliwon tepat di bawah bar Ibu.</p>
+ <div class="layar"><div class="ruang"></div><div class="pintu"></div><div class="bidik"></div>
+  <div class="hp"><div class="lbl">Keadaan Ibu</div><div class="bar"><i style="width:62%"></i></div></div>
+  <div class="mundur">Selasa Kliwon: <b>5 malam lagi</b></div>
+  <div class="jam"><b>21.47</b><small>Malam Kamis Kliwon</small></div>
+  <div class="tujuan"><small>TUJUAN</small>Beri Ibu obat sebelum pukul 22.00</div>
+  <div class="prompt"><span class="key">E</span>Buka pintu kamar Ibu</div>
+  <div class="notif">Barang baru masuk inventaris <span class="key">I</span></div>
+  <div class="senter">Senter <span class="bat" style="--isi:70%"></span></div>
+ </div>
+ <div class="dua" style="margin-top:16px">
+  <div>
+   <div class="layar" style="font-size:11px"><div class="ruang"></div><div class="bidik"></div>
+    <div class="hp"><div class="lbl">Keadaan Ibu</div><div class="bar"><i style="width:30%"></i></div></div>
+    <div class="jam"><b>22.12</b><small>Malam Kamis Kliwon</small></div>
+    <div class="tujuan"><small>TUJUAN</small>Cari sumber bau anyir di kamar Ibu</div>
+    <div class="kompas"><i></i></div>
+    <div class="senter lemah">Senter <span class="bat" style="--isi:12%"></span></div>
+   </div>
+   <p class="cap">Kompas (C) dibuka: kompas berbentuk kuningan dan kertas, di atas senter. Senter hampir habis = merah.</p>
+  </div>
+  <div>
+   <div class="layar" style="font-size:11px;background:radial-gradient(ellipse at 50% 50%,#1a1c1f,#020203)">
+    <div class="hp"><div class="lbl">Keadaan Ibu</div><div class="bar"><i style="width:48%"></i></div></div>
+    <div class="jam"><b>23.31</b><small>Malam Kamis Kliwon</small></div>
+    <div class="tujuan"><small>TUJUAN</small>Sampai ke kamar Raka tanpa ketahuan</div>
+    <div class="prompt" style="top:auto;bottom:28%"><span class="key">E</span>Keluar &nbsp;&nbsp; <span class="key">Spasi</span>Tahan napas</div>
+    <div class="napas">Napas<div class="bar"><i style="width:55%"></i></div></div>
+    <div class="senter">Senter <span class="bat" style="--isi:60%"></span></div>
+   </div>
+   <p class="cap">Bersembunyi di lemari: bar napas biru dingin di tengah bawah.</p>
+  </div>
+ </div>
+</section>
+
+<section class="besar">
+ <h2>2. Kotak dialog (efek ketik)</h2>
+ <p>Nama pembicara di sobekan kertas. Teks muncul huruf demi huruf. E saat masih mengetik = tampilkan seluruh kalimat, E sekali lagi = lanjut. Kalimat Jawa diikuti terjemahan miring dalam kurung. Pilihan jawaban ditandai garis merah darah.</p>
+ <div class="layar" id="layarDialog" style="cursor:pointer"><div class="ruang"></div><div class="pintu"></div>
+  <div class="dialog"><div class="nama" id="nama">Laras</div>
+   <div class="ucap" id="ucap"></div><div class="terj" id="terj"></div>
+   <div class="pilihan" id="pilihan"></div>
+   <div class="lanjut" id="lanjut"></div></div>
+ </div>
+ <p class="cap">Klik layar di atas untuk mencoba (sama dengan menekan E). Contoh berisi kalimat Bu Sumi dan tiga pilihan Malam 3.</p>
+</section>
+
+<section class="besar">
+ <h2>3. Kartu cutscene / pergantian malam</h2>
+ <p>Judul besar SyneMono putih dengan garis merah darah. Deskripsi Playfair. Kartu menunggu sampai Spasi ditekan. Teks deskripsi di sini contoh bahasa yang lebih mudah dipahami; isi aslinya ditulis ulang di branch cerita nanti.</p>
+ <div class="layar"><div class="kartu">
+  <div class="judulBesar">Malam 2<br>Boneka di Bawah Lantai</div>
+  <div class="pasaran">Malam Kamis Kliwon</div>
+  <div class="garis"></div>
+  <div class="isi">Siang tadi Raka membujuk Ibu untuk dibawa ke rumah sakit, tetapi Ibu menolak dan hanya memalingkan wajah. Menjelang malam, kamar Ibu mulai berbau anyir, seperti bau besi berkarat.</div>
+  <div class="spasi">[ Spasi ] untuk melanjutkan</div>
+ </div></div>
+</section>
+
+<script>
+const baris=[
+ {n:"Laras",t:"Mas Raka, akhirnya sampai juga. Ibu dari tadi nggak mau makan, cuma minum sedikit."},
+ {n:"Bu Sumi",t:"Arep apa kowe mrene bengi-bengi, Le?",j:"Mau apa kamu ke sini malam-malam, Nak?"},
+ {n:"Raka",t:"",p:["Saya minta maaf, Bu.","Ibu yang bikin ibu saya sakit, kan?","Ada yang bisa saya bantu, Bu?"]}
+];
+let i=0,pos=0,timer=null,penuh=false,sel=0;
+const $=id=>document.getElementById(id);
+function gambar(){
+ const b=baris[i];$("nama").textContent=b.n;$("terj").textContent="";$("pilihan").innerHTML="";
+ pos=0;penuh=false;$("lanjut").textContent="";$("lanjut").className="lanjut";
+ clearInterval(timer);
+ if(b.p){$("ucap").textContent="";b.p.forEach((x,k)=>{const d=document.createElement("div");d.innerHTML="<b>"+(k+1)+"</b>"+x;if(k==sel)d.className="sorot";$("pilihan").appendChild(d)});$("lanjut").textContent="[1] [2] [3] pilih";penuh=true;return}
+ timer=setInterval(()=>{pos++;$("ucap").textContent=b.t.slice(0,pos);if(pos>=b.t.length)selesai()},32);
+}
+function selesai(){clearInterval(timer);const b=baris[i];$("ucap").textContent=b.t;if(b.j)$("terj").textContent="("+b.j+")";penuh=true;$("lanjut").textContent="[E] lanjut ▸";$("lanjut").className="lanjut kedip"}
+$("layarDialog").onclick=()=>{const b=baris[i];if(b.p){sel=(sel+1)%3;gambar();return}if(!penuh){selesai();return}i=(i+1)%baris.length;gambar()};
+gambar();
+</script>
+</body></html>

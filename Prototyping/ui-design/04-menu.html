@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>The Sending — Menu</title>
+<style>
+@font-face{font-family:Syne;src:url(fonts/SyneMono-Regular.ttf)}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-Regular.ttf)}
+@font-face{font-family:Kalam;src:url(fonts/Kalam-Regular.ttf)}
+:root{--kertas:#d9cba6;--kertas2:#cdbb90;--tinta:#2a1d12;--karat:#6b2a1a;--darah:#8a1a12;--kayu:#7b5b3a;--teks:#E6E0D1}
+body{margin:0;background:#0b0c0e;color:var(--teks);font-family:Playfair,serif;padding:28px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.jb{font-family:Syne;font-weight:normal;color:#fff;-webkit-text-stroke:2px #6e1010;paint-order:stroke fill;text-shadow:0 0 8px #3a050599}
+h1{font-size:38px;margin:0 0 4px}
+.sub{opacity:.75;margin:0 0 22px;max-width:960px;line-height:1.5}
+section{max-width:1100px;margin-bottom:40px}
+section>h2{font-family:Syne;font-weight:normal;font-size:20px;margin:0 0 4px;color:#fff;-webkit-text-stroke:1px #6e1010;paint-order:stroke fill}
+section>p{margin:0 0 12px;opacity:.75;font-size:14px;line-height:1.5}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cap{font-size:12px;opacity:.6;margin:6px 0 0;font-family:Syne}
+.layar{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;font-size:15px;
+ background:linear-gradient(180deg,#0a0d10 0%,#1A1F24 55%,#0c0f12 100%)}
+.desa::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;
+ background:linear-gradient(#0000,#06080a),
+ repeating-linear-gradient(90deg,#0000 0 40px,#11151a 40px 44px,#0000 44px 120px);opacity:.9}
+.desa::after{content:"";position:absolute;left:62%;bottom:30%;width:8px;height:8px;border-radius:50%;background:#FFD9A0;box-shadow:0 0 30px 10px #FFB46B55}
+.key{display:inline-block;border:1px solid currentColor;padding:0 6px;margin-right:4px;font-family:Syne;font-size:.75em;line-height:1.3}
+.kaki{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font-family:Syne;font-size:.75em;opacity:.7}
+
+/* Menu utama */
+.judulMenu{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:5em;letter-spacing:.05em;-webkit-text-stroke:3px #6e1010}
+.tag{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:Kalam;color:#cdbf9f;font-size:1.1em}
+.tombol{position:absolute;left:0;right:0;top:46%;display:flex;flex-direction:column;align-items:center;gap:.5em}
+.tombol div{font-size:1.35em;padding:.15em 1.6em;position:relative;color:#cdbf9f;isolation:isolate}
+.tombol div.sorot{color:#fff}
+.tombol div.sorot::before{content:"";position:absolute;left:0;right:0;bottom:.05em;height:.5em;background:linear-gradient(90deg,#0000,#8a1a12cc 20%,#8a1a12cc 80%,#0000);z-index:-1;transform:skewX(-12deg)}
+.tombol div.sorot::after{content:"✦";position:absolute;left:.2em;color:#a01d14;font-size:.7em;top:.45em}
+.versi{position:absolute;right:2%;bottom:2.5%;font-family:Syne;font-size:.7em;opacity:.45}
+
+/* Daftar ending */
+.panelGelap{position:absolute;inset:0;background:#000c;z-index:1}
+.endingJudul,.endingSub,.grid4,.kertasPanel,.kaki{z-index:2}
+.endingJudul{position:absolute;left:0;right:0;top:7%;text-align:center;font-size:2.4em}
+.endingSub{position:absolute;left:0;right:0;top:17%;text-align:center;font-family:Kalam;color:#cdbf9f}
+.grid4{position:absolute;left:8%;right:8%;top:25%;bottom:14%;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5%}
+.kend{background:var(--kertas);color:var(--tinta);padding:.6em .6em .8em;box-shadow:3px 4px 0 #0009;display:flex;flex-direction:column;transform:rotate(var(--r,0deg))}
+.kend .foto{flex:1;background:#1a1410;position:relative;overflow:hidden;filter:sepia(.4)}
+.kend .nama{font-family:Syne;font-size:.85em;margin-top:.55em;text-align:center;letter-spacing:.03em}
+.kend .sub2{font-family:Kalam;font-size:.85em;text-align:center;color:var(--karat)}
+.kend.kunci{background:#3a332a;color:#8a7d66}
+.kend.kunci .foto{display:flex;align-items:center;justify-content:center;font-family:Syne;font-size:4em;color:#5a4f40;background:#15120e}
+.kend.kunci .sub2{color:#6b5f4c}
+.kend.sorot{outline:3px solid var(--darah);outline-offset:3px}
+.foto.terang{background:linear-gradient(#e8d8b0,#8a8f80 60%,#3a3a30)}
+.foto.terang::after{content:"";position:absolute;left:42%;top:45%;width:16%;height:40%;background:#2a2520;border-radius:40% 40% 0 0}
+.foto.api{background:linear-gradient(#20120c,#5a2010 55%,#d06a20 80%,#20120c)}
+
+/* Peringatan */
+.peringatan{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 18%}
+.peringatan .jb{font-size:2em;margin-bottom:.6em}
+.peringatan p{line-height:1.7;font-size:1.05em;opacity:.9}
+.btnKertas{margin-top:1.2em;background:var(--kertas);color:var(--tinta);font-family:Syne;padding:.3em 1.6em;box-shadow:2px 3px 0 #0008}
+
+/* Jeda + pengaturan */
+.kertasPanel{position:absolute;left:30%;right:30%;top:14%;bottom:12%;background:var(--kertas);color:var(--tinta);box-shadow:4px 6px 0 #000a;padding:1.4em 2em;
+ clip-path:polygon(0 1%,10% 0,30% 1.5%,55% 0,80% 1%,100% 0,99% 99%,75% 100%,50% 98.5%,25% 100%,0 99%)}
+.kertasPanel .jb{font-size:2.2em;text-align:center;display:block;margin-bottom:.6em}
+.opsi{font-size:1.2em;text-align:center;padding:.3em 0;position:relative}
+.opsi.sorot{color:var(--darah)}
+.opsi.sorot::before{content:"";position:absolute;left:30%;right:30%;bottom:.05em;height:2px;background:var(--darah);transform:rotate(-1deg)}
+.atur{display:grid;grid-template-columns:1fr auto;gap:.55em 1em;align-items:center;font-size:1em}
+.slider{width:9em;height:.45em;background:#7a5a2a55;position:relative}
+.slider i{position:absolute;left:0;top:0;bottom:0;background:var(--darah)}
+.slider b{position:absolute;top:-.35em;width:.4em;height:1.15em;background:var(--tinta)}
+.cek{display:inline-block;width:1em;height:1em;border:1.5px solid var(--tinta);text-align:center;line-height:1;font-family:Syne}
+.atur .sorot{color:var(--darah)}
+</style></head><body style="-webkit-print-color-adjust:exact;print-color-adjust:exact">
+<h1 class="jb">THE SENDING</h1>
+<p class="sub">Langkah 4: menu utama, Daftar Ending, peringatan konten, menu jeda, dan pengaturan. Latar menu utama tetap pemandangan desa 3D yang sudah ada (di sini digambar sederhana). Tombol bisa dipilih dengan mouse dan dengan panah/WASD + Enter; tombol terpilih ditandai sapuan merah darah.</p>
+
+<section>
+ <h2>1. Menu utama</h2>
+ <p>Judul besar SyneMono putih bergaris merah darah. Tombol baru: "Daftar Ending". Suara latar menu (angin malam, jangkrik, gemerisik bambu) diputar pelan; filenya dicarikan tim.</p>
+ <div class="layar desa">
+  <div class="judulMenu jb">THE SENDING</div>
+  <div class="tag">Tujuh malam sebelum weton Ibu</div>
+  <div class="tombol"><div>Lanjutkan</div><div class="sorot">Mulai Baru</div><div>Daftar Ending</div><div>Pengaturan</div><div>Keluar</div></div>
+  <div class="versi">v0.8 uji</div>
+ </div>
+</section>
+
+<section>
+ <h2>2. Daftar Ending</h2>
+ <p>Empat kartu foto. Ending yang sudah dicapai menampilkan gambar dan judulnya. Yang belum dicapai: gambar "?" dan judul "???". Catatan ending tersimpan di komputer pemain, tidak ikut terhapus saat save dihapus setelah ending atau saat "Mulai Baru". Contoh di bawah: Sejati dan Fitnah sudah dicapai.</p>
+ <div class="layar desa"><div class="panelGelap"></div>
+  <div class="endingJudul jb">Daftar Ending</div>
+  <div class="endingSub">2 dari 4 ending ditemukan</div>
+  <div class="grid4">
+   <div class="kend sorot" style="--r:-1.5deg"><div class="foto terang"></div><div class="nama">ENDING SEJATI</div><div class="sub2">Terang</div></div>
+   <div class="kend" style="--r:1deg"><div class="foto api"></div><div class="nama">ENDING FITNAH</div><div class="sub2">Api</div></div>
+   <div class="kend kunci" style="--r:-.8deg"><div class="foto">?</div><div class="nama">???</div><div class="sub2">&nbsp;</div></div>
+   <div class="kend kunci" style="--r:1.6deg"><div class="foto">?</div><div class="nama">???</div><div class="sub2">&nbsp;</div></div>
+  </div>
+  <div class="kaki"><span class="key">Esc</span> kembali</div>
+ </div>
+ <p class="cap">Gambar ending: tangkapan dari bidikan epilog masing-masing (dibuat skrip editor), diberi efek PSX yang sama.</p>
+</section>
+
+<section>
+ <h2>3. Peringatan konten, menu jeda, pengaturan</h2>
+ <div class="dua">
+  <div><div class="layar" style="font-size:10px"><div class="peringatan">
+   <div class="jb">Peringatan Konten</div>
+   <p>Gim ini memuat darah, paku, kekerasan massa, dan kematian.<br><br>Seluruh nama desa dan tokoh adalah fiksi.<br>Ritual dalam gim tidak disajikan sebagai panduan nyata.</p>
+   <div class="btnKertas">Lanjut</div></div></div>
+   <p class="cap">Peringatan konten sebelum menu, sekali per sesi.</p></div>
+  <div><div class="layar desa" style="font-size:10px"><div class="panelGelap"></div>
+   <div class="kertasPanel"><span class="jb">Jeda</span>
+    <div class="opsi sorot">Lanjut</div><div class="opsi">Pengaturan</div><div class="opsi">Keluar ke Menu Utama</div></div></div>
+   <p class="cap">Menu jeda (Esc): selembar kertas kuno di atas layar yang digelapkan.</p></div>
+ </div>
+ <div style="margin-top:16px;max-width:545px"><div class="layar desa" style="font-size:10px"><div class="panelGelap"></div>
+  <div class="kertasPanel" style="left:24%;right:24%"><span class="jb">Pengaturan</span>
+   <div class="atur">
+    <span class="sorot">Volume utama</span><span class="slider"><i style="width:80%"></i><b style="left:80%"></b></span>
+    <span>Musik</span><span class="slider"><i style="width:60%"></i><b style="left:60%"></b></span>
+    <span>Efek suara</span><span class="slider"><i style="width:90%"></i><b style="left:90%"></b></span>
+    <span>Suasana</span><span class="slider"><i style="width:70%"></i><b style="left:70%"></b></span>
+    <span>Dialog</span><span class="slider"><i style="width:100%"></i><b style="left:100%"></b></span>
+    <span>Sensitivitas mouse</span><span class="slider"><i style="width:45%"></i><b style="left:45%"></b></span>
+    <span>Balik sumbu Y</span><span class="cek"></span>
+    <span>Layar penuh</span><span class="cek">✕</span>
+   </div>
+   <div class="opsi" style="margin-top:.8em">Kembali</div></div></div>
+  <p class="cap">Pengaturan: slider menggantikan tombol &lt; &gt;. Isi pengaturan sama dengan sekarang (lima volume, sensitivitas, balik Y, layar penuh). Teks peringatan sama persis dengan sekarang.</p></div>
+</section>
+</body></html>

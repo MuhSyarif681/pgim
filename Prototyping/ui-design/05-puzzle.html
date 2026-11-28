@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>The Sending — Panel Puzzle</title>
+<style>
+@font-face{font-family:Syne;src:url(fonts/SyneMono-Regular.ttf)}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-Regular.ttf)}
+@font-face{font-family:Kalam;src:url(fonts/Kalam-Regular.ttf)}
+:root{--kertas:#d9cba6;--kertas2:#cdbb90;--tinta:#2a1d12;--karat:#6b2a1a;--darah:#8a1a12;--kayu:#7b5b3a;--teks:#E6E0D1}
+body{margin:0;background:#0b0c0e;color:var(--teks);font-family:Playfair,serif;padding:28px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.jb{font-family:Syne;font-weight:normal;color:#fff;-webkit-text-stroke:2px #6e1010;paint-order:stroke fill;text-shadow:0 0 8px #3a050599}
+h1{font-size:38px;margin:0 0 4px}
+.sub{opacity:.75;margin:0 0 22px;max-width:960px;line-height:1.5}
+section{max-width:1100px;margin-bottom:40px}
+section>h2{font-family:Syne;font-weight:normal;font-size:20px;margin:0 0 4px;color:#fff;-webkit-text-stroke:1px #6e1010;paint-order:stroke fill}
+section>p{margin:0 0 12px;opacity:.75;font-size:14px;line-height:1.5}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cap{font-size:12px;opacity:.6;margin:6px 0 0;font-family:Syne}
+.layar{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;font-size:15px;background:radial-gradient(ellipse at 50% 60%,#2a2e33 0%,#12161a 50%,#050607 100%)}
+.gelap{position:absolute;inset:0;background:#000b}
+.key{display:inline-block;border:1px solid currentColor;padding:0 6px;margin-right:4px;font-family:Syne;font-size:.75em;line-height:1.3}
+.kaki{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font-family:Syne;font-size:.75em;opacity:.7}
+.kertas{position:absolute;background:var(--kertas);color:var(--tinta);box-shadow:4px 6px 0 #000a;
+ clip-path:polygon(0 1%,10% 0,30% 1.5%,55% 0,80% 1%,100% 0,99% 99%,75% 100%,50% 98.5%,25% 100%,0 99%)}
+.kertas .jb{font-size:1.6em;-webkit-text-stroke:1.5px #6e1010}
+.ket{font-size:.85em;color:#5a4630}
+
+/* Gembok */
+.gembok{left:32%;right:32%;top:14%;bottom:14%;padding:1.2em;text-align:center}
+.roda{display:flex;justify-content:center;gap:.5em;margin:1.2em 0 .8em}
+.roda div{width:2.4em;height:3.6em;background:#3b2716;border:2px solid #24170c;display:flex;align-items:center;justify-content:center;font-family:Syne;font-size:1.8em;color:#e8dcc0}
+.roda div.aktif{outline:3px solid var(--darah);outline-offset:2px}
+
+/* Aksara */
+.aksara{left:4%;right:4%;top:6%;bottom:9%;display:grid;grid-template-columns:1.35fr 1fr;gap:1.2em;padding:1.2em 1.4em}
+.baris{display:flex;gap:.45em;margin:.5em 0 .3em}
+.suku{width:3.3em;text-align:center}
+.suku .kotak{height:3.3em;background:#f1e6c8;border:1.5px solid #7a5a2a;display:flex;align-items:center;justify-content:center}
+.suku img{max-width:85%;max-height:85%;filter:brightness(0) opacity(.85)}
+.suku .baca{font-family:Syne;font-size:.8em;height:1.3em;color:var(--darah)}
+.suku.aktif .kotak{border:2.5px solid var(--darah);box-shadow:0 0 0 2px #8a1a1233}
+.opsiAk{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:.6em}
+.opsiAk div{border:1.5px solid #7a5a2a;padding:.25em .6em;font-family:Syne;font-size:.95em}
+.opsiAk div b{color:var(--darah);font-weight:normal;margin-right:.5em}
+.tabel{background:#f1e6c8;border:1.5px solid #7a5a2a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tabel img{width:100%;height:100%;object-fit:contain;filter:brightness(0) opacity(.85)}
+
+/* Tanah */
+.tanah{left:16%;right:16%;top:10%;bottom:12%;padding:1.2em 1.6em}
+table{width:100%;border-collapse:collapse;margin-top:.8em;font-size:.95em}
+th{font-family:Syne;font-weight:normal;text-align:left;border-bottom:2px solid var(--tinta);padding:.3em .4em}
+td{padding:.45em .4em;border-bottom:1px solid #7a5a2a55}
+td:first-child{font-family:Syne;font-size:.85em;color:var(--karat);width:22%}
+.tidak{margin-top:.8em;font-family:Kalam;font-size:1.4em;color:var(--darah);transform:rotate(-3deg);display:inline-block;border:2px solid var(--darah);padding:0 .5em}
+
+/* Sidang */
+.obor{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 90%,#ff8a3d44,#0000 40%),radial-gradient(ellipse at 85% 85%,#ff8a3d33,#0000 40%)}
+.tuduhan{position:absolute;left:6%;right:6%;top:6%;text-align:center}
+.tuduhan small{font-family:Syne;font-size:.8em;letter-spacing:3px;color:#e2a08f}
+.tuduhan .jb{font-size:1.75em;line-height:1.25;margin-top:.2em}
+.tuduhan .siapa{font-family:Kalam;color:#cdbf9f;margin-top:.2em}
+.kartuBukti{position:absolute;left:6%;right:6%;top:31%;bottom:20%;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:.7em}
+.kb{background:var(--kertas);color:var(--tinta);padding:.5em .7em;box-shadow:2px 3px 0 #0009;display:flex;flex-direction:column;gap:.2em;font-size:.9em}
+.kb.sorot{outline:3px solid var(--darah);outline-offset:2px;transform:translateY(-3px)}
+.kb.redup{background:#8f8670;color:#3a3226}
+.cp{font-family:Syne;font-size:.7em;padding:0 .45em;border:1.5px solid currentColor;align-self:flex-start;transform:rotate(-2deg)}
+.cp.bukti{color:#25532d}.cp.katanya{color:#8a5a10}.cp.terbantah{color:var(--darah);text-decoration:line-through}
+.aksiSidang{position:absolute;left:6%;right:6%;bottom:9%;display:flex;gap:1em;justify-content:center}
+.aksiSidang div{border:1.5px solid #a01d14;color:#e2a08f;padding:.3em 1.4em;background:#2a0805cc}
+.ringkas{position:absolute;left:3%;bottom:3%;font-family:Syne;font-size:.7em;opacity:.7}
+
+/* Kerekan */
+.kerekan{position:absolute;left:35%;right:35%;bottom:14%;text-align:center;font-family:Kalam;text-shadow:1px 1px 0 #000}
+.tarik{height:.75em;background:#1a0f0c;border:1px solid var(--kayu);margin:.2em 0 .6em}
+.tarik i{display:block;height:100%;width:64%;background:linear-gradient(90deg,#8a7a5a,#e8dcc0)}
+.tempo{position:relative;height:.6em;background:linear-gradient(90deg,#2d5a35 0 70%,#8a5a10 70% 85%,var(--darah) 85%);border:1px solid var(--kayu)}
+.tempo b{position:absolute;top:-.35em;left:58%;width:3px;height:1.3em;background:#fff;box-shadow:0 0 4px #000}
+.tempo-lbl{display:flex;justify-content:space-between;font-size:.8em;opacity:.8}
+</style></head><body>
+<h1 class="jb">THE SENDING</h1>
+<p class="sub">Langkah 5 (terakhir): panel puzzle dan sidang. Semuanya memakai kertas kuno yang sama, judul SyneMono bergaris merah darah, dan tombol keyboard yang sama seperti sekarang (tidak ada aturan puzzle yang berubah).</p>
+
+<section>
+ <h2>1. Gembok lemari Bapak dan perbandingan tanah</h2>
+ <div class="dua">
+  <div><div class="layar" style="font-size:10px"><div class="gelap"></div>
+   <div class="kertas gembok"><span class="jb">Gembok Lemari Bapak</span>
+    <div class="roda"><div>2</div><div>0</div><div class="aktif">_</div><div>_</div></div>
+    <div class="ket">Ketik angka 0–9. Backspace menghapus. Esc batal.</div></div></div>
+   <p class="cap">Disetujui dengan perubahan: empat roda angka cokelat gelap satu warna (tanpa gradasi), angka terang; roda yang sedang diisi bertanda merah.</p></div>
+  <div><div class="layar" style="font-size:10px"><div class="gelap"></div>
+   <div class="kertas tanah"><span class="jb">Perbandingan Tanah</span>
+    <table><tr><th></th><th>Tanah kendi</th><th>Sampel 2</th></tr>
+     <tr><td>WARNA</td><td>Merah pekat</td><td>Cokelat kelabu</td></tr>
+     <tr><td>TEKSTUR</td><td>Lengket, liat</td><td>Gembur, berpasir</td></tr>
+     <tr><td>BAU</td><td>Anyir, kembang</td><td>Tanah basah biasa</td></tr></table>
+    <span class="tidak">Tidak cocok.</span>
+    <div class="ket" style="margin-top:.6em"><span class="key">E</span>/<span class="key">Esc</span> tutup</div></div></div>
+   <p class="cap">Dua kolom seperti tabel catatan lapangan; hasil berupa cap merah. Isi baris tetap dari data gim (di sini contoh).</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>2. Tulisan di boneka (aksara Jawa)</h2>
+ <p>Kiri: sembilan kotak aksara (gambar yang sudah dirender dari Noto Sans Javanese), bacaan yang sudah benar muncul merah di bawah kotak, kotak aktif bergaris merah, lalu empat pilihan bacaan. Kanan: tabel aksara Halaman 2. Gambar aksara (putih) diwarnai tinta gelap supaya terbaca di atas kertas.</p>
+ <div class="layar"><div class="gelap"></div>
+  <div class="kertas aksara">
+   <div>
+    <span class="jb">Tulisan di Boneka</span>
+    <div class="baris"><div class="suku"><div class="kotak"><img src="aksara_0.png"></div><div class="baca">RA</div></div><div class="suku"><div class="kotak"><img src="aksara_1.png"></div><div class="baca">T</div></div><div class="suku"><div class="kotak"><img src="aksara_2.png"></div><div class="baca">MI</div></div></div>
+    <div class="baris"><div class="suku"><div class="kotak"><img src="aksara_3.png"></div><div class="baca">SE</div></div><div class="suku aktif"><div class="kotak"><img src="aksara_4.png"></div><div class="baca"></div></div><div class="suku"><div class="kotak"><img src="aksara_5.png"></div><div class="baca"></div></div><div class="suku"><div class="kotak"><img src="aksara_6.png"></div><div class="baca"></div></div><div class="suku"><div class="kotak"><img src="aksara_7.png"></div><div class="baca"></div></div><div class="suku"><div class="kotak"><img src="aksara_8.png"></div><div class="baca"></div></div></div>
+    <div class="ket">Cocokkan dengan tabel di Halaman 2. Pilih bacaan suku yang bergaris merah:</div>
+    <div class="opsiAk"><div><b>1</b>NA</div><div><b>2</b>LA</div><div><b>3</b>DA</div><div><b>4</b>WA</div></div>
+    <div class="ket" style="margin-top:.6em"><span class="key">Esc</span> tutup (kemajuan tersimpan)</div>
+   </div>
+   <div class="tabel"><img src="aksara_tabel.png"></div>
+  </div>
+ </div>
+ <p class="cap">Pilihan 1–4 di sini contoh; isinya tetap dari BacaanAksara di gim.</p>
+</section>
+
+<section>
+ <h2>3. Sidang warga (Malam 6)</h2>
+ <p>Tuduhan tampil besar di atas, diwarnai cahaya obor. Pilihan berupa kartu dari Papan Bukti dengan cap yang sama seperti di Jurnal; KATANYA dan TERBANTAHKAN tampil lebih pudar (tetap bisa dipilih, tetap dihitung salah). "Diam saja" dan "Ikut menuduh" terpisah di bawah dengan warna merah. Ukuran teks kartu tetap; jika bukti banyak, daftar kartu bisa digulir.</p>
+ <div class="layar"><div class="obor"></div><div class="gelap" style="background:#000a"></div>
+  <div class="tuduhan"><small>TUDUHAN 1 DARI 3</small><div class="jb">"Rambut di sumur itu rambut Mbok Sumi!"</div><div class="siapa">Warga</div></div>
+  <div class="kartuBukti">
+   <div class="kb sorot"><span class="cp bukti">BUKTI</span><b style="font-weight:normal">B4 Kesaksian Laras</b><span class="ket">Laras melihat Mbah Wiryo di sumur tengah malam.</span></div>
+   <div class="kb"><span class="cp bukti">BUKTI</span>B5 Sisir Bu Sumi hilang<span class="ket">Hilang setelah Mbah Wiryo berkunjung.</span></div>
+   <div class="kb"><span class="cp bukti">BUKTI</span>B3 Tanah makam Watuireng<span class="ket">Tanah kendi bukan dari desa ini.</span></div>
+   <div class="kb"><span class="cp bukti">BUKTI</span>B1 Pakde marah pada Bapak<span class="ket">Halaman 3 buku harian.</span></div>
+   <div class="kb redup"><span class="cp katanya">KATANYA</span>K3 Rambut putih panjang<span class="ket">Tuduhan dua warga di sumur.</span></div>
+   <div class="kb redup"><span class="cp terbantah">TERBANTAHKAN</span>K1 Bu Sumi dukun<span class="ket">Gosip pos ronda.</span></div>
+  </div>
+  <div class="aksiSidang"><div>Diam saja</div><div>Ikut menuduh</div></div>
+  <div class="ringkas">Mouse atau panah + Enter</div>
+ </div>
+ <p class="cap">Judul kartu di sini contoh; judul dan isi tetap dari data Jurnal.</p>
+</section>
+
+<section>
+ <h2>4. Kerekan sumur (Malam 4)</h2>
+ <p>Teks "Tarik: x% Tempo: y" diganti dua bar: kemajuan tarikan, dan tempo dengan zona aman hijau, hati-hati kuning, terlalu cepat merah. Angka batas tetap dari Core.</p>
+ <div class="layar" style="background:radial-gradient(ellipse at 50% 70%,#2a3038,#0a0d10 70%)">
+  <div class="kerekan">Tarik<div class="tarik"><i></i></div>
+   <div class="tempo-lbl"><span>Tempo</span><span>terlalu cepat</span></div><div class="tempo"><b></b></div>
+   <div style="margin-top:.6em;font-family:Playfair;font-size:.9em"><span class="key">tahan E</span>menarik kerekan</div></div>
+ </div>
+</section>
+</body></html>

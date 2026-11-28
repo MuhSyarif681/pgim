@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>The Sending — Arah Gaya UI</title>
+<style>
+@font-face{font-family:Syne;src:url(fonts/SyneMono-Regular.ttf)}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-Regular.ttf)}
+@font-face{font-family:Kalam;src:url(fonts/Kalam-Regular.ttf)}
+body{margin:0;background:#0b0c0e;color:#E6E0D1;font-family:Playfair,serif;padding:28px}
+h1{font-family:Syne;font-weight:normal;color:#fff;-webkit-text-stroke:1.5px #6e1010;paint-order:stroke fill;font-size:40px;margin:0 0 4px;text-shadow:0 0 1px #3a0505}
+.sub{opacity:.75;margin:0 0 24px;max-width:900px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr;gap:28px;max-width:1100px}
+.opt{border:2px solid #2a2a2a;border-radius:6px;padding:14px;cursor:pointer;background:#121315}
+.opt.selected{border-color:#8a1a12;box-shadow:0 0 0 2px #8a1a1255}
+.opt h2{font-family:Syne;font-weight:normal;margin:0 0 4px;font-size:22px;color:#fff;-webkit-text-stroke:1px #6e1010;paint-order:stroke fill}
+.opt p{margin:0 0 12px;opacity:.75;font-size:14px;line-height:1.5}
+/* layar 16:9 */
+.layar{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;
+ background:radial-gradient(ellipse at 50% 60%,#3a3f44 0%,#1A1F24 45%,#07090b 100%);image-rendering:pixelated}
+.layar::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(180deg,transparent 55%,#0a0c0e 100%),
+ repeating-linear-gradient(90deg,#0000 0 6px,#ffffff05 6px 7px);}
+.layar .ruang{position:absolute;left:30%;right:30%;top:22%;bottom:30%;background:linear-gradient(#2b2722,#1b1814);opacity:.55;filter:blur(1px)}
+.layar .pintu{position:absolute;left:46%;width:8%;top:34%;bottom:30%;background:#FFB46B22;box-shadow:0 0 40px #FFB46B33}
+.bidik{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#E6E0D1;border-radius:50%;opacity:.8}
+.prompt{position:absolute;left:0;right:0;top:56%;text-align:center;font-size:15px}
+.key{display:inline-block;border:1px solid currentColor;padding:0 6px;margin-right:6px;font-family:Syne;font-size:12px}
+
+/* ===== A: Buku Bapak ===== */
+.A .hp{position:absolute;left:3%;top:5%;width:26%}
+.A .lbl{font-family:Kalam;font-size:16px;color:#e8dcc0;margin-bottom:2px}
+.A .bar{height:12px;background:#1a0f0c;border:1px solid #7b5b3a;box-shadow:inset 0 0 4px #000}
+.A .bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#4a0b07,#8a1a12);}
+.A .kanan{position:absolute;right:3%;top:5%;text-align:right}
+.A .jam{font-family:Syne;font-size:28px;color:#e8dcc0}
+.A .bat{font-size:13px;color:#cdbf9f}
+.A .bat b{display:inline-block;width:60px;height:8px;border:1px solid #7b5b3a;vertical-align:middle;margin-left:6px;position:relative}
+.A .bat b::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:70%;background:#cdbf9f}
+.A .tujuan{position:absolute;right:3%;top:22%;width:30%;background:#d9cba6;color:#2a1d12;padding:8px 12px;font-family:Kalam;font-size:15px;transform:rotate(1.2deg);box-shadow:2px 3px 0 #0007}
+.A .tujuan small{display:block;font-family:Playfair;font-size:11px;letter-spacing:2px;color:#6b2a1a}
+.A .notif{position:absolute;left:3%;bottom:6%;font-size:14px;border-left:3px solid #8a1a12;padding:4px 10px;background:#0009}
+
+/* ===== B: Layar HP Raka ===== */
+.B .status{position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(#000c,#0000);display:flex;align-items:center;justify-content:space-between;padding:0 3%;font-family:Syne;font-size:14px}
+.B .batt{display:inline-flex;align-items:center;gap:6px}
+.B .batt b{width:26px;height:12px;border:1.5px solid #E6E0D1;border-radius:2px;position:relative}
+.B .batt b::before{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;background:#E6E0D1}
+.B .batt b::after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:70%;background:#E6E0D1}
+.B .hp{position:absolute;left:3%;top:40px;display:flex;align-items:center;gap:8px}
+.B .hp svg{width:110px;height:26px}
+.B .hp .lbl{font-size:12px;letter-spacing:2px;opacity:.8}
+.B .kartuTujuan{position:absolute;right:3%;top:40px;width:30%;background:#101418d9;border:1px solid #3a4148;border-radius:8px;padding:8px 10px;font-size:13px}
+.B .kartuTujuan small{display:block;font-family:Syne;font-size:10px;opacity:.6;letter-spacing:1px}
+.B .notif{position:absolute;left:50%;transform:translateX(-50%);top:40px;background:#101418e6;border-radius:14px;padding:6px 14px;font-size:13px;border:1px solid #3a4148;white-space:nowrap}
+
+/* ===== C: Darah & Kabut ===== */
+.C .hp{position:absolute;left:4%;bottom:7%;width:24%}
+.C .lbl{font-family:Syne;font-size:11px;letter-spacing:3px;color:#b9b2a3}
+.C .bar{height:3px;background:#ffffff1a;margin-top:6px;position:relative}
+.C .bar i{position:absolute;left:0;top:0;bottom:0;width:62%;background:#8a1a12;box-shadow:0 0 8px #a01d14}
+.C .bar::after{content:"";position:absolute;left:62%;top:-3px;width:1px;height:9px;background:#E6E0D1}
+.C .kanan{position:absolute;right:4%;bottom:7%;text-align:right}
+.C .jam{font-family:Syne;font-size:30px;color:#fff;-webkit-text-stroke:1px #6e1010;paint-order:stroke fill}
+.C .bat{font-family:Syne;font-size:11px;letter-spacing:3px;color:#b9b2a3}
+.C .bat .seg{display:inline-flex;gap:2px;margin-left:6px;vertical-align:middle}
+.C .bat .seg i{width:8px;height:3px;background:#E6E0D1}
+.C .bat .seg i.off{background:#ffffff22}
+.C .tujuan{position:absolute;left:4%;top:6%;font-size:15px;font-style:italic;opacity:.9}
+.C .tujuan small{display:block;font-family:Syne;font-style:normal;font-size:10px;letter-spacing:3px;color:#a01d14;margin-bottom:2px}
+.C .notif{position:absolute;right:4%;top:6%;font-size:13px;opacity:.85;text-align:right}
+</style></head><body style="-webkit-print-color-adjust:exact;print-color-adjust:exact">
+<h1>THE SENDING</h1>
+<p class="sub">Langkah 1: arah gaya keseluruhan. Ketiganya memakai font yang Anda minta (judul SyneMono putih dengan garis merah darah, teks Playfair Display) dan bar Keadaan Ibu tanpa angka. Yang berbeda adalah "bahasa" tampilannya. Arah yang dipilih nanti diturunkan ke dialog, kartu cutscene, inventaris, jurnal, dan menu. Klik satu arah, lalu beri komentar di terminal.</p>
+
+<div class="grid">
+<div class="opt A" data-choice="A-buku-bapak" >
+ <h2>A. Buku Bapak</h2>
+ <p>Kertas tua, tinta, dan tulisan tangan. Tujuan tampil seperti sobekan catatan yang ditempel, dan bar Ibu bergaya pita darah berbingkai kayu. Paling dekat dengan nuansa Buku Harian dan cerita keluarga.</p>
+ <div class="layar"><div class="ruang"></div><div class="pintu"></div><div class="bidik"></div>
+  <div class="hp"><div class="lbl">Keadaan Ibu</div><div class="bar"><i></i></div></div>
+  <div class="kanan"><div class="jam">21.47</div><div class="bat">Senter <b></b></div></div>
+  <div class="tujuan"><small>TUJUAN</small>Beri Ibu obat sebelum pukul 22.00</div>
+  <div class="prompt"><span class="key">E</span>Buka pintu kamar Ibu</div>
+  <div class="notif">Barang baru masuk inventaris [I].</div>
+ </div>
+</div>
+
+<div class="opt B" data-choice="B-layar-hp" >
+ <h2>B. Layar HP Raka</h2>
+ <p>HUD seolah-olah layar HP Raka. Raka memang memakai HP untuk senter, kompas, dan kamera. Jam dan baterai tampil di bilah status, notifikasi berupa pop-up HP, dan keadaan Ibu berupa garis detak jantung yang melemah. Paling "diegetik" (masuk akal di dalam cerita).</p>
+ <div class="layar"><div class="ruang"></div><div class="pintu"></div><div class="bidik"></div>
+  <div class="status"><span>21.47</span><span>Kamis Kliwon</span><span class="batt">70% <b></b></span></div>
+  <div class="hp"><svg viewBox="0 0 110 26"><polyline fill="none" stroke="#a01d14" stroke-width="2" points="0,13 30,13 36,4 42,22 48,13 70,13 74,9 78,17 82,13 110,13"/></svg><span class="lbl">IBU</span></div>
+  <div class="notif">Barang baru masuk inventaris [I].</div>
+  <div class="kartuTujuan"><small>TUJUAN</small>Beri Ibu obat sebelum pukul 22.00</div>
+  <div class="prompt"><span class="key">E</span>Buka pintu kamar Ibu</div>
+ </div>
+</div>
+
+<div class="opt C" data-choice="C-darah-kabut" >
+ <h2>C. Darah &amp; Kabut</h2>
+ <p>Minimalis seperti film: garis tipis, sedikit sekali bingkai, dan merah darah hanya sebagai aksen. Semua info ditaruh di pojok bawah supaya layar tetap gelap dan menakutkan. Paling tidak mengganggu suasana.</p>
+ <div class="layar"><div class="ruang"></div><div class="pintu"></div><div class="bidik"></div>
+  <div class="tujuan"><small>TUJUAN</small>Beri Ibu obat sebelum pukul 22.00</div>
+  <div class="notif">Barang baru masuk inventaris [I]</div>
+  <div class="hp"><div class="lbl">KEADAAN IBU</div><div class="bar"><i></i></div></div>
+  <div class="kanan"><div class="jam">21.47</div><div class="bat">SENTER<span class="seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div></div>
+  <div class="prompt"><span class="key">E</span>Buka pintu kamar Ibu</div>
+ </div>
+</div>
+</div>
+</body></html>
