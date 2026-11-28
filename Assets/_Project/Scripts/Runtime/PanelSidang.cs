@@ -139,7 +139,7 @@ namespace TheSending.Runtime
         {
             if (!Terbuka) return;
             panel.style.display = DisplayStyle.None;
-            UiPabrik.Pilih(null);
+            UiTk.Pilih(null);
             dijawab = true;
             if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
         }
