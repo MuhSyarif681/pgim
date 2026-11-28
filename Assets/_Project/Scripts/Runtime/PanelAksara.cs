@@ -49,6 +49,7 @@ namespace TheSending.Runtime
             panel.style.justifyContent = Justify.Center;
             var kertas = UiTk.Kotak(panel, "kertas");
             kertas.style.width = 1700;
+            kertas.style.maxWidth = Length.Percent(95);
             var judul = UiTk.Teks(kertas, "Tulisan di Boneka", "judul-besar");
             judul.style.fontSize = 46;
             judul.style.marginBottom = 20;

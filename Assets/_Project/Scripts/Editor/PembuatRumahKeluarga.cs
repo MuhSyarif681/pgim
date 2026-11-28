@@ -18,7 +18,7 @@ namespace TheSending.EditorTools
         internal const float Tinggi = 3f, Tebal = 0.15f;
         const string Sfx = PembuatPengganti.FolderSfx, Musik = PembuatPengganti.FolderMusik;
         const string WarnaLampuRumah = "FFD9A0", WarnaTeplok = "FFB46B";
-        const string JalurFont = "Assets/_Project/Art/Fonts/Resources/VT323-Regular.ttf";
+        const string JalurFont = "Assets/_Project/Art/Fonts/Resources/SyneMono-Regular.ttf";
 
         [MenuItem("The Sending/Buat Scene Rumah Keluarga")]
         public static void Buat()

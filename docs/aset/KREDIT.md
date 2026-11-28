@@ -4,7 +4,8 @@ Catat setiap aset pihak ketiga di sini saat dimasukkan ke proyek. Aset berlisens
 
 | Aset | File di proyek | Pembuat | Sumber (URL) | Lisensi | Kredit wajib? |
 |---|---|---|---|---|---|
-| Font VT323 | `Assets/_Project/Art/Fonts/Resources/VT323-Regular.ttf` | Peter Hull | Google Fonts | SIL OFL 1.1 | Tidak |
+| Font Syne Mono | `Assets/_Project/Art/Fonts/Resources/SyneMono-Regular.ttf` | Bonjour Monde | Google Fonts | SIL OFL 1.1 | Tidak |
+| Font Playfair Display | `Assets/_Project/Art/Fonts/Resources/PlayfairDisplay-Regular.ttf` | Claus Eggers Sorensen | Google Fonts | SIL OFL 1.1 | Tidak |
 | Font Kalam | `Assets/_Project/Art/Fonts/Resources/Kalam-Regular.ttf` | Indian Type Foundry | Google Fonts | SIL OFL 1.1 | Tidak |
 | Suara sintetis: PakuJatuh, ListrikPadam, LangkahDiAtap, DroneHoror, PapanKopong, KetukPintu, GemerincingPaku, KetukPadat, KetukBerongga, PakuDicabut, ApiAnglo, PintuDibanting | `Assets/_Project/Audio/SFX/*.wav`, `Assets/_Project/Audio/Music/DroneHoror.wav` | Tim The Sending (dibuat skrip `PembuatSuaraPengganti`) | — | Buatan sendiri | Tidak |
 | Gerimis hujan (loop Malam 2) | `Assets/_Project/Audio/SFX/GerimisDiAtap.mp3` | belum dicatat (diisi tim) | belum dicatat (diisi tim) | belum dicatat (diisi tim) | belum dicatat (diisi tim) |

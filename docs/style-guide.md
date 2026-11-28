@@ -66,10 +66,11 @@ Pengecualian: gambar UI aksara Jawa di `Assets/_Project/Art/UI/Aksara/` (dibuat 
 
 | Pemakaian | Font | File |
 |---|---|---|
-| UI dan subtitle | VT323 | `Assets/_Project/Art/Fonts/Resources/VT323-Regular.ttf` |
-| Buku harian (tulisan tangan) | Kalam | `Assets/_Project/Art/Fonts/Resources/Kalam-Regular.ttf` |
+| Judul besar (putih, outline `#6E1010`) | Syne Mono | `Assets/_Project/Art/Fonts/Resources/SyneMono-Regular.ttf` |
+| Teks umum UI dan subtitle | Playfair Display | `Assets/_Project/Art/Fonts/Resources/PlayfairDisplay-Regular.ttf` |
+| Buku Harian dan label tangan (nama pembicara, Keadaan Ibu, tujuan, tagline) | Kalam | `Assets/_Project/Art/Fonts/Resources/Kalam-Regular.ttf` |
 
-Kode mengambil font hanya lewat `UiPabrik.Font` dan `UiPabrik.FontTulisan`. Kedua font sudah terpasang (lisensi OFL, tercatat di `docs/aset/KREDIT.md`). Jika file hilang, dipakai font bawaan Unity dan muncul peringatan di Console.
+Aset SDF untuk UI Toolkit ada di `Assets/_Project/UI/Resources/` (`Font_SyneMono`, `Font_Playfair`, `Font_Kalam`), dipakai lewat `TemaSending.uss`. Ketiga font berlisensi OFL (lihat `docs/aset/KREDIT.md`). VT323 sudah dihapus.
 
 ## Audio
 
@@ -77,7 +78,7 @@ Mixer: `Assets/_Project/Audio/Resources/MixerUtama.mixer`. Grup: `Master` > `Mus
 
 ## UI
 
-Dibangun lewat kode (`UiPabrik`), kanvas acuan 1920×1080. Panel dalam gim (dialog, Jurnal) memakai keyboard. Menu (utama, jeda, pengaturan) memakai tombol yang bisa mouse dan keyboard.
+UI memakai UI Toolkit lewat `UiTk` (Runtime), kanvas acuan 1920x1080 (match 0,5), tema "Buku Bapak" di `Assets/_Project/UI/Resources/TemaSending.uss` (PanelSettings `PanelSending`). Palet: kertas `#D9CBA6`, kertas gelap `#CDBB90`, tinta `#2A1D12`, karat `#6B2A1A`, darah `#8A1A12`, kayu `#7B5B3A`, teks terang `#E6E0D1`, outline judul `#6E1010`, roda gembok `#3B2716`, napas biru `#6D86A8`. Panel dalam gim (dialog, Jurnal) memakai keyboard; menu (utama, jeda, pengaturan) bisa mouse dan keyboard. UI tajam di resolusi layar (tidak dipikselkan).
 
 ## Catatan PSX
 

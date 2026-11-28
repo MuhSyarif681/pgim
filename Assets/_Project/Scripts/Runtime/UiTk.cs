@@ -21,7 +21,7 @@ namespace TheSending.Runtime
             if (tema == null) tema = Resources.Load<StyleSheet>("TemaSending");
             if (panel == null) Debug.LogWarning("PanelSending belum ada; jalankan The Sending > Buat Tema UI.");
 
-            // Navigasi keyboard/mouse lewat EventSystem + InputSystemUIInputModule, sama dengan UiPabrik.BuatCanvasMenu.
+            // Navigasi keyboard/mouse lewat EventSystem + InputSystemUIInputModule, pola menu uGUI lama.
             if (EventSystem.current == null)
                 new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
 
