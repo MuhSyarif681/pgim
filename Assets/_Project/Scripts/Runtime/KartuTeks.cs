@@ -35,8 +35,8 @@ namespace TheSending.Runtime
             latar.style.backgroundColor = Color.black;
             latar.style.alignItems = Align.Center;
             latar.style.justifyContent = Justify.Center;
-            latar.style.opacity = 0f;
-            latar.pickingMode = PickingMode.Position; // layar hitam menahan klik ke bawahnya
+            Opasitas(0f);
+            // Picking hanya aktif saat latar terlihat: latar transparan tidak boleh menelan klik UI di bawahnya.
 
             judul = UiTk.Teks(latar, "", "judul-besar");
             judul.style.fontSize = 54;
@@ -100,7 +100,7 @@ namespace TheSending.Runtime
         // Kartu dimatikan atau dihancurkan saat tampil: sembunyikan dan lepaskan jeda tepat sekali.
         void OnDisable()
         {
-            if (latar != null) latar.style.opacity = 0f;
+            if (latar != null) Opasitas(0f);
             if (musik != null) musik.Stop();
             LepasJeda();
         }
@@ -145,6 +145,12 @@ namespace TheSending.Runtime
             if (kartuAktif == kartu) LepasJeda();
         }
 
+        void Opasitas(float a)
+        {
+            latar.style.opacity = a;
+            latar.pickingMode = a > 0f ? PickingMode.Position : PickingMode.Ignore;
+        }
+
         void PutarMusik()
         {
             if (musik == null)
@@ -167,7 +173,7 @@ namespace TheSending.Runtime
         public void HitamSeketika()
         {
             AturIsi("", "");
-            latar.style.opacity = 1f;
+            Opasitas(1f);
         }
 
         public IEnumerator KeHitam()
@@ -190,12 +196,12 @@ namespace TheSending.Runtime
             for (float t = 0f; t < LamaPudar; t += Time.unscaledDeltaTime)
             {
                 if (latar == null || (kartu != 0 && kartu != kartuAktif)) yield break;
-                latar.style.opacity = Mathf.Lerp(dari, ke, t / LamaPudar);
+                Opasitas(Mathf.Lerp(dari, ke, t / LamaPudar));
                 if (suara != null) suara.volume = 1f - t / LamaPudar;
                 yield return null;
             }
             if (latar == null || (kartu != 0 && kartu != kartuAktif)) yield break;
-            latar.style.opacity = ke;
+            Opasitas(ke);
         }
     }
 }
