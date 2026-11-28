@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic;
 using TheSending.Core;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -9,61 +10,116 @@ namespace TheSending.Runtime
     public class PanelPengaturan : MonoBehaviour
     {
         const float LangkahVolume = 0.1f, LangkahSensitivitas = 0.01f;
-        const float AtasBaris = 0.86f, TinggiBaris = 0.09f, JarakBaris = 0.015f;
         static readonly string[] LabelGrup = { "Volume utama", "Musik", "Efek suara", "Suasana", "Dialog" };
+        static readonly Color Tinta = new Color32(0x2A, 0x1D, 0x12, 255), Karat = new Color32(0x6B, 0x2A, 0x1A, 255),
+            Kayu = new Color32(0x7B, 0x5B, 0x3A, 255);
 
-        GameObject panel;
-        Button tombolPertama;
-        Action saatTutup, segarkan;
+        VisualElement latar;
+        Focusable pertama;
+        Action saatTutup;
+        readonly List<Action> segarkan = new List<Action>();
 
-        public bool Terbuka => panel != null && panel.activeSelf;
+        public bool Terbuka => latar != null && latar.style.display == DisplayStyle.Flex;
 
         void Awake()
         {
-            var akar = UiPabrik.BuatCanvasMenu("Pengaturan", 60).transform;
-            akar.SetParent(transform, false);
-            var latar = UiPabrik.BuatPanel(akar, "Latar", new Color(0.03f, 0.03f, 0.04f, 0.97f), new Vector2(0.2f, 0.08f), new Vector2(0.8f, 0.92f));
-            latar.raycastTarget = true;   // menutup klik ke menu di belakangnya
-            panel = latar.gameObject;
-            var t = latar.transform;
-            UiPabrik.BuatTeks(t, "Judul", 44, TextAnchor.MiddleCenter, new Vector2(0f, 0.88f), new Vector2(1f, 0.98f)).text = "PENGATURAN";
+            var akar = UiTk.BuatDokumen(transform, "Pengaturan", 60);
+            latar = UiTk.Kotak(akar);
+            latar.style.position = Position.Absolute;
+            latar.style.left = latar.style.right = latar.style.top = latar.style.bottom = 0;
+            latar.style.backgroundColor = new Color(0f, 0f, 0f, 0.8f);
+            latar.style.alignItems = Align.Center;
+            latar.style.justifyContent = Justify.Center;   // latar menelan klik ke menu di belakangnya (pickingMode bawaan Position)
 
-            int baris = 0;
+            var kertas = UiTk.Kotak(latar, "kertas");
+            kertas.style.width = 1000;
+            var judul = UiTk.Teks(kertas, "Pengaturan", "judul-besar");
+            judul.style.fontSize = 56;
+            judul.style.alignSelf = Align.Center;
+            judul.style.marginBottom = 16;
+
             for (int i = 0; i < Pengaturan.NamaGrup.Length; i++)
             {
                 int grup = i;
-                BarisNilai(t, baris++, LabelGrup[i],
-                    p => Mathf.RoundToInt(p.Volume[grup] * 100f) + "%",
-                    (p, arah) => p.Volume[grup] += arah * LangkahVolume);
+                BarisSlider(kertas, LabelGrup[i], 0f, 1f, LangkahVolume,
+                    p => p.Volume[grup], (p, v) => p.Volume[grup] = v, v => Mathf.RoundToInt(v * 100f) + "%");
             }
-            BarisNilai(t, baris++, "Sensitivitas mouse",
-                p => Mathf.RoundToInt(p.Sensitivitas * 100f).ToString(),
-                (p, arah) => p.Sensitivitas += arah * LangkahSensitivitas);
-            BarisNilai(t, baris++, "Balik sumbu Y", p => p.BalikY ? "Ya" : "Tidak", (p, arah) => p.BalikY = !p.BalikY);
-            BarisNilai(t, baris++, "Layar penuh", p => p.LayarPenuh ? "Ya" : "Tidak", (p, arah) => p.LayarPenuh = !p.LayarPenuh);
+            BarisSlider(kertas, "Sensitivitas mouse", Pengaturan.SensitivitasMin, Pengaturan.SensitivitasMaks, LangkahSensitivitas,
+                p => p.Sensitivitas, (p, v) => p.Sensitivitas = v, v => Mathf.RoundToInt(v * 100f).ToString());
+            BarisToggle(kertas, "Balik sumbu Y", p => p.BalikY, (p, v) => p.BalikY = v);
+            BarisToggle(kertas, "Layar penuh", p => p.LayarPenuh, (p, v) => p.LayarPenuh = v);
 
-            UiPabrik.BuatTombol(t, "Kembali", new Vector2(0.35f, 0.03f), new Vector2(0.65f, 0.11f), Tutup);
-            panel.SetActive(false);
+            var kembali = UiTk.Tombol(kertas, "Kembali", Tutup, "tombol-kertas");
+            kembali.style.alignSelf = Align.Center;
+            kembali.style.marginTop = 18;
+            latar.style.display = DisplayStyle.None;
         }
 
-        // Satu baris: label, tombol kurang, nilai, tombol tambah.
-        void BarisNilai(Transform induk, int baris, string label, Func<Pengaturan, string> baca, Action<Pengaturan, int> ubah)
+        VisualElement Baris(VisualElement induk, string label)
         {
-            float atas = AtasBaris - baris * TinggiBaris, bawah = atas - TinggiBaris + JarakBaris;
-            UiPabrik.BuatTeks(induk, label, 30, TextAnchor.MiddleLeft, new Vector2(0.06f, bawah), new Vector2(0.54f, atas)).text = label;
-            var kurang = UiPabrik.BuatTombol(induk, "<", new Vector2(0.56f, bawah), new Vector2(0.63f, atas), () => Ubah(ubah, -1));
-            var nilai = UiPabrik.BuatTeks(induk, label + " (nilai)", 30, TextAnchor.MiddleCenter, new Vector2(0.64f, bawah), new Vector2(0.84f, atas));
-            UiPabrik.BuatTombol(induk, ">", new Vector2(0.85f, bawah), new Vector2(0.92f, atas), () => Ubah(ubah, 1));
-            if (tombolPertama == null) tombolPertama = kurang;
-            segarkan += () => nilai.text = baca(GameManager.Instance.Pengaturan);
+            var b = UiTk.Kotak(induk);
+            b.style.flexDirection = FlexDirection.Row;
+            b.style.alignItems = Align.Center;
+            b.style.marginBottom = 8;
+            var l = UiTk.Teks(b, label);
+            l.style.color = Tinta;
+            l.style.width = 330;
+            return b;
         }
 
-        void Ubah(Action<Pengaturan, int> ubah, int arah)
+        void BarisSlider(VisualElement induk, string label, float min, float maks, float langkah,
+            Func<Pengaturan, float> baca, Action<Pengaturan, float> tulis, Func<float, string> teks)
+        {
+            var baris = Baris(induk, label);
+            var s = new Slider(min, maks);
+            s.style.flexGrow = 1;
+            s.style.marginRight = 16;
+            var pelacak = s.Q(className: "unity-base-slider__tracker");
+            if (pelacak != null) pelacak.style.backgroundColor = Kayu;
+            var pegangan = s.Q(className: "unity-base-slider__dragger");
+            if (pegangan != null) pegangan.style.backgroundColor = Karat;
+            baris.Add(s);
+            var nilai = UiTk.Teks(baris, "");
+            nilai.style.color = Tinta;
+            nilai.style.width = 80;
+
+            s.RegisterValueChangedCallback(e =>
+            {
+                float v = Mathf.Round(e.newValue / langkah) * langkah;
+                Ubah(p => tulis(p, v));
+                segarkan.ForEach(a => a());
+            });
+            // Panah kiri/kanan mengubah satu langkah (bawaan slider memakai langkah lain).
+            s.RegisterCallback<NavigationMoveEvent>(e =>
+            {
+                if (e.direction != NavigationMoveEvent.Direction.Left && e.direction != NavigationMoveEvent.Direction.Right) return;
+                s.value = Mathf.Clamp(s.value + (e.direction == NavigationMoveEvent.Direction.Right ? langkah : -langkah), min, maks);
+                e.PreventDefault();
+                e.StopPropagation();
+            }, TrickleDown.TrickleDown);
+            segarkan.Add(() =>
+            {
+                float v = baca(GameManager.Instance.Pengaturan);
+                s.SetValueWithoutNotify(v);
+                nilai.text = teks(v);
+            });
+            pertama ??= s;
+        }
+
+        void BarisToggle(VisualElement induk, string label, Func<Pengaturan, bool> baca, Action<Pengaturan, bool> tulis)
+        {
+            var baris = Baris(induk, label);
+            var t = new Toggle();
+            baris.Add(t);
+            t.RegisterValueChangedCallback(e => Ubah(p => tulis(p, e.newValue)));
+            segarkan.Add(() => t.SetValueWithoutNotify(baca(GameManager.Instance.Pengaturan)));
+        }
+
+        static void Ubah(Action<Pengaturan> ubah)
         {
             var gm = GameManager.Instance;
-            ubah(gm.Pengaturan, arah);
+            ubah(gm.Pengaturan);
             gm.SimpanPengaturan();   // merapikan nilai (batas), menyimpan, dan menerapkan
-            segarkan();
         }
 
         public void Buka(Action saatTutup = null)
@@ -74,15 +130,16 @@ namespace TheSending.Runtime
                 return;
             }
             this.saatTutup = saatTutup;
-            panel.SetActive(true);
-            segarkan();
-            UiPabrik.Pilih(tombolPertama);
+            latar.style.display = DisplayStyle.Flex;
+            segarkan.ForEach(a => a());
+            // Fokus setelah gaya diselesaikan panel (elemen yang baru ditampilkan belum bisa difokus di frame yang sama).
+            latar.schedule.Execute(() => pertama.Focus());
         }
 
         public void Tutup()
         {
             if (!Terbuka) return;
-            panel.SetActive(false);
+            latar.style.display = DisplayStyle.None;
             var selesai = saatTutup;
             saatTutup = null;
             selesai?.Invoke();

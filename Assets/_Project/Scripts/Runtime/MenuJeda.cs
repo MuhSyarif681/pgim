@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -11,26 +11,38 @@ namespace TheSending.Runtime
     {
         [SerializeField] PanelPengaturan pengaturan;
 
-        GameObject panel;
-        CanvasGroup grup;
+        VisualElement latar, kertas;
         Button tombolLanjut;
 
-        public bool Terbuka => panel != null && panel.activeSelf;
+        public bool Terbuka => latar != null && latar.style.display == DisplayStyle.Flex;
 
         void Awake()
         {
-            var akar = UiPabrik.BuatCanvasMenu("MenuJeda", 50).transform;
-            akar.SetParent(transform, false);
-            var latar = UiPabrik.BuatPanel(akar, "Latar", new Color(0f, 0f, 0f, 0.8f), Vector2.zero, Vector2.one);
-            latar.raycastTarget = true;
-            panel = latar.gameObject;
-            grup = panel.AddComponent<CanvasGroup>();
-            var t = latar.transform;
-            UiPabrik.BuatTeks(t, "Judul", 72, TextAnchor.MiddleCenter, new Vector2(0.2f, 0.66f), new Vector2(0.8f, 0.82f)).text = "JEDA";
-            tombolLanjut = UiPabrik.BuatTombol(t, "Lanjut", new Vector2(0.38f, 0.52f), new Vector2(0.62f, 0.60f), Tutup);
-            UiPabrik.BuatTombol(t, "Pengaturan", new Vector2(0.38f, 0.41f), new Vector2(0.62f, 0.49f), BukaPengaturan);
-            UiPabrik.BuatTombol(t, "Keluar ke Menu Utama", new Vector2(0.38f, 0.30f), new Vector2(0.62f, 0.38f), KeMenuUtama);
-            panel.SetActive(false);
+            var akar = UiTk.BuatDokumen(transform, "MenuJeda", 50);
+            latar = UiTk.Kotak(akar);   // menelan klik ke dunia di belakangnya
+            latar.style.position = Position.Absolute;
+            latar.style.left = latar.style.right = latar.style.top = latar.style.bottom = 0;
+            latar.style.backgroundColor = new Color(0f, 0f, 0f, 0.8f);
+            latar.style.alignItems = Align.Center;
+            latar.style.justifyContent = Justify.Center;
+
+            kertas = UiTk.Kotak(latar, "kertas");
+            kertas.style.alignItems = Align.Center;
+            kertas.style.paddingLeft = kertas.style.paddingRight = 90;
+            var judul = UiTk.Teks(kertas, "Jeda", "judul-besar");
+            judul.style.fontSize = 72;
+            judul.style.marginBottom = 20;
+            tombolLanjut = Opsi("Lanjut", Tutup);
+            Opsi("Pengaturan", BukaPengaturan);
+            Opsi("Keluar ke Menu Utama", KeMenuUtama);
+            latar.style.display = DisplayStyle.None;
+        }
+
+        Button Opsi(string label, System.Action klik)
+        {
+            var b = UiTk.Tombol(kertas, label, klik, "opsi-kertas");
+            b.RegisterCallback<PointerEnterEvent>(_ => b.Focus());   // sorotan hanya di satu tombol
+            return b;
         }
 
         void Update()
@@ -47,22 +59,23 @@ namespace TheSending.Runtime
 
         void Buka()
         {
-            panel.SetActive(true);
+            latar.style.display = DisplayStyle.Flex;
             GameManager.Instance.Jeda(true);
             Fokus();
         }
 
+        // Fokus setelah gaya diselesaikan panel (elemen yang baru ditampilkan belum bisa difokus di frame yang sama).
         void Fokus()
         {
-            grup.interactable = true;
-            UiPabrik.Pilih(tombolLanjut);
+            kertas.SetEnabled(true);
+            tombolLanjut.schedule.Execute(() => UiTk.Pilih(tombolLanjut));
         }
 
         void Tutup()
         {
             if (!Terbuka) return;
-            panel.SetActive(false);
-            UiPabrik.Pilih(null);
+            latar.style.display = DisplayStyle.None;
+            UiTk.Pilih(null);
             if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
         }
 
@@ -73,7 +86,8 @@ namespace TheSending.Runtime
                 Debug.LogWarning("MenuJeda tanpa PanelPengaturan.", this);
                 return;
             }
-            grup.interactable = false;   // navigasi keyboard tidak boleh pindah ke tombol di balik pengaturan
+            kertas.SetEnabled(false);   // navigasi keyboard tidak boleh pindah ke tombol di balik pengaturan
+            UiTk.Pilih(null);
             pengaturan.Buka(Fokus);
         }
 

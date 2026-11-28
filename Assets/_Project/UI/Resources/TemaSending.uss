@@ -99,6 +99,24 @@
     background-color: rgba(138, 26, 18, 0.85);
 }
 
+/* Opsi teks di atas kertas (menu jeda): fokus = tinta darah bergaris bawah */
+.opsi-kertas {
+    font-size: 44px;
+    color: var(--tinta);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-bottom-width: 3px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+    padding: 4px 24px;
+    margin: 6px;
+    -unity-text-align: middle-center;
+}
+
+.opsi-kertas:hover, .opsi-kertas:focus {
+    color: var(--darah);
+    border-bottom-color: var(--darah);
+}
+
 .tombol-kertas {
     -unity-font-definition: url("project://database/Assets/_Project/UI/Resources/Font_SyneMono.asset");
     font-size: 30px;
