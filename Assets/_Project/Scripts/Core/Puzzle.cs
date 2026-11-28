@@ -67,9 +67,14 @@ namespace TheSending.Core
     }
 
     // Malam 4: tali yang ditarik lebih cepat dari batas membuat bungkusan jatuh kembali.
+    public enum ZonaTempo { Aman, HatiHati, Bahaya }
+
     public static class KerekanSumur
     {
         public const float KecepatanTarikMaks = 0.6f; // meter per detik, disetel saat playtest
+        public const float BatasHatiHati = 0.75f * KecepatanTarikMaks;
+        public static ZonaTempo Zona(float kecepatan) =>
+            kecepatan > KecepatanTarikMaks ? ZonaTempo.Bahaya : kecepatan >= BatasHatiHati ? ZonaTempo.HatiHati : ZonaTempo.Aman;
         public static bool TarikanAman(float kecepatanTarik) => kecepatanTarik <= KecepatanTarikMaks;
     }
 

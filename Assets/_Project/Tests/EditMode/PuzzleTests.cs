@@ -126,5 +126,18 @@ namespace TheSending.Tests
             Assert.AreEqual(2, s.Barang.Count);
             Assert.AreEqual(1, s.TujuanSelesai.Count);
         }
+
+        [Test]
+        public void ZonaTempoMengikutiBatas()
+        {
+            Assert.AreEqual(ZonaTempo.Aman, KerekanSumur.Zona(0.4f));
+            Assert.AreEqual(ZonaTempo.HatiHati, KerekanSumur.Zona(0.5f));
+            Assert.AreEqual(ZonaTempo.HatiHati, KerekanSumur.Zona(KerekanSumur.KecepatanTarikMaks));
+            Assert.AreEqual(ZonaTempo.Bahaya, KerekanSumur.Zona(0.61f));
+        }
+
+        [Test]
+        public void ZonaBahayaSamaDenganTarikanTidakAman() =>
+            Assert.AreEqual(!KerekanSumur.TarikanAman(0.7f), KerekanSumur.Zona(0.7f) == ZonaTempo.Bahaya);
     }
 }
