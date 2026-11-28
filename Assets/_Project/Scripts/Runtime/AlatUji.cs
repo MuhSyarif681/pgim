@@ -1,7 +1,7 @@
 using TheSending.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -10,7 +10,7 @@ namespace TheSending.Runtime
     {
         [SerializeField] Hud hud;
 
-        Text info;
+        Label info;
 
         void Awake()
         {
@@ -19,9 +19,13 @@ namespace TheSending.Runtime
                 enabled = false;
                 return;
             }
-            var akar = UiPabrik.BuatCanvas("AlatUji", 12).transform;
-            akar.SetParent(transform, false);
-            info = UiPabrik.BuatTeks(akar, "Info", 22, TextAnchor.UpperLeft, new Vector2(0.02f, 0.92f), new Vector2(0.7f, 0.98f));
+            var akar = UiTk.BuatDokumen(transform, "AlatUji", 12);
+            info = UiTk.Teks(akar, "");
+            info.style.position = Position.Absolute;
+            info.style.left = 58;
+            info.style.top = 215;   // di bawah bar Ibu dan hitung mundur HUD
+            info.style.fontSize = 20;
+            info.pickingMode = PickingMode.Ignore;
         }
 
         void Update()

@@ -57,6 +57,7 @@ namespace TheSending.Runtime
             {
                 yield return kartu.StartCoroutine(kartu.DariHitam());
                 yield return dialog.MulaiDanTunggu(dialogLaras);
+                if (hud != null) hud.TampilkanBarIbu();
             }
             finally { adegan.Selesai(); }
         }

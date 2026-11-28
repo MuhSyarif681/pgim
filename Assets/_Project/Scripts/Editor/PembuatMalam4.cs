@@ -26,11 +26,6 @@ namespace TheSending.EditorTools
             Set(alur, "pemain", rig.Pemain);
             Set(alur, "dialogWargaMenuduh", PembuatDataFase4.Muat(PembuatDataFase4.WargaMenuduh));
             Set(alur, "sosok", sosok);
-            // Bacaan tempo tarikan kerekan (K27-A): canvas sendiri di bawah sutradara, kosong selain saat menarik.
-            var kanvasTempo = UiPabrik.BuatCanvas("TempoUI", 10);
-            kanvasTempo.transform.SetParent(sutradara.transform, false);
-            Set(alur, "teksTempo", UiPabrik.BuatTeks(kanvasTempo.transform, "Tempo", 28, TextAnchor.LowerCenter,
-                new Vector2(0.3f, 0.1f), new Vector2(0.7f, 0.16f)));
             Set(alur, "titikMulai", Titik("TitikMulaiMalam4", new Vector3(0f, 0.05f, 4f), new Vector3(0f, 0.05f, 0f)));
             Set(alur, "titikPulang", Titik("TitikPulangMalam4", new Vector3(0f, 0.05f, 0.9f), new Vector3(0f, 0.05f, 6f)));
 

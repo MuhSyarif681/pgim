@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace TheSending.Runtime
 {
@@ -13,16 +13,21 @@ namespace TheSending.Runtime
         [SerializeField] Hud hud;
         [SerializeField] Suara bunyiFlash;
 
-        Image kilatan;
+        VisualElement kilatan;
         float sisaKilatan;
 
         void Awake()
         {
             if (kamera == null && Camera.main != null) kamera = Camera.main.transform;
             if (kamera == null) { Debug.LogError($"KameraHP di '{name}' butuh referensi kamera.", this); enabled = false; return; }
-            var akar = UiPabrik.BuatCanvas("KilatanKamera", 30).transform;
-            akar.SetParent(transform, false);
-            kilatan = UiPabrik.BuatPanel(akar, "Kilatan", new Color(1f, 1f, 1f, 0f), Vector2.zero, Vector2.one);
+            var akar = UiTk.BuatDokumen(transform, "KilatanKamera", 30);
+
+            kilatan = UiTk.Kotak(akar);
+            kilatan.style.position = Position.Absolute;
+            kilatan.style.left = kilatan.style.right = kilatan.style.top = kilatan.style.bottom = 0;
+            kilatan.style.backgroundColor = Color.white;
+            kilatan.style.opacity = 0f;
+            kilatan.pickingMode = PickingMode.Ignore;
         }
 
         void Update()
@@ -33,7 +38,7 @@ namespace TheSending.Runtime
             if (sisaKilatan > 0f)
             {
                 sisaKilatan -= Time.unscaledDeltaTime;
-                kilatan.color = new Color(1f, 1f, 1f, Mathf.Clamp01(sisaKilatan / LamaKilatan) * 0.8f);
+                kilatan.style.opacity = Mathf.Clamp01(sisaKilatan / LamaKilatan) * 0.8f;
             }
 
             if (gm.Dijeda || !gm.Kontrol.Kamera.WasPressedThisFrame()) return;

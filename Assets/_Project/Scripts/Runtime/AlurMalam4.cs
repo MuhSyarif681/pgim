@@ -1,7 +1,6 @@
 using System.Collections;
 using TheSending.Core;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace TheSending.Runtime
 {
@@ -26,7 +25,6 @@ namespace TheSending.Runtime
         [SerializeField] Transform titikSumur;            // halaman belakang dekat sumur: awal ulang kejaran
         [SerializeField] GameObject warga;                // dua warga di pintu belakang; mati di luar adegan
         [SerializeField] KerekanSumur kerekan;
-        [SerializeField] Text teksTempo;                  // bacaan tempo tarikan; boleh kosong
         [SerializeField] InteraktifAlur pintuDepan;
         [SerializeField] ZonaPemicu pintuBelakang;        // trigger di ambang pintu belakang dapur: lolos dari kejaran
         [SerializeField] SosokSantet sosok;
@@ -68,7 +66,7 @@ namespace TheSending.Runtime
             kartu.HitamSeketika();
             sosok.gameObject.SetActive(false);
             warga.SetActive(false);
-            if (teksTempo != null) teksTempo.text = "";
+            hud.Kerekan(false, 0f, 0f);
             PerbaruiPromptPintu(s);
             // Checkpoint sebelum kejar (K29-A) menyimpan bungkusan sudah naik: kejaran diulang dari awal.
             if (TujuanMalam.Sudah(s, TujuanMalam.AmbilBungkusanSumur) && !TujuanMalam.Sudah(s, TujuanMalam.LolosKejaranSumur))
@@ -112,9 +110,7 @@ namespace TheSending.Runtime
         {
             var gm = GameManager.Instance;
             if (!berjalan || gm == null || gm.Dijeda) return;
-            if (teksTempo != null)
-                teksTempo.text = kerekan.Menarik
-                    ? $"Tarik: {Mathf.RoundToInt(kerekan.Progres * 100f)}%  Tempo: {kerekan.Kecepatan:0.0}" : "";
+            hud.Kerekan(kerekan.Menarik, kerekan.Progres, kerekan.Kecepatan);
             var s = gm.State;
             if (sibuk || s.MalamKe != 4 || s.Ending != Ending.Belum) return;
             if (kejarBerjalan) AturDetak();
