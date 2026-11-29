@@ -620,7 +620,7 @@ Prasyarat: editor dibuka setelah "Bangun Ulang Semua". Catat nomor butir yang ga
 12. Tidak ada teks VT323 tersisa; tidak ada error merah di Console di semua scene.
 13. Build Windows (Fase 8): semua butir di atas di laptop Windows, terutama ketajaman font dan outline judul.
 
-Hasil cek: belum dicek (menunggu tim).
+Hasil cek 2026-11-29: tim mengecek Play Mode UI Design, overall oke. Dua perbaikan dari `docs/acceptanceCriteria_ui-design.md` (teks kartu memudar terpisah dari layar hitam, teks tujuan mengecil dan dibungkus) sudah dicek tim. Butir 13 menunggu Fase 8.
 
 ## Log Progres
 
