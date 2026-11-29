@@ -102,7 +102,6 @@ Laras: Ibu, Mas. Ibu sakit. Sudah dua minggu nggak mau makan, badannya dingin te
 Raka:  Sudah dibawa ke puskesmas?
 Laras: Bu Bidan Wulan sudah datang. Tapi Ibu aneh, Mas. Kadang diam saja, matanya kosong. Kadang manggil-manggil nama Bapak.
 Raka:  Nama Bapak?
-Raka:  Ras, tenang dulu. Ibu kenapa lagi?
 Laras: Tadi Ibu muntah lagi... ada rambutnya, ada pakunya, Mas.
 Raka:  Paku? Kamu salah lihat kali, Ras.
 Laras: Aku takut, Mas. Aku sendirian di rumah. Mas pulang, ya? Tolong...
