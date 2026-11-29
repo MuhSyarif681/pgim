@@ -15,7 +15,7 @@ namespace TheSending.Runtime
         [SerializeField, TextArea(3, 8)] string isiSaatMulai;
         [SerializeField] float detikSaatMulai = 4f;
 
-        VisualElement latar, garis;
+        VisualElement latar, konten, garis;
         Label judul, pasaran, isi, petunjuk;
         int nomorTerakhir;
         // Token kartu yang memegang jeda (0 = tidak ada); coroutine lama tidak boleh menyentuh kartu baru.
@@ -38,32 +38,41 @@ namespace TheSending.Runtime
             Opasitas(0f);
             // Picking hanya aktif saat latar terlihat: latar transparan tidak boleh menelan klik UI di bawahnya.
 
-            judul = UiTk.Teks(latar, "", "judul-besar");
+            // Teks punya opasitas sendiri: layar hitam masuk dulu, baru teks memudar masuk/keluar.
+            konten = UiTk.Kotak(latar);
+            konten.style.position = Position.Absolute;
+            konten.style.left = konten.style.right = konten.style.top = konten.style.bottom = 0;
+            konten.style.alignItems = Align.Center;
+            konten.style.justifyContent = Justify.Center;
+            konten.pickingMode = PickingMode.Ignore;
+            konten.style.opacity = 0f;
+
+            judul = UiTk.Teks(konten, "", "judul-besar");
             judul.style.fontSize = 54;
             judul.style.unityTextAlign = TextAnchor.MiddleCenter;
             judul.style.whiteSpace = WhiteSpace.Normal;
             judul.style.maxWidth = Length.Percent(80);
 
-            pasaran = UiTk.Teks(latar, "", "tangan");
+            pasaran = UiTk.Teks(konten, "", "tangan");
             pasaran.style.fontSize = 34;
             pasaran.style.color = (Color)new Color32(0xCD, 0xBF, 0x9F, 255);
             pasaran.style.marginTop = 10;
             pasaran.style.marginBottom = 24;
 
-            garis = UiTk.Kotak(latar);
+            garis = UiTk.Kotak(konten);
             garis.style.width = 200;
             garis.style.height = 2;
             garis.style.backgroundColor = (Color)new Color32(0x8A, 0x1A, 0x12, 255);
             garis.style.marginBottom = 24;
 
-            isi = UiTk.Teks(latar, "", "teks");
+            isi = UiTk.Teks(konten, "", "teks");
             isi.style.fontSize = 30;
             isi.style.unityTextAlign = TextAnchor.UpperCenter;
             isi.style.whiteSpace = WhiteSpace.Normal;
             isi.style.maxWidth = Length.Percent(60);
             isi.style.opacity = 0.9f;
 
-            petunjuk = UiTk.Teks(latar, "[ Spasi ] untuk melanjutkan", "kedip");
+            petunjuk = UiTk.Teks(konten, "[ Spasi ] untuk melanjutkan", "kedip");
             petunjuk.style.position = Position.Absolute;
             petunjuk.style.bottom = Length.Percent(6);
             petunjuk.style.left = petunjuk.style.right = 0;
@@ -100,7 +109,7 @@ namespace TheSending.Runtime
         // Kartu dimatikan atau dihancurkan saat tampil: sembunyikan dan lepaskan jeda tepat sekali.
         void OnDisable()
         {
-            if (latar != null) Opasitas(0f);
+            if (latar != null) { Opasitas(0f); konten.style.opacity = 0f; }
             if (musik != null) musik.Stop();
             LepasJeda();
         }
@@ -114,7 +123,7 @@ namespace TheSending.Runtime
             if (GameManager.Instance != null) GameManager.Instance.Jeda(false);
         }
 
-        // Kartu memudar dari kondisi layar saat ini, tahan, lalu memudar ke transparan.
+        // Layar memudar ke hitam, teks memudar masuk, tunggu Spasi, teks memudar keluar, lalu layar memudar ke transparan.
         // Cutscene yang butuh layar tetap hitam sesudahnya memanggil KeHitam() lagi.
         public IEnumerator Tampilkan(string teksJudul, string teksIsi, float detik)
         {
@@ -132,14 +141,17 @@ namespace TheSending.Runtime
             kartuAktif = kartu;
             Tampil = true;
             GameManager.Instance.Jeda(true);
+            konten.style.opacity = 0f;
             AturIsi(teksJudul, teksIsi);
             bool kartuMalam = teksJudul.StartsWith("Malam ") && teksJudul.Contains(":");
             if (kartuMalam) PutarMusik();
-            yield return Pudar(latar.style.opacity.value, 1f, kartu);
+            if (latar.style.opacity.value < 1f) yield return Pudar(latar.style.opacity.value, 1f, kartu);
+            yield return Pudar(0f, 1f, kartu, null, konten);
             yield return null; // Spasi dari frame terakhir memudar masuk tidak dihitung
             // Kartu menunggu Spasi, bukan waktu: `detik` dipertahankan agar 26 sutradara tidak berubah.
             // Tanpa keyboard tidak ada yang bisa menekan Spasi, jadi kartu jangan menggantung.
             while (kartuAktif == kartu && Keyboard.current != null && !Keyboard.current.spaceKey.wasPressedThisFrame) yield return null;
+            if (kartuAktif == kartu) yield return Pudar(1f, 0f, kartu, null, konten);
             if (kartuAktif == kartu) yield return Pudar(1f, 0f, kartu, kartuMalam ? musik : null);
             if (kartuMalam && musik != null && kartuAktif == kartu) musik.Stop();
             if (kartuAktif == kartu) LepasJeda();
@@ -189,18 +201,19 @@ namespace TheSending.Runtime
             yield return Pudar(latar.style.opacity.value, 0f);
         }
 
-        // suara (opsional) ikut memudar ke senyap bersama layar.
-        IEnumerator Pudar(float dari, float ke, int kartu = 0, AudioSource suara = null)
+        // suara (opsional) ikut memudar ke senyap bersama layar. elemen null = layar hitam, konten = teks kartu.
+        IEnumerator Pudar(float dari, float ke, int kartu = 0, AudioSource suara = null, VisualElement elemen = null)
         {
             for (float t = 0f; t < LamaPudar; t += Time.unscaledDeltaTime)
             {
                 if (latar == null || (kartu != 0 && kartu != kartuAktif)) yield break;
-                Opasitas(Mathf.Lerp(dari, ke, t / LamaPudar));
+                float a = Mathf.Lerp(dari, ke, t / LamaPudar);
+                if (elemen != null) elemen.style.opacity = a; else Opasitas(a);
                 if (suara != null) suara.volume = 1f - t / LamaPudar;
                 yield return null;
             }
             if (latar == null || (kartu != 0 && kartu != kartuAktif)) yield break;
-            Opasitas(ke);
+            if (elemen != null) elemen.style.opacity = ke; else Opasitas(ke);
         }
     }
 }

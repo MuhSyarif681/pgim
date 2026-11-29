@@ -107,6 +107,8 @@ namespace TheSending.Runtime
             kecil.style.fontSize = 20; kecil.style.color = (Color)new Color32(0x6B, 0x2A, 0x1A, 255);
             kecil.style.letterSpacing = 3;
             tujuan = UiTk.Teks(kertasTujuan, "");
+            tujuan.style.whiteSpace = WhiteSpace.Normal;
+            tujuan.style.maxWidth = Length.Percent(100);
 
             senterBaris = UiTk.Kotak(akar);
             Pos(senterBaris, kanan: 58, bawah: 54);
@@ -220,6 +222,8 @@ namespace TheSending.Runtime
             if (gm == null) return;
             obatSelesaiTerakhir = JamGim.ObatSelesai(gm.State);
             tujuan.text = TujuanMalam.BarisHud(gm.State);
+            // Tujuan panjang mengecil (min 22 px) supaya tetap di dalam kertas; sisanya dibungkus ke baris berikutnya.
+            tujuan.style.fontSize = Mathf.Clamp(30f * 55f / Mathf.Max(1, tujuan.text.Length), 22f, 30f);
         }
 
         // Pesan kembar berurutan (memotret ulang, perubahan ganda dari satu aksi) cukup tampil sekali.
