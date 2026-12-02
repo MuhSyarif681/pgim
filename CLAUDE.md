@@ -194,7 +194,7 @@ Prasyarat: Task 13 selesai dan editor dibuka sesudahnya. Buka `Assets/_Project/S
 
 **Menu dan Prolog di jalan desa**
 
-1. "Mulai Baru" memuat jalan desa, bukan sandbox. Layar hitam, kartu "Telepon dari Laras" tampil sekitar 8 detik (teks saja, tanpa suara).
+1. "Mulai Baru" memuat jalan desa, bukan sandbox. Layar hitam, kartu "Telepon dari Laras" tampil sekitar 8 detik (teks saja, tanpa suara). (Sejak Finishing 1: telepon tampil sebagai dialog di atas layar hitam.)
 2. Kamera adegan menampilkan gapura dan ojek. Dialog Tukang Ojek 1 baris; E menutupnya. Timeline: ojek bergerak mulus menjauh sekitar 3 detik (tidak melompat ke titik nol dunia), suara motor di awal, lalu ojek hilang dan kontrol kembali.
 3. Kartu "Prolog: Pulang" tampil sekitar 4 detik, lalu pemain bisa bergerak dan muncul notifikasi cara berjalan dan berlari. Selama adegan dan kartu: pemain tidak bisa bergerak, titik bidik, jam, dan baterai tidak tampil.
 4. Jam mulai 17.30 dan baru berjalan setelah pemain bisa bergerak. Esc (menu jeda) menghentikan jam.
@@ -225,7 +225,7 @@ Prasyarat: Task 13 selesai dan editor dibuka sesudahnya. Buka `Assets/_Project/S
 23. Pukul 23.00, di ruangan mana pun pemain berada, cutscene Timeline berjalan (sekitar 11,5 detik): kamera ke ranjang lalu mendekat pelan, guncangan sekitar 3 detik, dua objek muncul di lantai, lampu listrik padam, teplok menyala, kamera memotong ke plafon sekitar 5 detik, lalu kontrol kembali dengan pemain di samping ranjang. Urutan bunyi: batuk, logam jatuh, listrik padam, langkah di atap. Musik latar terus berbunyi tanpa jeda yang terdengar di sambungan loop. Esc selama cutscene tidak membuka menu jeda. Buka `Assets/_Project/Timeline/Malam1_Cutscene23.playable` di jendela Timeline (pilih objek `Timeline Malam1_Cutscene23`): satu track gerak kamera dan empat sinyal di baris marker; director Update Method **Unscaled Game Time**.
 24. Setelah cutscene: Laras tidak ada lagi di ruang tengah dan berlutut di dekat ranjang. Dua notifikasi tutorial memotret muncul berurutan.
 25. Q ke arah paku di lantai (jarak sampai 6 m): kilatan, notifikasi foto, dan Jurnal > Papan Bukti menampilkan satu baris `[FOTO]`. Memotret lagi tidak menambah baris dan tidak memunculkan notifikasi kembar.
-26. Setelah foto: dialog penutup 2 baris. Jika lemari belum dibuka, muncul pengingat lemari dan malam baru berganti setelah lemari dibuka. Jika lemari sudah dibuka: layar hitam, kartu "Malam 2: Boneka di Bawah Lantai" sekitar 8 detik, lalu kembali ke menu utama. (Sejak Fase 2: kartu Malam 2 ditampilkan di rumah, lalu Malam 2 dimulai.)
+26. Setelah foto: dialog penutup 2 baris. Jika lemari belum dibuka, muncul pengingat lemari dan malam baru berganti setelah lemari dibuka. Jika lemari sudah dibuka: layar hitam, kartu "Malam 2: Boneka di Bawah Lantai" sekitar 8 detik, lalu kembali ke menu utama. (Sejak Fase 2: kartu Malam 2 ditampilkan di rumah, lalu Malam 2 dimulai.) (Sejak Finishing 1: butir 17-26 berubah menjadi aktivitas, tidur, saklar, dan kursi; lihat Daftar Cek Finishing 1.)
 
 **Save**
 
@@ -272,14 +272,14 @@ Prasyarat: Task 12 selesai dan editor dibuka sesudahnya. Tombol uji (editor dan 
 **Obat dan Mbah Wiryo**
 
 13. Kursi di kamar Ibu setelah aksara terbaca dan sebelum 21.00: prompt "Duduk menunggu sampai 21.00", kartu jam, lalu pengingat obat. Beri obat: Kondisi Ibu +2.
-14. Segera setelah obat (atau pukul 22.00 tanpa obat, setelah teguran Laras): ketukan pintu, layar hitam, kamera membidik Mbah Wiryo di dekat pintu depan, dialog dengan dua pilihan (tombol 1 dan 2). Kutipan "Barang begini jangan disimpan di rumah, Le. Biar Mbah yang larung ke kali, supaya ibumu tenang." tampil persis.
+14. Segera setelah obat (atau pukul 22.00 tanpa obat, setelah teguran Laras): ketukan pintu, layar hitam, kamera membidik Mbah Wiryo di dekat pintu depan, dialog dengan dua pilihan (tombol 1 dan 2). Kutipan "Barang begini jangan disimpan di rumah, Le. Biar Mbah yang larung ke kali, supaya ibumu tenang." tampil persis. (Sejak Finishing 1: Wiryo datang segera setelah aksara, bukan setelah obat/22.00.)
 15. Pilihan "Serahkan": Kondisi Ibu turun 8, notifikasi Mbah Wiryo membawa boneka; kotak kayu di kamar Raka kosong. Jurnal: M1 bertanda "(diserahkan)". Uji terpisah, pilihan "Simpan": Kondisi Ibu tidak berubah, boneka tampil di atas kotak kayu kamar Raka.
 16. Setelah pilihan: kamera ke Laras, "Ingat ya, Nduk." dengan terjemahan, Laras bergetar sekitar 2 detik, layar hitam, Mbah Wiryo dan Laras hilang.
 
 **Sekuens bersembunyi**
 
 17. Kartu "Malam Kamis Kliwon" (Laras masuk kamar, gemerincing paku), Raka di kamar Laras menghadap pintu. Musik tegang dan gemerincing paku terdengar; gemerincing makin keras saat Sosok dekat (suara 3D). Tiga notifikasi tutorial.
-18. Sosok Santet (sekitar 2,2 m) keluar dari dapur dan berpatroli berkeliling ruang tengah tanpa tersangkut di saka, meja, atau pintu.
+18. Sosok Santet (sekitar 2,2 m) keluar dari dapur dan berpatroli berkeliling ruang tengah tanpa tersangkut di saka, meja, atau pintu. (Sejak Finishing 1: Sosok 1,8 m.)
 19. Lemari pakaian di dinding barat ruang tengah: E "Bersembunyi di lemari" memindahkan pandangan ke dalam lemari; W/A/S/D tidak menggerakkan, mouse masih memutar pandangan; prompt "[E] Keluar [Spasi] Tahan napas"; detak jantung terdengar. E lagi keluar ke depan lemari (tidak langsung masuk lagi).
 20. Di dalam lemari tanpa menahan napas, saat Sosok lewat paling dekat: Sosok berbelok ke lemari dan Raka tertangkap. Dengan Spasi ditahan saat Sosok lewat: aman. Bar "Napas" mengecil saat menahan dan pulih setelah dilepas; setelah sekitar 8 detik napas lepas sendiri.
 21. Model Sosok menghadap arah jalannya (K9-A; jika terbalik, lihat Task 9 Step 2) dan tidak tampak gepeng atau melayang.
@@ -329,7 +329,7 @@ Prasyarat: Task 12 selesai dan editor dibuka sesudahnya. Tombol uji (editor dan 
 13. Urutan benar Jumat, Sabtu, Minggu, Senin, Selasa, Rabu, Kamis: setiap paku hilang dengan bunyi cabut; setelah paku ketujuh muncul "Jeritan Ibu berhenti" dan petunjuk Bu Sumi. Pintu depan kini berprompt "Pergi ke rumah Bu Sumi".
 14. Uji terpisah, salah urutan: paku tidak lepas, Kondisi Ibu turun 5, stinger, Sosok Santet keluar dari dapur, musik tegang, notifikasi bersembunyi. Paku yang sudah dicabut tetap hilang.
 15. Selama Sosok ada: lemari pakaian ruang tengah bisa dipakai bersembunyi, detak jantung terdengar, menahan napas bekerja seperti Malam 2. Sekitar 40 detik kemudian Sosok hilang dan muncul "Gemerincing paku itu menjauh". Salah cabut lagi saat Sosok masih ada: Kondisi Ibu −5 lagi, Sosok tidak muncul dua kali.
-16. Tertangkap (atau F9 saat Sosok ada): kartu "Sosok itu menemukan Raka.", rumah dimuat ulang dengan Raka di ruang tengah (tanpa kartu Malam 3 panjang dan tanpa Pakde), paku yang sudah dicabut tetap tercabut, Kondisi Ibu 5 lebih rendah daripada saat salah cabut. Stop Play, Play, "Lanjutkan": keadaan sama.
+16. Tertangkap (atau F9 saat Sosok ada): kartu "Sosok itu menemukan Raka.", rumah dimuat ulang dengan Raka di ruang tengah (tanpa kartu Malam 3 panjang dan tanpa Pakde), paku yang sudah dicabut tetap tercabut, Kondisi Ibu 5 lebih rendah daripada saat salah cabut. Stop Play, Play, "Lanjutkan": keadaan sama. (Sejak Finishing 1: dimuat ulang di gudang, bukan ruang tengah; paku sesuai kemajuan, tang kembali di rak.)
 17. Pintu depan sebelum paku ketujuh: "Aku tak bisa pergi selama Ibu menjerit. Cabut dulu paku di saka." Saat Sosok masih ada: "Gemerincing paku masih terdengar...".
 
 **Jalan desa malam (K17-B)**
@@ -619,16 +619,16 @@ Prasyarat: editor dibuka setelah "Bangun Ulang Semua" (di Windows, Bangun Ulang 
 
 5. Tujuan HUD berurutan: taruh tas, mandi, makan bersama, buka lemari, tidur, dan seterusnya. Tas, bak mandi, kompor, ranjang Raka bisa dibidik dan hanya aktif di Malam 1 (tidak menghalangi kotak sepatu Malam 3 atau kotak kayu boneka).
 6. Mandi: kartu teks, pintu kamar mandi bisa dilewati. Makan: E pada Laras, layar hitam, Raka dan Laras di sofa dengan dua mangkuk, dialog makan. Kutipan Raka "Gosip lagi. Aku nggak percaya hal begitu." adalah teks spec (bukan dari GS).
-7. Obat 21.00: dentang, HUD, kutipan Ibu. Tidur sebelum obat: "Nanti dulu. Obat Ibu jam sembilan." Setelah obat: HUD "Ibu sudah minum obat...". Ranjang Raka berprompt "Istirahat", lalu kartu "Raka tertidur..." dan jam 23.00. Jam tidak maju dari 23.00 sampai cutscene selesai (F6 tidak melewatinya).
+7. Obat 21.00: dentang, HUD, kutipan Ibu. Tidur sebelum obat: "Nanti dulu. Obat Ibu jam sembilan." Setelah obat: HUD "Ibu sudah minum obat...". Ranjang Raka berprompt "Istirahat", lalu kartu "Raka tertidur..." dan jam 23.00. Jam tidak maju dari 23.00 sampai cutscene selesai (F6 tidak melewatinya). Berlama-lama di Malam 1: jam tertahan di 23.00 sampai tidur, obat masih bisa diberikan selama tertahan, teguran Laras 22.00 muncul tepat sekali.
 8. Terbangun: batuk dan teriakan Laras ("Mas! Mas Raka! Ibu, Mas!"), kontrol kembali di samping ranjang Raka. Masuk ambang pintu kamar Ibu memicu cutscene sekitar 2 detik: Ibu berguncang, Laras menunduk, darah dan paku muncul. Lalu lampu padam, SESUDAH itu langkah berat di atap. Dialog Ibu tidak bertabrakan dengan padam; jika pemain tidak bicara pada Ibu, padam sekitar 3 detik kemudian.
 9. Saklar listrik: kotak saklar bisa dibidik, E menyalakan lampu (tujuan NyalakanListrik). Foto paku (Q): `[FOTO]` di Papan Bukti, tidak ganda. Foto sebelum saklar masih mungkin (catatan builder); catat apakah mengganggu.
 10. Penutup: dialog `PenutupMalam1` dan baris tambahan ("Mas, Bapak dulu juga begini. Tujuh malam, terus..." dan "Ras, sudah. Besok kita bawa Ibu ke rumah sakit, mau nggak mau.") persis; kursi tunggu di kamar Ibu; kartu Malam 2.
-11. Save tengah Malam 1: F5 sebelum mandi, setelah obat, setelah cutscene; keluar; "Lanjutkan": tidak macet, tujuan benar, cutscene tidak terulang. Memasak ulang setelah Lanjutkan boleh terjadi (tidak macet). Save lama dari sebelum Finishing 1 tidak punya tujuan mustahil.
+11. Save tengah Malam 1: F5 sebelum mandi, setelah obat, setelah cutscene; keluar; "Lanjutkan": tidak macet, tujuan benar, cutscene tidak terulang. Memasak ulang setelah Lanjutkan boleh terjadi (tidak macet). Save lama dari sebelum Finishing 1 tidak punya tujuan mustahil. Tambah save lama (dibuat sebelum Finishing 1) di tengah Malam 2 dan Malam 3: "Lanjutkan" tidak macet dan tidak mengulang aktivitas yang mustahil.
 
 **Malam 2**
 
 12. Aksara selesai dan dialog weton: Mbah Wiryo mengetuk segera, tanpa menunggu obat. Dialog diperluas, kutipan "Barang begini jangan disimpan di rumah, Le. Biar Mbah yang larung ke kali, supaya ibumu tenang." persis, dua pilihan; "Ingat ya, Nduk." dan Laras bergetar tetap.
-13. Sesudah pilihan Wiryo: tujuan TenangkanLaras (Laras di kamar), lalu sekuens bersembunyi. Sosok setinggi 1,8 m (tidak menembus plafon, tidak tampak kecil), patroli tanpa macet; lemari, kolong, dan tertangkap seperti Fase 2.
+13. Sesudah pilihan Wiryo: tujuan TenangkanLaras (Laras di kamar), lalu sekuens bersembunyi. Sosok setinggi 1,8 m (tidak menembus plafon, tidak tampak kecil), patroli tanpa macet; lemari, kolong, dan tertangkap seperti Fase 2. Sosok berdiri di lantai (kaki tidak tenggelam), termasuk di dapur.
 14. Tiga laci (kunci gudang ada di salah satunya): bisa dibidik, tidak tertutup dekor, tinggi E nyaman. Suara kunci bisa terulang setelah Lanjutkan (minor).
 15. Pintu gudang kini berdaun (PintuKamar): terkunci tanpa kunci, buka-tutup dengan E, suara buka dan tutup berbeda. Celah gudang 7-8 cm saat terbuka, tidak ada ambang bolong di atasnya. Adegan celah gudang tetap jalan.
 
@@ -636,7 +636,7 @@ Prasyarat: editor dibuka setelah "Bangun Ulang Semua" (di Windows, Bangun Ulang 
 
 16. Kartu Malam 3 dan Pakde: kutipan "Kamu itu masih anak kecil, Le. Nggak ngerti keadaan. Tanah itu dijual, ibumu bisa berobat, kalian bisa hidup enak." persis; jembatan cerita dan hari Jawa sesuai spec.
 17. Tang di rak gudang. Notifikasi "Papan Bukti diperbarui" dan "Kalender di dapur" bisa muncul sebelum baris dialog terakhir (efek terpasang di baris masuk); catat bila mengganggu.
-18. Salah cabut paku lalu tertangkap (atau F9 saat Sosok ada): kartu tertangkap, Raka mulai lagi di gudang (bukan ruang tengah), tang hilang dari inventaris tanpa notifikasi "Barang baru" dan ada lagi di rak, paku yang sudah dicabut tetap tercabut. Ambil tang lagi, lanjut. F5 lalu keluar lalu "Lanjutkan" setelah tertangkap: tetap mulai di gudang. Setelah paku ketujuh selesai, tidak ada pengulangan di gudang.
+18. Salah cabut paku lalu tertangkap (atau F9 saat Sosok ada): kartu tertangkap, Raka mulai lagi di gudang (bukan ruang tengah), tang hilang dari inventaris tanpa notifikasi "Barang baru" dan ada lagi di rak, paku yang sudah dicabut tetap tercabut. Ambil tang lagi, lanjut. F5 lalu keluar lalu "Lanjutkan" setelah tertangkap: tetap mulai di gudang. Setelah paku ketujuh selesai, tidak ada pengulangan di gudang. Ulangi 2-3 kali di Malam 3: tiap kali muncul di gudang dengan semua paku masih tercabut sesuai kemajuan, tang di rak, Kondisi Ibu -5 per tangkapan; Kondisi 0 memicu epilog Terlambat.
 19. Sosok Malam 3 dan 4 (dapur, pekarangan, kejaran sumur) berukuran 1,8 m, tidak macet di kusen dan perabot; anjing Pakde, Malam 7, dan epilog tidak rusak oleh skala Sosok.
 
 **Pintu, suara, lintas malam**
@@ -653,6 +653,7 @@ Prasyarat: editor dibuka setelah "Bangun Ulang Semua" (di Windows, Bangun Ulang 
 26. Tidak ada error merah di Console di semua scene. Gaya PSX sama.
 27. Teks: baca semua teks baru (telepon, monolog, makan, terbangun, Wiryo, Laras, jembatan Malam 3) dan catat suntingan; minta anggota yang fasih memeriksa bahasa Jawa.
 28. Catat: menit nyata Malam 1 dari awal sampai kartu Malam 2, apakah aktivitas membosankan, posisi objek yang perlu digeser, aset pengganti paling mengganggu.
+29. Tekan Spasi cepat dan berulang saat kartu transisi dan scene baru (telepon, aktivitas, makan, Wiryo, adegan pintu): sesudahnya `timeScale` kembali 1 (jam berjalan, pemain bisa bergerak) dan kursor terkunci.
 
 Hasil cek: belum dicek (menunggu tim).
 

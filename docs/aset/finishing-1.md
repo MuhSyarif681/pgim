@@ -10,5 +10,3 @@ Semua punya pengganti, jadi tidak ada yang memblokir. Klip yang belum ada = seny
 | `RiserTegang` | horror riser tension build / suara tegang naik | Horror SFX | |
 | `MandiGayung` | bathing water splash dipper / suara mandi gayung | senyap (kartu teks) | |
 | `MasakMi` | boiling water stove cooking / air mendidih kompor | senyap | |
-
-Catatan: `Audio/SFX/JumpscareSFX.mp3` belum dilacak git dan tidak dipakai skrip finishing-1.
