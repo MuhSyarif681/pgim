@@ -33,8 +33,8 @@ namespace TheSending.Runtime
         [SerializeField] Light[] lampuListrik = new Light[0];
         [SerializeField] Suara suaraBatuk, suaraPaku, suaraListrik, suaraLangkah, musikDrone;   // tanpa bisikan doa: suara tokoh ditunda
 
-        bool berjalan, sibuk, penutupSudah, sudahMasak, obatDiumumkan;
-        bool bangunMulai, cutsceneMulai, padamBerjalan, padamSelesai, ibuDiamSudah, ibuBicara;   // shortcut: sudahMasak tidak disimpan, kompor ulang setelah Lanjutkan
+        bool berjalan, sibuk, penutupSudah, sudahMasak, obatDiumumkan;   // shortcut: sudahMasak tidak disimpan, kompor ulang setelah Lanjutkan
+        bool bangunMulai, cutsceneMulai, padamBerjalan, padamSelesai, ibuDiamSudah, ibuBicara;
 
         void Awake()
         {
@@ -299,7 +299,7 @@ namespace TheSending.Runtime
         {
             var s = GameManager.Instance.State;
             if (s.MalamKe != 1 || !TujuanMalam.Sudah(s, TujuanMalam.Cutscene23) || TujuanMalam.Sudah(s, TujuanMalam.NyalakanListrik)
-                || ibuDiamSudah || ibuBicara) return false;
+                || sibuk || ibuDiamSudah || ibuBicara) return false;   // sibuk: urutan padam berjalan, E jatuh ke perilaku obat biasa
             StartCoroutine(IbuDiam());
             return true;
         }
