@@ -17,7 +17,7 @@ Gim horor puzzle 3D first person tentang santet di desa Jawa. Unity 6000.6.4f1 (
 
 ## Keputusan yang Sudah Disepakati
 
-- **Tenggat:** 3 minggu, Senin 16 Nov sampai Minggu 6 Des 2026.
+- **Tenggat:** awalnya 3 minggu (16 Nov sampai 6 Des 2026); diperpanjang sampai **Minggu 20 Des 2026** (keputusan 2 Des). Finishing-1 (Prolog sampai Malam 3, `docs/superpowers/plans/2026-11-29-finishing-1.md`) dikerjakan sebelum Fase 8.
 - **Pendekatan B:** setiap malam dikerjakan berurutan dan langsung dipoles.
 - **Target minimal (diputuskan 18 Nov):** minimal **2 ending** (**Fitnah** dan **Sejati**) bisa diselesaikan dalam **2 minggu**. Konten penuh tetap tujuan akhir, tetapi urutan pengerjaan mendahulukan jalur ke 2 ending itu.
 - **Suara (voice acting) belakangan.** Semua percakapan cukup teks di panel dialog sampai diputuskan lain.
