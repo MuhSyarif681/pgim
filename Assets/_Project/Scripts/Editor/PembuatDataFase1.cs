@@ -105,7 +105,7 @@ namespace TheSending.EditorTools
 
             IsiJurnal();
             AssetDatabase.SaveAssets();
-            Debug.Log($"Data Fase 1 dibuat: 11 dialog di {Folder}, 4 isi Jurnal.");
+            Debug.Log($"Data Fase 1 dibuat: 15 dialog di {Folder}, 4 isi Jurnal.");
         }
 
         internal static DataDialog Muat(string nama) =>

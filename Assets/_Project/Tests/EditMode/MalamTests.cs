@@ -58,6 +58,8 @@ namespace TheSending.Tests
             TujuanMalam.SelaraskanSaveLama(s);
             Assert.IsTrue(TujuanMalam.Sudah(s, TujuanMalam.TenangkanLaras));
             Assert.IsTrue(TujuanMalam.MalamSelesai(s));
+            TujuanMalam.SelaraskanSaveLama(s);
+            Assert.AreEqual(1, s.TujuanSelesai.FindAll(x => x == "TenangkanLaras").Count);
         }
 
         [Test]

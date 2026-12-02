@@ -67,7 +67,7 @@ namespace TheSending.Core
         // Save lama: tujuan baru yang urutannya mendahului tujuan lama yang sudah selesai ikut ditandai (tanpa Umumkan).
         public static void SelaraskanSaveLama(GameState s)
         {
-            void Tandai(params string[] ids) { foreach (var id in ids) s.TujuanSelesai.Add(id); }
+            void Tandai(params string[] ids) { foreach (var id in ids) if (!s.TujuanSelesai.Contains(id)) s.TujuanSelesai.Add(id); }
             if (s.MalamKe == 1)
             {
                 if (Sudah(s, Cutscene23)) Tandai(TaruhTas, Mandi, MakanBersama, Tidur);

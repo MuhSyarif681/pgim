@@ -89,7 +89,10 @@ namespace TheSending.Runtime
             if (TujuanMalam.Sudah(s, TujuanMalam.TenangkanLaras) && !TujuanMalam.Sudah(s, TujuanMalam.SembunyiPertama))
                 StartCoroutine(MulaiSembunyi(dariCheckpoint: true));
             else if (TujuanMalam.Sudah(s, TujuanMalam.PilihanWiryo))
+            {
                 pemain.Pindah(titikMulai);   // dimuat sesudah Wiryo, sebelum bicara dengan Laras: tanpa kartu pembuka
+                StartCoroutine(kartu.DariHitam());
+            }
             else
                 StartCoroutine(Pembuka());
         }
