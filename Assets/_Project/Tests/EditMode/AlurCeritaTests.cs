@@ -165,7 +165,8 @@ namespace TheSending.Tests
         {
             for (int m = 0; m <= 7; m++)
                 foreach (var id in TujuanMalam.DaftarWajib(m))
-                    Assert.IsNotEmpty(TujuanMalam.Teks(id), id);
+                    if (id != TujuanMalam.Cutscene23)   // dipicu tidur, tidak pernah tampil
+                        Assert.IsNotEmpty(TujuanMalam.Teks(id), id);
         }
 
         [Test]
@@ -178,6 +179,16 @@ namespace TheSending.Tests
             s.ObatSudahDiberikan = true;
             Assert.AreEqual("", TujuanMalam.BarisHud(s));
             Assert.AreEqual("", TujuanMalam.BarisHud(new GameState { MalamKe = 7 }));
+        }
+
+        [Test]
+        public void BarisHudTidurMenyuruhObatDulu()
+        {
+            var s = new GameState { MalamKe = 1, MenitGim = 20 * 60f };
+            foreach (var id in new[] { "TaruhTas", "Mandi", "MakanBersama", "BukaLemari" }) s.TujuanSelesai.Add(id);
+            StringAssert.Contains("obat", TujuanMalam.BarisHud(s));
+            s.ObatSudahDiberikan = true;
+            Assert.AreEqual(TujuanMalam.Teks(TujuanMalam.Tidur), TujuanMalam.BarisHud(s));
         }
 
         [Test]

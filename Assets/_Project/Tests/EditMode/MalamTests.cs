@@ -12,13 +12,51 @@ namespace TheSending.Tests
         }
 
         [Test]
-        public void Malam1TidakSelesaiSebelumCutscene23()
+        public void Malam1TidakSelesaiSebelumSemuaTujuanTermasukKursi()
         {
             var s = new GameState { MalamKe = 1 };
-            TujuanMalam.Selesaikan(s, TujuanMalam.BukaLemari);
-            TujuanMalam.Selesaikan(s, TujuanMalam.PotretPaku);
-            Assert.IsFalse(TujuanMalam.MalamSelesai(s));
-            TujuanMalam.Selesaikan(s, TujuanMalam.Cutscene23);
+            foreach (var id in TujuanMalam.DaftarWajib(1))
+            {
+                Assert.IsFalse(TujuanMalam.MalamSelesai(s));
+                TujuanMalam.Selesaikan(s, id);
+            }
+            Assert.IsTrue(TujuanMalam.MalamSelesai(s));
+        }
+
+        [Test]
+        public void UrutanMalam1DimulaiDariTaruhTas()
+        {
+            var s = new GameState { MalamKe = 1 };
+            Assert.AreEqual(TujuanMalam.TaruhTas, TujuanMalam.BerikutnyaBelumSelesai(s));
+            CollectionAssert.AreEqual(new[] { "TaruhTas", "Mandi", "MakanBersama", "BukaLemari", "Tidur", "Cutscene23", "NyalakanListrik", "PotretPaku", "IstirahatKursi" }, TujuanMalam.DaftarWajib(1));
+            CollectionAssert.AreEqual(new[] { "BacaAksara", "PilihanWiryo", "TenangkanLaras", "SembunyiPertama" }, TujuanMalam.DaftarWajib(2));
+        }
+
+        [Test]
+        public void SaveLamaSetelahCutscene23TidakMacet()
+        {
+            var s = new GameState { MalamKe = 1 };
+            s.TujuanSelesai.Add("BukaLemari"); s.TujuanSelesai.Add("Cutscene23");
+            TujuanMalam.SelaraskanSaveLama(s);
+            Assert.AreEqual(TujuanMalam.NyalakanListrik, TujuanMalam.BerikutnyaBelumSelesai(s));
+        }
+
+        [Test]
+        public void SaveLamaSetelahPotretLangsungKeKursi()
+        {
+            var s = new GameState { MalamKe = 1 };
+            foreach (var id in new[] { "BukaLemari", "Cutscene23", "PotretPaku" }) s.TujuanSelesai.Add(id);
+            TujuanMalam.SelaraskanSaveLama(s);
+            Assert.AreEqual(TujuanMalam.IstirahatKursi, TujuanMalam.BerikutnyaBelumSelesai(s));
+        }
+
+        [Test]
+        public void SaveLamaMalam2SetelahSembunyi()
+        {
+            var s = new GameState { MalamKe = 2 };
+            foreach (var id in new[] { "BacaAksara", "PilihanWiryo", "SembunyiPertama" }) s.TujuanSelesai.Add(id);
+            TujuanMalam.SelaraskanSaveLama(s);
+            Assert.IsTrue(TujuanMalam.Sudah(s, TujuanMalam.TenangkanLaras));
             Assert.IsTrue(TujuanMalam.MalamSelesai(s));
         }
 

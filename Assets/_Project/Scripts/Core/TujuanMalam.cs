@@ -15,12 +15,14 @@ namespace TheSending.Core
         public const string AmbilBungkusanSumur = "AmbilBungkusanSumur", LolosKejaranSumur = "LolosKejaranSumur";
         public const string GaliKendi = "GaliKendi", BandingkanTanah = "BandingkanTanah", BicaraLaras = "BicaraLaras";
         public const string SidangWarga = "SidangWarga";
+        public const string TaruhTas = "TaruhTas", Mandi = "Mandi", MakanBersama = "MakanBersama", Tidur = "Tidur";
+        public const string NyalakanListrik = "NyalakanListrik", IstirahatKursi = "IstirahatKursi", TenangkanLaras = "TenangkanLaras";
 
         static readonly string[][] Wajib =
         {
             new[] { TibaDiRumah, BicaraBidan, MasukKamarIbu },        // Prolog
-            new[] { BukaLemari, Cutscene23, PotretPaku },             // Malam 1
-            new[] { BacaAksara, PilihanWiryo, SembunyiPertama },      // Malam 2
+            new[] { TaruhTas, Mandi, MakanBersama, BukaLemari, Tidur, Cutscene23, NyalakanListrik, PotretPaku, IstirahatKursi },   // Malam 1
+            new[] { BacaAksara, PilihanWiryo, TenangkanLaras, SembunyiPertama },      // Malam 2
             new[] { PakdeDatang, CabutPaku, KunjungiSumi, RitualPertama },   // Malam 3
             new[] { AmbilBungkusanSumur, LolosKejaranSumur },         // Malam 4
             new[] { GaliKendi, BandingkanTanah, BicaraLaras },        // Malam 5
@@ -62,6 +64,18 @@ namespace TheSending.Core
             return null;
         }
 
+        // Save lama: tujuan baru yang urutannya mendahului tujuan lama yang sudah selesai ikut ditandai (tanpa Umumkan).
+        public static void SelaraskanSaveLama(GameState s)
+        {
+            void Tandai(params string[] ids) { foreach (var id in ids) s.TujuanSelesai.Add(id); }
+            if (s.MalamKe == 1)
+            {
+                if (Sudah(s, Cutscene23)) Tandai(TaruhTas, Mandi, MakanBersama, Tidur);
+                if (Sudah(s, PotretPaku)) Tandai(NyalakanListrik);
+            }
+            else if (s.MalamKe == 2 && Sudah(s, SembunyiPertama)) Tandai(TenangkanLaras);
+        }
+
         public static string Teks(string id)
         {
             switch (id)
@@ -70,7 +84,14 @@ namespace TheSending.Core
                 case BicaraBidan: return "Bicara dengan Bidan Wulan di depan kamar Ibu";
                 case MasukKamarIbu: return "Masuk ke kamar Ibu";
                 case BukaLemari: return "Buka lemari Bapak di kamar Ibu";
-                case Cutscene23: return "Tunggu pukul 23.00 (duduk di kursi kamar Ibu)";
+                case TaruhTas: return "Taruh tas di kamarmu";
+                case Mandi: return "Mandi dulu di kamar mandi";
+                case MakanBersama: return "Masak mi di dapur, lalu ajak Laras makan";
+                case Tidur: return "Istirahat di kamarmu";
+                case Cutscene23: return "";   // dipicu tidur, tidak pernah tampil
+                case NyalakanListrik: return "Nyalakan saklar listrik di dekat pintu depan";
+                case IstirahatKursi: return "Temani Ibu: istirahat di kursi kamar Ibu";
+                case TenangkanLaras: return "Temui Laras di kamarnya";
                 case PotretPaku: return "Potret paku di lantai kamar Ibu [Q]";
                 case BacaAksara: return "Bongkar papan dekat ranjang Ibu, baca tulisan boneka";
                 case PilihanWiryo: return "Temui Mbah Wiryo di pintu depan";
@@ -93,6 +114,8 @@ namespace TheSending.Core
         public static string BarisHud(GameState s)
         {
             var id = BerikutnyaBelumSelesai(s);
+            if (id == Tidur && !s.ObatSudahDiberikan && s.MenitGim < JamGim.AkhirJendelaObat(1))
+                return $"Beri obat Ibu pukul {JamGim.Format(JamGim.MulaiJendelaObat(1))} di kamarnya";
             if (id == CabutPaku)
                 return s.MediaDitemukan[Kode.M2]
                     ? "Ambil tang di gudang, lalu cabut tujuh paku sesuai urutan hari"

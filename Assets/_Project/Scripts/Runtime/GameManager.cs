@@ -175,6 +175,7 @@ namespace TheSending.Runtime
         {
             int malamLama = State != null ? State.MalamKe : s.MalamKe;
             if (State != null) State.Berubah -= Teruskan;
+            TujuanMalam.SelaraskanSaveLama(s);
             State = s;
             State.Berubah += Teruskan;
             StateDiganti?.Invoke();
