@@ -96,12 +96,11 @@ namespace TheSending.Runtime
 
         IEnumerator Pembuka()
         {
-            // Telepon: layar hitam, judul menunggu Spasi, lalu dialog di atas layar hitam (panel dialog di atas kartu).
-            yield return kartu.StartCoroutine(kartu.Tampilkan("Telepon dari Laras", "", 8f));
-            yield return kartu.StartCoroutine(kartu.KeHitam());
+            // Telepon: adegan dimulai dulu (pemain beku), judul menunggu Spasi lalu layar tetap hitam selama dialog.
             adegan.Mulai(bidikGapura);
             try
             {
+                yield return kartu.StartCoroutine(kartu.Tampilkan("Telepon dari Laras", "", 8f, tetapHitam: true));
                 yield return dialog.MulaiDanTunggu(dialogTelepon);
                 yield return kartu.StartCoroutine(kartu.DariHitam());
                 yield return dialog.MulaiDanTunggu(dialogOjek);
