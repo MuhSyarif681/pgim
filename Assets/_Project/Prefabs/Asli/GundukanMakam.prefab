@@ -54,39 +54,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.9, y: 0.40000004, z: 1.9999998}
   m_Center: {x: 0, y: 0.20000002, z: -0.000000059604645}
---- !u!1 &1334789431965641440
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7451231938909785076}
-  m_Layer: 0
-  m_Name: Makam
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7451231938909785076
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1334789431965641440}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4300295710015525962}
-  - {fileID: 4041668140012293958}
-  m_Father: {fileID: 4521171389309443315}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3463830213477783136
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,7 +85,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7451231938909785076}
+  m_Father: {fileID: 3451409826931402448}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3443935728745167363
 MeshFilter:
@@ -208,7 +175,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7451231938909785076}
+  m_Father: {fileID: 3451409826931402448}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7942171303378569214
 MeshFilter:
@@ -269,6 +236,39 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5321240237664056881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3451409826931402448}
+  m_Layer: 0
+  m_Name: Makam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3451409826931402448
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5321240237664056881}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4300295710015525962}
+  - {fileID: 4041668140012293958}
+  m_Father: {fileID: 4521171389309443315}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5359811319120328833
 GameObject:
   m_ObjectHideFlags: 0
@@ -298,6 +298,6 @@ Transform:
   m_LocalScale: {x: 0.022501115, y: 0.025446072, z: 0.019268077}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7451231938909785076}
+  - {fileID: 3451409826931402448}
   m_Father: {fileID: 3970846718942885540}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

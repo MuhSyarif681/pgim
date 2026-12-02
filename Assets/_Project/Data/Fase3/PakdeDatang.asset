@@ -20,7 +20,19 @@ MonoBehaviour:
     Akhir: 0
     Pilihan: []
   - Pembicara: Raka
-    Teks: Terima kasih, Pakde.
+    Teks: Terima kasih, Pakde. Repot-repot.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Pakde Darmo
+    Teks: Ibumu gimana? Sudah dibawa ke dokter?
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Ibu nggak mau, Pakde. Tiap diajak ke rumah sakit, Ibu marah.
     Terjemahan: 
     Efek: 
     Akhir: 0
@@ -28,7 +40,7 @@ MonoBehaviour:
   - Pembicara: Pakde Darmo
     Teks: Ibumu harus dibawa ke rumah sakit kota. Biayanya besar, Le. Pakde sudah ada pembeli untuk tanah di tepi sungai itu. Orangnya sudah siap bayar.
     Terjemahan: 
-    Efek: katanya:K4
+    Efek: 
     Akhir: 0
     Pilihan: []
   - Pembicara: Raka
@@ -52,6 +64,6 @@ MonoBehaviour:
   - Pembicara: Pakde Darmo
     Teks: (menghela napas keras) Ya sudah. Nanti kamu menyesal sendiri.
     Terjemahan: 
-    Efek: tujuan:PakdeDatang
+    Efek: katanya:K4; tujuan:PakdeDatang
     Akhir: 1
     Pilihan: []

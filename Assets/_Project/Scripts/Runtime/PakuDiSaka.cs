@@ -17,7 +17,13 @@ namespace TheSending.Runtime
         static bool PunyaTang =>
             GameManager.Instance != null && Inventaris.Punya(GameManager.Instance.State, Inventaris.Tang);
 
-        public override string Prompt => (PunyaTang ? "Cabut paku berukir " : "Paku berukir ") + hari;
+        // M3-6: peringatan sekali saat pertama memegang tang di depan saka; dibersihkan AlurMalam3.Start dan saat subsistem dimuat.
+        public static bool PeringatanTampil;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Reset() => PeringatanTampil = false;
+
+        public override string Prompt => PunyaTang ? "Cabut paku berukir " + hari : "Coba cabut paku berukir " + hari;
 
         public override bool BisaDiinteraksi
         {
@@ -32,8 +38,14 @@ namespace TheSending.Runtime
         {
             if (!PunyaTang)
             {
-                hud.Tampilkan("Pakunya tertanam dalam. Butuh tang dari gudang.");
+                hud.Tampilkan("(Raka mencoba mencabut dengan tangan) Wah, keras banget. Nggak bisa pakai tangan kosong.");
+                hud.Tampilkan("Kayaknya aku butuh tang. Di gudang mungkin ada.");
                 return;
+            }
+            if (!PeringatanTampil)
+            {
+                PeringatanTampil = true;
+                hud.Tampilkan("Hati-hati. Kalau salah urutan, Ibu yang menanggung sakitnya. Satu kesalahan saja bisa memperparah keadaan Ibu.");
             }
             var hasil = TujuhPaku.Cabut(GameManager.Instance.State, hari);
             if (hasil != HasilCabut.Ditolak) Dicabut?.Invoke(hasil);

@@ -17,5 +17,17 @@ MonoBehaviour:
     Teks: Kamis. Malam ini malam Jumat Legi.
     Terjemahan: 
     Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Tapi sekarang sudah lewat magrib. Kata Bapak dulu, hari Jawa berganti waktu magrib.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: 'Jadi malam ini sudah terhitung hari Jumat. Paku pertama: Jumat, lalu urut ke hari berikutnya.'
+    Terjemahan: 
+    Efek: 
     Akhir: 1
     Pilihan: []

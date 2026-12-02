@@ -42,6 +42,12 @@ namespace TheSending.Core
             s.Umumkan(Perubahan.Barang);
         }
 
+        public static void Hapus(GameState s, string id)
+        {
+            Wajib(id);
+            if (s.Barang.Remove(id)) s.Umumkan(Perubahan.Barang);
+        }
+
         static string[] Cari(string id)
         {
             foreach (var b in Daftar)

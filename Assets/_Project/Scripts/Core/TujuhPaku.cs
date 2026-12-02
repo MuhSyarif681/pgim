@@ -24,6 +24,13 @@ namespace TheSending.Core
             return true;
         }
 
+        // Tertangkap Sosok: semua paku tertancap lagi dan tang kembali ke rak (M3-8). M2, Kondisi Ibu, tujuan tidak disentuh.
+        public static void UlangSetelahTertangkap(GameState s)
+        {
+            s.PakuDicabut = 0;
+            Inventaris.Hapus(s, Inventaris.Tang);
+        }
+
         public static bool Selesai(GameState s) => s.PakuDicabut >= Jumlah;
 
         public static bool SudahDicabut(GameState s, Hari hari) => Array.IndexOf(Urutan, hari) < s.PakuDicabut;

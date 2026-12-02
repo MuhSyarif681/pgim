@@ -25,12 +25,12 @@ Transform:
   m_GameObject: {fileID: 1687939156703789098}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -1.1348035, y: 0.0063254833, z: -0.063640885}
+  m_LocalScale: {x: 0.84409946, y: 0.84409946, z: 0.84409946}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8634297688665888050}
-  m_Father: {fileID: 5482920838051003357}
+  - {fileID: 8190521640924682664}
+  m_Father: {fileID: 4694581941581968169}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1817781195715103918
 GameObject:
@@ -61,10 +61,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5482920838051003357}
+  - {fileID: 5106670424072931973}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3009529511242677014
+--- !u!1 &4636353488567432984
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -72,7 +72,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5482920838051003357}
+  - component: {fileID: 8190521640924682664}
   m_Layer: 0
   m_Name: Pintu Kamar Mandi
   m_TagString: Untagged
@@ -80,21 +80,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5482920838051003357
+--- !u!4 &8190521640924682664
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3009529511242677014}
+  m_GameObject: {fileID: 4636353488567432984}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.1348035, y: 0.0063254833, z: -0.063640885}
-  m_LocalScale: {x: 0.84409946, y: 0.84409946, z: 0.84409946}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5106670424072931973}
-  m_Father: {fileID: 4694581941581968169}
+  - {fileID: 8634297688665888050}
+  m_Father: {fileID: 5106670424072931973}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7686362940765162565
 GameObject:
@@ -127,7 +127,7 @@ Transform:
   m_LocalScale: {x: 1.186455, y: 1.186455, z: 1.186455}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5106670424072931973}
+  m_Father: {fileID: 8190521640924682664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7521193705338254974
 MeshFilter:

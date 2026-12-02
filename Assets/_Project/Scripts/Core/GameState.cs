@@ -30,6 +30,7 @@ namespace TheSending.Core
         public bool RitualDiketahui;
         public bool[] BahanRitual = new bool[Kode.JumlahBahanRitual];
         public string SceneAsal = "";          // scene terakhir sebelum kembali ke Scene_Desa (PetaScene.CatatAsal, K32-A)
+        [NonSerialized] public bool BaruTertangkapMalam3;   // tidak disimpan: AlurMalam3.Start menaruh Raka di gudang sekali (M3-8)
         public bool LarasMengunciDiri;         // Malam 5: dibentak, terbuka lagi dengan teh (KesaksianLaras)
         public int PakuDicabut;             // Malam 3: paku saka yang sudah dicabut berurutan (TujuhPaku)
 
