@@ -10,6 +10,9 @@ namespace TheSending.Runtime
         [SerializeField] PanelDialog panel;
         [SerializeField] DataDialog dialogSetelahObat;
 
+        // Sutradara bisa mengambil alih E pada Ibu (Malam 1 setelah adegan 23.00). Mengembalikan true jika ditangani.
+        public System.Func<bool> Sela { get; set; }
+
         public override string Prompt => "Beri obat Ibu";
 
         public override bool BisaDiinteraksi
@@ -23,6 +26,7 @@ namespace TheSending.Runtime
 
         public override void Interaksi()
         {
+            if (Sela != null && Sela()) return;
             var s = GameManager.Instance.State;
             if (KondisiIbu.BeriObat(s))
             {

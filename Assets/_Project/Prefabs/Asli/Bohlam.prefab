@@ -29,7 +29,7 @@ Transform:
   m_LocalScale: {x: 0.01454557, y: 0.01454557, z: 0.01454557}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2429284146877540848}
+  - {fileID: 6159688450645100470}
   m_Father: {fileID: 2254944241265689841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2830132475829948225
@@ -63,7 +63,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2429284146877540848}
+  m_Father: {fileID: 6159688450645100470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6811556890187710577
 MeshFilter:
@@ -155,7 +155,7 @@ Transform:
   - {fileID: 3622781742693423087}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &6965973560472142837
+--- !u!1 &6050058734471160433
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -163,7 +163,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2429284146877540848}
+  - component: {fileID: 6159688450645100470}
   m_Layer: 0
   m_Name: BbLght
   m_TagString: Untagged
@@ -171,13 +171,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2429284146877540848
+--- !u!4 &6159688450645100470
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6965973560472142837}
+  m_GameObject: {fileID: 6050058734471160433}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 0}

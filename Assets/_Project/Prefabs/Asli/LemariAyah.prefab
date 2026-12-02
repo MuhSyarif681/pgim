@@ -32,7 +32,7 @@ Transform:
   - {fileID: 3885176117480803661}
   - {fileID: 2950459930653318100}
   - {fileID: 3324546791879016636}
-  m_Father: {fileID: 5709840440189722857}
+  m_Father: {fileID: 2551890071443862681}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1274915224681912046
 GameObject:
@@ -63,7 +63,7 @@ Transform:
   m_LocalScale: {x: 1.3651273, y: 1.4681603, z: 0.88881207}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5709840440189722857}
+  - {fileID: 2551890071443862681}
   m_Father: {fileID: 285916656225138202}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1365714707152703675
@@ -120,7 +120,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.2, y: 2.0000002, z: 0.6}
   m_Center: {x: 0, y: 1.0000001, z: -0.000000029802322}
---- !u!1 &2249614855576687320
+--- !u!1 &2124492464991702603
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -128,7 +128,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5709840440189722857}
+  - component: {fileID: 2551890071443862681}
   m_Layer: 0
   m_Name: (Prb)Drawer1
   m_TagString: Untagged
@@ -136,13 +136,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
---- !u!4 &5709840440189722857
+--- !u!4 &2551890071443862681
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2249614855576687320}
+  m_GameObject: {fileID: 2124492464991702603}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}

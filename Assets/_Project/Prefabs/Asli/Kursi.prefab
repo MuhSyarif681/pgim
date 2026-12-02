@@ -29,7 +29,7 @@ Transform:
   m_LocalScale: {x: 0.6530446, y: 0.6176151, z: 0.493753}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5350908792823564643}
+  - {fileID: 9150503086307467601}
   m_Father: {fileID: 6862427556190203837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3598034186091073147
@@ -117,7 +117,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5350908792823564643}
+  m_Father: {fileID: 9150503086307467601}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3729343022100789333
 MeshFilter:
@@ -178,7 +178,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &7947356577164082388
+--- !u!1 &8826423767068735712
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -186,7 +186,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5350908792823564643}
+  - component: {fileID: 9150503086307467601}
   m_Layer: 0
   m_Name: (Prb)DiningChair
   m_TagString: Untagged
@@ -194,13 +194,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
   m_IsActive: 1
---- !u!4 &5350908792823564643
+--- !u!4 &9150503086307467601
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7947356577164082388}
+  m_GameObject: {fileID: 8826423767068735712}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}

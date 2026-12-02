@@ -5,13 +5,13 @@ using UnityEngine;
 namespace TheSending.Runtime
 {
     // Sutradara Malam 1 (Game Story, Malam 1): kartu bab, aktivitas berurutan (tas, mandi, masak, makan, tidur),
-    // cutscene pukul 23.00 (dipicu tidur), tutorial memotret, penutup bab.
+    // terbangun pukul 23.00, adegan dari ambang pintu kamar Ibu, listrik padam, saklar, tutorial memotret, penutup bab, kursi.
     // Obat (PemberiObat, JadwalObat) dan gembok (LemariAyah) berjalan sendiri.
     public class AlurMalam1 : MonoBehaviour
     {
-        const float LamaKejang = 3f, LamaKartuAktivitas = 3f;
+        const float LamaKejang = 2.5f, LamaKartuAktivitas = 3f;
         // Nama SignalAsset di Timeline Malam1_Cutscene23 (PembuatRumahKeluarga memakai konstanta yang sama).
-        public const string SinyalKejang = "Kejang", SinyalPaku = "Paku", SinyalPadam = "Padam", SinyalLangkah = "Langkah";
+        public const string SinyalKejang = "Kejang", SinyalPaku = "Paku";
 
         [SerializeField] KameraAdegan adegan;
         [SerializeField] KartuTeks kartu;
@@ -19,22 +19,26 @@ namespace TheSending.Runtime
         [SerializeField] Hud hud;
         [SerializeField] PemainGerak pemain;
         [SerializeField] DataDialog dialogPenutup;
-        [SerializeField] Transform titikMulai, bidikIbu, ibu;
+        [SerializeField] Transform titikMulai, titikBangun, bidikAmbang, ibu;
+        [SerializeField] ZonaPemicu zonaAmbang;
+        [SerializeField] PemberiObat pemberiObat;
+        [SerializeField] KursiTunggu kursi;
         [SerializeField] PemutarTimeline timeline23;
         [SerializeField] GameObject larasRuangTengah, larasBerdoa, paku, darah, teplok;
         // Aktivitas: benda hanya berprompt saat gilirannya (InteraktifAlur.Aktif).
-        [SerializeField] InteraktifAlur tas, bak, kompor, larasMakan, ranjang;
+        [SerializeField] InteraktifAlur tas, bak, kompor, larasMakan, ranjang, saklar;
         [SerializeField] Transform titikSofa, bidikSofa, titikLarasSofa;
         [SerializeField] GameObject[] mangkuk = new GameObject[0];
-        [SerializeField] DataDialog dialogMakan;
+        [SerializeField] DataDialog dialogMakan, dialogPanik, dialogIbuDiam, dialogListrik, dialogTeplok;
         [SerializeField] Light[] lampuListrik = new Light[0];
         [SerializeField] Suara suaraBatuk, suaraPaku, suaraListrik, suaraLangkah, musikDrone;   // tanpa bisikan doa: suara tokoh ditunda
 
-        bool berjalan, sibuk, penutupSudah, sudahMasak, obatDiumumkan;   // shortcut: sudahMasak tidak disimpan, kompor ulang setelah Lanjutkan
+        bool berjalan, sibuk, penutupSudah, sudahMasak, obatDiumumkan;
+        bool bangunMulai, cutsceneMulai, padamBerjalan, padamSelesai, ibuDiamSudah, ibuBicara;   // shortcut: sudahMasak tidak disimpan, kompor ulang setelah Lanjutkan
 
         void Awake()
         {
-            foreach (var b in new[] { tas, bak, kompor, larasMakan, ranjang }) b.Aktif = false;   // Prolog: belum waktunya
+            foreach (var b in new[] { tas, bak, kompor, larasMakan, ranjang, saklar }) b.Aktif = false;   // Prolog: belum waktunya
         }
 
         void OnEnable()
@@ -45,6 +49,9 @@ namespace TheSending.Runtime
             kompor.Ditekan += SaatMasak;
             larasMakan.Ditekan += SaatMakan;
             ranjang.Ditekan += SaatRanjang;
+            saklar.Ditekan += SaatSaklar;
+            zonaAmbang.Masuk += SaatAmbang;
+            pemberiObat.Sela = SelaIbu;
         }
 
         void OnDisable()
@@ -55,6 +62,9 @@ namespace TheSending.Runtime
             kompor.Ditekan -= SaatMasak;
             larasMakan.Ditekan -= SaatMakan;
             ranjang.Ditekan -= SaatRanjang;
+            saklar.Ditekan -= SaatSaklar;
+            zonaAmbang.Masuk -= SaatAmbang;
+            pemberiObat.Sela = null;
         }
 
         void SaatSinyal(string nama)
@@ -63,8 +73,6 @@ namespace TheSending.Runtime
             {
                 case SinyalKejang: suaraBatuk.Putar(); StartCoroutine(Kejang()); break;
                 case SinyalPaku: darah.SetActive(true); paku.SetActive(true); suaraPaku.Putar(); break;
-                case SinyalPadam: suaraBatuk.Hentikan(); suaraListrik.Putar(); Padamkan(); break;
-                case SinyalLangkah: suaraLangkah.Putar(); break;
                 default: Debug.LogWarning($"AlurMalam1: sinyal tidak dikenal '{nama}'.", this); break;
             }
         }
@@ -99,7 +107,13 @@ namespace TheSending.Runtime
             pemain.Pindah(titikMulai);
             obatDiumumkan = GameManager.Instance.State.ObatSudahDiberikan;
             // Save yang dibuat setelah cutscene (tombol uji F5): rumah langsung dalam keadaan sesudahnya.
-            if (TujuanMalam.Sudah(GameManager.Instance.State, TujuanMalam.Cutscene23)) KeadaanSetelahAdegan();
+            var st = GameManager.Instance.State;
+            if (TujuanMalam.Sudah(st, TujuanMalam.Cutscene23))
+            {
+                KeadaanSetelahAdegan();
+                if (TujuanMalam.Sudah(st, TujuanMalam.NyalakanListrik)) { Padamkan(); padamSelesai = true; }
+                else StartCoroutine(PadamSetelahAdegan());   // padam dan langkah di atap belum sempat terjadi
+            }
             yield return kartu.StartCoroutine(kartu.Tampilkan(
                 "Malam 1: Paku Pertama",
                 "Malam Rabu Wage\n\nTujuan: Mengenal rumah, memberi obat, dan mencari tahu apa yang terjadi", 5f));
@@ -125,7 +139,7 @@ namespace TheSending.Runtime
                 if (TujuanMalam.Sudah(s, TujuanMalam.Tidur)) MulaiBangun();   // save/checkpoint sesudah tidur
                 return;
             }
-            if (!TujuanMalam.Sudah(s, TujuanMalam.PotretPaku)) return;
+            if (!TujuanMalam.Sudah(s, TujuanMalam.PotretPaku) || !TujuanMalam.Sudah(s, TujuanMalam.NyalakanListrik)) return;
             if (!penutupSudah) StartCoroutine(Penutup());
             else if (PergantianMalam.BisaLanjut(s)) StartCoroutine(GantiMalam(s));
         }
@@ -139,6 +153,7 @@ namespace TheSending.Runtime
             kompor.Aktif = id == TujuanMalam.MakanBersama && !sudahMasak;
             larasMakan.Aktif = id == TujuanMalam.MakanBersama && sudahMasak;
             ranjang.Aktif = TujuanMalam.Sudah(s, TujuanMalam.MakanBersama) && !TujuanMalam.Sudah(s, TujuanMalam.Tidur);
+            saklar.Aktif = id == TujuanMalam.NyalakanListrik && padamSelesai;
         }
 
         void SaatTas() => StartCoroutine(Aktivitas(TujuanMalam.TaruhTas, 5f, "Raka menaruh tasnya.",
@@ -164,9 +179,8 @@ namespace TheSending.Runtime
                 if (id != null) TujuanMalam.Selesaikan(s, id); else sudahMasak = true;
                 yield return kartu.StartCoroutine(kartu.Tampilkan(JamGim.Format(s.MenitGim), isiKartu, LamaKartuAktivitas));
             }
-            finally { adegan.Selesai(); }
+            finally { adegan.Selesai(); sibuk = false; }
             foreach (var m in monolog) hud.Tampilkan(m);
-            sibuk = false;
         }
 
         // Makan bersama: layar hitam, Raka dan Laras di sofa, dialog, kartu +30 menit, lalu kembali.
@@ -196,10 +210,9 @@ namespace TheSending.Runtime
                 TujuanMalam.Selesaikan(s, TujuanMalam.MakanBersama);
                 yield return kartu.StartCoroutine(kartu.DariHitam());
             }
-            finally { adegan.Selesai(); }
+            finally { adegan.Selesai(); sibuk = false; }
             hud.Tampilkan("Laras kelihatan lega ada aku di rumah.");
             hud.Tampilkan("Lemari Bapak di kamar Ibu masih digembok. Mungkin ada catatan Bapak di sana.");
-            sibuk = false;
         }
 
         void SaatRanjang()
@@ -222,42 +235,150 @@ namespace TheSending.Runtime
                 TujuanMalam.Selesaikan(s, TujuanMalam.Tidur);
                 JamGim.TidurSampai23(s);
                 yield return kartu.StartCoroutine(kartu.Tampilkan(JamGim.Format(s.MenitGim), "Raka tertidur...", LamaKartuAktivitas, true));
-                pemain.Pindah(titikMulai);
+                pemain.Pindah(titikBangun);
                 yield return kartu.StartCoroutine(kartu.DariHitam());
             }
-            finally { adegan.Selesai(); }
-            sibuk = false;
+            finally { adegan.Selesai(); sibuk = false; }
             MulaiBangun();
         }
 
-        // Dipanggil setelah tidur (atau saat save sesudah tidur dimuat). Sementara: cutscene 23.00 lama (Task 5 menggantinya).
+        // Dipanggil setelah tidur (atau saat save sesudah tidur dimuat): batuk, teriakan Laras, kontrol kembali.
+        // Masuk zona ambang pintu kamar Ibu lalu memicu Cutscene23.
         public void MulaiBangun()
         {
-            var s = GameManager.Instance.State;
-            if (!TujuanMalam.Sudah(s, TujuanMalam.Cutscene23)) StartCoroutine(Cutscene23(s));
+            if (bangunMulai || TujuanMalam.Sudah(GameManager.Instance.State, TujuanMalam.Cutscene23)) return;
+            bangunMulai = true;
+            StartCoroutine(Bangun());
         }
 
-        // Game Story: pukul 23.00 Ibu kejang lalu memuntahkan darah dan tiga paku berkarat. Listrik padam.
-        // Terdengar langkah berat di atap. Urutan dan kamera ada di Timeline Malam1_Cutscene23 (Task 13):
-        // 0 kejang + batuk, 3 paku + darah, 5 listrik padam, 6,5 potong ke plafon + langkah, selesai 11,5 detik.
+        IEnumerator Bangun()
+        {
+            sibuk = true;
+            try
+            {
+                pemain.Pindah(titikBangun);
+                suaraBatuk.Putar();
+                yield return dialog.MulaiDanTunggu(dialogPanik);
+                hud.Tampilkan("Ibu?! Itu suara Laras!");
+            }
+            finally { sibuk = false; }
+        }
+
+        void SaatAmbang()
+        {
+            var s = GameManager.Instance.State;
+            if (s.MalamKe != 1 || sibuk || cutsceneMulai || !bangunMulai) return;
+            if (!TujuanMalam.Sudah(s, TujuanMalam.Tidur) || TujuanMalam.Sudah(s, TujuanMalam.Cutscene23)) return;
+            StartCoroutine(Cutscene23(s));
+        }
+
+        // Game Story: Ibu kejang lalu memuntahkan darah dan paku berkarat. Adegan sekitar 2,5 detik dari ambang pintu
+        // (Timeline Malam1_Cutscene23: sinyal Kejang dan Paku). Listrik padam sesudahnya (PadamSetelahAdegan).
         IEnumerator Cutscene23(GameState s)
         {
             sibuk = true;
-            adegan.Mulai(bidikIbu);
+            cutsceneMulai = true;
+            adegan.Mulai(bidikAmbang);
             try
             {
-                pemain.Pindah(titikMulai);   // Raka sudah di samping ranjang saat adegan selesai
+                larasRuangTengah.SetActive(false);
+                larasBerdoa.SetActive(true);   // Laras berlutut menangis di samping ranjang
                 musikDrone.Putar();
                 yield return timeline23.PutarDanTunggu();
-                KeadaanSetelahAdegan();      // juga menjadi cadangan jika ada sinyal yang tidak terpicu
+                KeadaanSetelahAdegan();        // juga menjadi cadangan jika ada sinyal yang tidak terpicu
             }
-            finally { adegan.Selesai(); }
+            finally { adegan.Selesai(); sibuk = false; }
             TujuanMalam.Selesaikan(s, TujuanMalam.Cutscene23);
-            TujuanMalam.Selesaikan(s, TujuanMalam.NyalakanListrik);   // sementara: saklar listrik datang di Task 5
-            hud.Tampilkan("Listriknya padam... Tadi itu langkah di atap? Ada paku di lantai, ada darah.");
-            hud.Tampilkan("Arahkan kamera ke paku di lantai, lalu tekan [Q] untuk memotret.");
-            hud.Tampilkan("Foto petunjuk masuk Papan Bukti di Jurnal [Tab].");
-            sibuk = false;
+            hud.Tampilkan("Ibu... Ya Allah, Ibu muntah darah.");
+            hud.Tampilkan("Itu... paku? Ada paku di darahnya.");
+            StartCoroutine(PadamSetelahAdegan());
+        }
+
+        // E pada Ibu setelah adegan, sebelum listrik padam: Ibu tidak menjawab.
+        bool SelaIbu()
+        {
+            var s = GameManager.Instance.State;
+            if (s.MalamKe != 1 || !TujuanMalam.Sudah(s, TujuanMalam.Cutscene23) || TujuanMalam.Sudah(s, TujuanMalam.NyalakanListrik)
+                || ibuDiamSudah || ibuBicara) return false;
+            StartCoroutine(IbuDiam());
+            return true;
+        }
+
+        IEnumerator IbuDiam()
+        {
+            ibuBicara = true;
+            try { yield return dialog.MulaiDanTunggu(dialogIbuDiam); }
+            finally { ibuBicara = false; ibuDiamSudah = true; }
+        }
+
+        // Padam setelah dialog Ibu atau 3 detik waktu gim (urutan GS: padam, lalu langkah di atap).
+        IEnumerator PadamSetelahAdegan()
+        {
+            if (padamBerjalan) yield break;
+            padamBerjalan = true;
+            while (sibuk) yield return null;
+            for (float t = 0f; t < 3f && !ibuDiamSudah; t += Time.deltaTime) yield return null;
+            while (ibuBicara) yield return null;
+            sibuk = true;
+            try
+            {
+                suaraBatuk.Hentikan();
+                suaraListrik.Putar();
+                foreach (var lampu in lampuListrik) lampu.enabled = false;
+                yield return Tunggu(1.5f);
+                suaraLangkah.Putar();
+                yield return Tunggu(2f);
+                yield return dialog.MulaiDanTunggu(dialogListrik);
+                hud.Tampilkan("Tadi itu... langkah di atap? Ah, nanti dulu. Nyalakan listrik.");
+                padamSelesai = true;
+            }
+            finally { sibuk = false; }
+        }
+
+        // Tunggu dalam waktu gim (berhenti saat jeda); tanpa WaitForSeconds.
+        static IEnumerator Tunggu(float detik)
+        {
+            for (float t = 0f; t < detik; t += Time.deltaTime) yield return null;
+        }
+
+        void SaatSaklar()
+        {
+            if (!sibuk) StartCoroutine(Saklar());
+        }
+
+        // Lampu menyala sekitar 1 detik, berkedip tiga kali, lalu padam lagi; Laras menyalakan teplok.
+        IEnumerator Saklar()
+        {
+            sibuk = true;
+            var s = GameManager.Instance.State;
+            try
+            {
+                void Lampu(bool nyala) { foreach (var l in lampuListrik) l.enabled = nyala; }
+                suaraListrik.Putar();
+                Lampu(true);
+                yield return Tunggu(1f);
+                for (int i = 0; i < 3; i++)
+                {
+                    Lampu(false);
+                    yield return Tunggu(0.15f);
+                    Lampu(true);
+                    yield return Tunggu(0.15f);
+                }
+                Lampu(false);
+                suaraListrik.Putar();
+                hud.Tampilkan("Nyala... eh, mati lagi. Saklarnya turun sendiri.");
+                yield return Tunggu(1f);
+                yield return dialog.MulaiDanTunggu(dialogTeplok);
+                Padamkan();
+                TujuanMalam.Selesaikan(s, TujuanMalam.NyalakanListrik);
+                if (!TujuanMalam.Sudah(s, TujuanMalam.PotretPaku))
+                {
+                    hud.Tampilkan("Paku itu... aku harus memotretnya. Nggak ada yang bakal percaya kalau nggak ada buktinya.");
+                    hud.Tampilkan("Arahkan kamera ke paku di lantai, lalu tekan [Q] untuk memotret.");
+                    hud.Tampilkan("Foto petunjuk masuk Papan Bukti di Jurnal [Tab].");
+                }
+            }
+            finally { sibuk = false; }
         }
 
         // Pengganti animasi kejang sampai model Mixamo datang: tubuh Ibu berguncang.
@@ -278,7 +399,6 @@ namespace TheSending.Runtime
             paku.SetActive(true);
             larasRuangTengah.SetActive(false);
             larasBerdoa.SetActive(true);   // Laras menangis sambil berdoa di samping ranjang
-            Padamkan();
         }
 
         void Padamkan()
@@ -291,8 +411,21 @@ namespace TheSending.Runtime
         {
             sibuk = true;
             penutupSudah = true;
-            yield return dialog.MulaiDanTunggu(dialogPenutup);
-            sibuk = false;
+            try
+            {
+                yield return dialog.MulaiDanTunggu(dialogPenutup);
+                adegan.Mulai();
+                try
+                {
+                    yield return kartu.StartCoroutine(kartu.KeHitam());
+                    larasBerdoa.SetActive(false);   // Laras ke kamarnya
+                    yield return kartu.StartCoroutine(kartu.DariHitam());
+                }
+                finally { adegan.Selesai(); }
+                hud.Tampilkan("Aku tidur di kursi saja, dekat Ibu.");
+                kursi.IstirahatDibuka = true;
+            }
+            finally { sibuk = false; }
         }
 
         IEnumerator GantiMalam(GameState s)

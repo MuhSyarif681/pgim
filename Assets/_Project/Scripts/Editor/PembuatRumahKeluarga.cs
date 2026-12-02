@@ -46,6 +46,10 @@ namespace TheSending.EditorTools
             Set(prolog, "malam1", malam1);
             Set(prolog, "titikMulai", Titik("TitikMulaiProlog", new Vector3(0f, 0.05f, 1.2f), new Vector3(0f, 0.05f, 6f)));
             Set(malam1, "dialogPenutup", PembuatDataFase1.Muat(PembuatDataFase1.PenutupMalam1));
+            Set(malam1, "dialogPanik", PembuatDataFase1.Muat(PembuatDataFase1.LarasPanik));
+            Set(malam1, "dialogIbuDiam", PembuatDataFase1.Muat(PembuatDataFase1.IbuDiam));
+            Set(malam1, "dialogListrik", PembuatDataFase1.Muat(PembuatDataFase1.LarasListrik));
+            Set(malam1, "dialogTeplok", PembuatDataFase1.Muat(PembuatDataFase1.LarasTeplok));
 
             var (pintuGudang, pintuBelakang) = Bangunan();
             // Kunci gudang hanya ada di Malam 2; mulai Malam 3 gudang selalu terbuka (pintunya tidak ada).
@@ -444,6 +448,7 @@ namespace TheSending.EditorTools
             var kursi = PembuatPengganti.Pasang("Kursi", null, new Vector3(-3.6f, 0f, 4.6f), 135f).AddComponent<KursiTunggu>();   // diputar tim
             Set(kursi, "kartu", rig.Kartu);
             SetTeks(kursi, "prompt", "Kursi");
+            Set(malam1, "kursi", kursi);
 
             // Ibu: objek logika di atas kasur (permukaan kasur y = 0.54). Adegan hanya mengguncang visualnya.
             var ibu = Logika("Ibu", new Vector3(-6.2f, 0.54f, 6f), new Vector3(1.1f, 0.5f, 1.9f));
@@ -453,6 +458,7 @@ namespace TheSending.EditorTools
             Set(obat, "panel", rig.Dialog);
             Set(obat, "dialogSetelahObat", PembuatDataFase1.Muat(PembuatDataFase1.IbuSetelahObat));
             Set(malam1, "ibu", visualIbu.transform);
+            Set(malam1, "pemberiObat", obat);
             // K14-A: wajah Ibu memucat mengikuti Kondisi Ibu. Hanya renderer kepala model tokoh.
             var kulit = System.Array.FindAll(visualIbu.GetComponentsInChildren<Renderer>(), r => r.name == "head");
             if (kulit.Length > 0) SetDaftar(visualIbu.AddComponent<WajahIbu>(), "kulit", kulit);
@@ -473,29 +479,29 @@ namespace TheSending.EditorTools
 
             Set(prolog, "zonaKamarIbu", Zona("ZonaKamarIbu", new Vector3(-4.2f, 1.2f, 6f), new Vector3(1.4f, 2.4f, 2.4f)));
             Set(malam1, "titikMulai", Titik("TitikSampingRanjang", new Vector3(-4.6f, 0.05f, 6f), new Vector3(-6.2f, 0.05f, 6f)));
+            // Bangun di samping ranjang Raka (ranjang di x -6,2; z 1,12), menghadap pintu kamar.
+            Set(malam1, "titikBangun", Titik("TitikBangunRaka", new Vector3(-4.9f, 0.05f, 1.5f), new Vector3(-3f, 0.05f, 2f)));
             var bidikIbu = Titik("BidikIbu", new Vector3(-4.3f, 1.7f, 5.2f), new Vector3(-6.2f, 0.7f, 6f));
             Set(prolog, "bidikIbu", bidikIbu);
-            Set(malam1, "bidikIbu", bidikIbu);
-            Cutscene23(rig, malam1, bidikIbu);
+            // Ambang pintu kamar Ibu (pintu di x -3, z 6): masuk zona memicu Cutscene23 Malam 1.
+            Set(malam1, "zonaAmbang", Zona("ZonaAmbangKamarIbu", new Vector3(-3.2f, 1.2f, 6f), new Vector3(0.5f, 2.4f, 1.6f)));
+            Cutscene23(rig, malam1);
             return visualIbu.transform;   // Malam 3: Ibu menjerit (diguncang AlurMalam3)
         }
 
-        // Timeline Malam1_Cutscene23 (11,5 detik), urutan sama dengan Game Story Malam 1:
-        // 0 kejang + batuk (3 detik), 3 paku + darah, 5 listrik padam, 6,5 potong ke plafon + langkah di atap.
-        static void Cutscene23(Rig rig, AlurMalam1 malam1, Transform bidikIbu)
+        // Timeline Malam1_Cutscene23 (2,5 detik): kamera di ambang pintu kamar Ibu menatap ranjang, mendekat sedikit.
+        // Kejang + batuk di awal, darah + paku jatuh pada 0,8 detik. Padam dan langkah di atap dipicu kode (AlurMalam1).
+        static void Cutscene23(Rig rig, AlurMalam1 malam1)
         {
-            var dekat = Titik("BidikIbuDekat", new Vector3(-4.8f, 1.6f, 5.5f), new Vector3(-6.2f, 0.7f, 6f));
-            var atap = Titik("BidikAtap", new Vector3(-5f, 1f, 5.5f), new Vector3(-5.5f, 3f, 6.5f));
-            var c = PembuatTimeline.Buat("Malam1_Cutscene23", 11.5f);
-            // Kamera mendekat pelan ke ranjang, lalu potong ke plafon dan diam di sana.
-            PembuatTimeline.Gerak(c.Tl, c.Director, rig.KameraCutscene.gameObject,
-                (0f, bidikIbu), (6.49f, dekat), (6.5f, atap), (11.5f, atap));
-            PembuatTimeline.Sinyal(c.Tl, 0.05f, AlurMalam1.SinyalKejang);
-            PembuatTimeline.Sinyal(c.Tl, 3f, AlurMalam1.SinyalPaku);
-            PembuatTimeline.Sinyal(c.Tl, 5f, AlurMalam1.SinyalPadam);
-            PembuatTimeline.Sinyal(c.Tl, 6.5f, AlurMalam1.SinyalLangkah);
+            var ambang = Titik("BidikAmbangIbu", new Vector3(-3.1f, 1.6f, 6f), new Vector3(-6.2f, 0.6f, 6f));
+            var dekat = Titik("BidikAmbangIbuDekat", new Vector3(-3.6f, 1.55f, 6f), new Vector3(-6.2f, 0.6f, 6f));
+            var c = PembuatTimeline.Buat("Malam1_Cutscene23", 2.5f);
+            PembuatTimeline.Gerak(c.Tl, c.Director, rig.KameraCutscene.gameObject, (0f, ambang), (2.5f, dekat));
+            PembuatTimeline.Sinyal(c.Tl, 0.05f, AlurMalam1.SinyalKejang);   // 0,05: marker di 0 tepat bisa terlewat
+            PembuatTimeline.Sinyal(c.Tl, 0.8f, AlurMalam1.SinyalPaku);
             PembuatTimeline.Simpan(c.Tl);
             Set(malam1, "timeline23", c.Pemutar);
+            Set(malam1, "bidikAmbang", ambang);
         }
 
         // Objek yang baru dinyalakan AlurMalam1 pada cutscene 23.00. Semuanya dibuat nonaktif.
@@ -560,9 +566,11 @@ namespace TheSending.EditorTools
         // (AlurMalam1). Logika dibuat sedikit lebih besar dari dekor/perabot di bawahnya supaya sinar E mengenainya dulu.
         static void AktivitasMalam1(Rig rig, AlurMalam1 malam1)
         {
+            var logika = new System.Collections.Generic.List<Object>();
             InteraktifAlur Benda(string nama, Vector3 posisi, Vector3 ukuran, string prompt, string visual = null)
             {
                 var g = Logika(nama, posisi, ukuran);
+                logika.Add(g);
                 if (visual != null) PembuatPengganti.Pasang(visual, g.transform, Vector3.zero);
                 var a = g.AddComponent<InteraktifAlur>();
                 SetTeks(a, "prompt", prompt);
@@ -572,6 +580,10 @@ namespace TheSending.EditorTools
             Set(malam1, "bak", Benda("BakMandiLogika", new Vector3(6.435f, 0f, 0.579f), new Vector3(1.15f, 0.95f, 1.15f), "Mandi"));
             Set(malam1, "kompor", Benda("KomporLogika", new Vector3(-4.209f, 0.85f, 8.5f), new Vector3(0.8f, 0.3f, 0.6f), "Masak mi"));
             Set(malam1, "ranjang", Benda("RanjangRakaLogika", new Vector3(-6.2f, 0f, 1.12f), new Vector3(1.3f, 0.9f, 2f), "Istirahat"));
+            // Kotak saklar PCB pengganti di dinding dekat pintu depan (sisi dalam, z 0,1); logika sedikit lebih besar dari kotak.
+            var kotakSaklar = Balok("KotakSaklar", new Vector3(1.4f, 1.25f, 0.06f), new Vector3(0.22f, 0.3f, 0.06f), "Logam");
+            Object.DestroyImmediate(kotakSaklar.GetComponent<Collider>());
+            Set(malam1, "saklar", Benda("SaklarListrikLogika", new Vector3(1.4f, 1.05f, 0.1f), new Vector3(0.32f, 0.4f, 0.12f), "Nyalakan saklar"));
 
             // Makan di sofa: Raka berdiri di depan sofa, Laras di dudukan, kamera dari timur; mangkuk di atas bale-bale.
             Set(malam1, "titikSofa", Titik("TitikSofaRaka", new Vector3(0.15f, 0.05f, 3.55f), new Vector3(2.8f, 0.05f, 3.55f)));
@@ -582,6 +594,12 @@ namespace TheSending.EditorTools
             foreach (var m in new[] { mi1, mi2 }) m.SetActive(false);
             SetDaftar(malam1, "mangkuk", new Object[] { mi1, mi2 });
             Set(malam1, "dialogMakan", PembuatDataFase1.Muat(PembuatDataFase1.MakanBersama));
+
+            // Benda aktivitas hanya ada di Malam 1: collider-nya tidak boleh menghalangi sinar E/Q malam lain (kotak sepatu, kotak kayu).
+            var hanyaMalam1 = malam1.gameObject.AddComponent<AktifDiMalam>();
+            SetAngka(hanyaMalam1, "dari", 1);
+            SetAngka(hanyaMalam1, "sampai", 1);
+            SetDaftar(hanyaMalam1, "sasaran", logika.ToArray());
         }
 
         static void SuaraDanJadwal(Rig rig, GameObject sutradara, AlurMalam1 malam1)

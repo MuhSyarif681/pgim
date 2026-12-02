@@ -17,7 +17,8 @@ namespace TheSending.EditorTools
         internal const string Ojek = "Ojek", LarasSambutan = "LarasSambutan", BidanWulan = "BidanWulan",
             IbuProlog = "IbuProlog", MakanBersama = "MakanBersama", IbuSetelahObat = "IbuSetelahObat",
             TeguranObat = "TeguranObat", FotoKeluarga = "FotoKeluarga", PenutupMalam1 = "PenutupMalam1",
-            Kalender = "Kalender", TeleponLaras = "TeleponLaras";
+            Kalender = "Kalender", TeleponLaras = "TeleponLaras",
+            LarasPanik = "LarasPanik", IbuDiam = "IbuDiam", LarasListrik = "LarasListrik", LarasTeplok = "LarasTeplok";
 
         // Game Story 10.3: Halaman 2 adalah tabel aksara Jawa. Gambar tabelnya tampil di panel aksara (Malam 2, K10);
         // di Jurnal halaman ini berisi urutan baca dan sandhangan.
@@ -86,7 +87,19 @@ namespace TheSending.EditorTools
                 B("Tulisan Bapak", "Kodenya: tahun rumah ini berdiri."));
             Simpan(PenutupMalam1,
                 B("Laras", "Mas, Bapak dulu juga begini. Tujuh malam, terus..."),
-                B("Raka", "Ras, sudah. Besok kita bawa Ibu ke rumah sakit, mau nggak mau."));
+                B("Raka", "Ras, sudah. Besok kita bawa Ibu ke rumah sakit, mau nggak mau."),
+                B("Raka", "Kamu istirahat di kamarmu, ya. Biar aku yang jaga Ibu malam ini."),
+                B("Laras", "Mas yakin? ...Ya sudah. Aku doain Ibu dari kamar."));
+            Simpan(LarasPanik,
+                B("Laras (dari jauh)", "Mas! Mas Raka! Ibu, Mas!"));
+            Simpan(IbuDiam,
+                B("Raka", "Bu? Ibu... ini Raka. Ibu dengar aku?"),
+                B("Ibu", "..."),
+                B("Raka", "(Ibu cuma menatap kosong ke langit-langit.)"));
+            Simpan(LarasListrik,
+                B("Laras", "Mas! Listriknya mati! Saklarnya di kotak dekat pintu depan, Mas. Tolong nyalakan, aku jaga Ibu."));
+            Simpan(LarasTeplok,
+                B("Laras (dari kamar Ibu)", "Nggak apa-apa, Mas, aku nyalakan teplok saja."));
             Simpan(Kalender,
                 B("Raka", "Selasa, Malam Rabu Wage. Hari pertama aku di rumah lagi."));
 
