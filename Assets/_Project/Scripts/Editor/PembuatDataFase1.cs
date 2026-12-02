@@ -17,7 +17,7 @@ namespace TheSending.EditorTools
         internal const string Ojek = "Ojek", LarasSambutan = "LarasSambutan", BidanWulan = "BidanWulan",
             IbuProlog = "IbuProlog", LarasKronologi = "LarasKronologi", IbuSetelahObat = "IbuSetelahObat",
             TeguranObat = "TeguranObat", FotoKeluarga = "FotoKeluarga", PenutupMalam1 = "PenutupMalam1",
-            Kalender = "Kalender";
+            Kalender = "Kalender", TeleponLaras = "TeleponLaras";
 
         // Game Story 10.3: Halaman 2 adalah tabel aksara Jawa. Gambar tabelnya tampil di panel aksara (Malam 2, K10);
         // di Jurnal halaman ini berisi urutan baca dan sandhangan.
@@ -35,6 +35,19 @@ namespace TheSending.EditorTools
             AssetDatabase.Refresh();
 
             // Prolog
+            Simpan(TeleponLaras,
+                B("Raka", "Halo, Ras? Tumben telepon malam-malam."),
+                B("Laras", "Mas... Mas Raka... (terisak)"),
+                B("Raka", "Ras? Kamu kenapa? Kok nangis?"),
+                B("Laras", "Ibu, Mas. Ibu sakit. Sudah dua minggu nggak mau makan, badannya dingin terus."),
+                B("Raka", "Sudah dibawa ke puskesmas?"),
+                B("Laras", "Bu Bidan Wulan sudah datang. Tapi Ibu aneh, Mas. Kadang diam saja, matanya kosong. Kadang manggil-manggil nama Bapak."),
+                B("Raka", "Nama Bapak?"),
+                B("Laras", "Tadi Ibu muntah lagi... ada rambutnya, ada pakunya, Mas."),
+                B("Raka", "Paku? Kamu salah lihat kali, Ras."),
+                B("Laras", "Aku takut, Mas. Aku sendirian di rumah. Mas pulang, ya? Tolong..."),
+                B("Raka", "Iya, iya. Besok pagi aku berangkat. Kamu jaga Ibu dulu, ya. Jangan nangis lagi."),
+                B("Laras", "Cepat ya, Mas..."));
             Simpan(Ojek,
                 B("Sopir", "Sampai sini saja, Mas. Sudah mau magrib, saya nggak berani lewat kebun bambu."));
             Simpan(LarasSambutan,
@@ -73,7 +86,7 @@ namespace TheSending.EditorTools
 
             IsiJurnal();
             AssetDatabase.SaveAssets();
-            Debug.Log($"Data Fase 1 dibuat: 10 dialog di {Folder}, 4 isi Jurnal.");
+            Debug.Log($"Data Fase 1 dibuat: 11 dialog di {Folder}, 4 isi Jurnal.");
         }
 
         internal static DataDialog Muat(string nama) =>

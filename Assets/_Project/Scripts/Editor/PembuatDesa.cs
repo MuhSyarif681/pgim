@@ -36,6 +36,7 @@ namespace TheSending.EditorTools
             Set(sutradara, "dialog", rig.Dialog);
             Set(sutradara, "hud", rig.Hud);
             Set(sutradara, "dialogOjek", PembuatDataFase1.Muat(PembuatDataFase1.Ojek));
+            Set(sutradara, "dialogTelepon", PembuatDataFase1.Muat(PembuatDataFase1.TeleponLaras));
 
             // Gapura dan mobil yang mengantar Raka, parkir di luar gapura menghadap ke selatan.
             DekorDesa();
@@ -55,6 +56,19 @@ namespace TheSending.EditorTools
             Set(sutradara, "zonaSenter", Zona("ZonaSenter", new Vector3(0f, 1.5f, 18f), selebarJalan));
             Set(sutradara, "zonaAzan", Zona("ZonaAzan", new Vector3(0f, 1.5f, 58f), selebarJalan));
             Set(sutradara, "zonaBuSumi", Zona("ZonaBuSumi", new Vector3(0f, 1.5f, 72f), selebarJalan));
+
+            // Monolog perjalanan Prolog (sekali per zona); zona hanya didengar AlurProlog, yang mati di luar Prolog.
+            var zonaMonolog = new[]
+            {
+                Zona("ZonaMonologJalan", new Vector3(0f, 1.5f, 9f), selebarJalan),
+                Zona("ZonaMonologBambu", new Vector3(0f, 1.5f, 26f), selebarJalan),
+                Zona("ZonaMonologJembatan", new Vector3(0f, 1.5f, 50f), selebarJalan),
+            };
+            SetDaftar(sutradara, "zonaMonolog", zonaMonolog);
+            SetDaftarTeks(sutradara, "teksMonolog",
+                "Ibu nggak pernah sakit lama. Kenapa sekarang begini?",
+                "Gelap sekali. Cepat, Raka. Laras sendirian di rumah.",
+                "Dulu Bapak sering mengajakku memancing di bawah jembatan ini...");
 
             // Rumah Bu Sumi di kanan jalan, menghadap jalan. Jendela prefab (1.2, 1.5, 2.5) jatuh di (7.5, 1.5, 76.2).
             // Semua bagian rumah utuh (termasuk pintu Bu Sumi tiap malam) di satu induk: PuingRumahSumi mematikannya di jalur Fitnah.
@@ -111,6 +125,15 @@ namespace TheSending.EditorTools
             EditorSceneManager.SaveScene(scene, JalurScene);
             AssetDatabase.SaveAssets();
             Debug.Log($"Scene desa dibuat: {JalurScene}");
+        }
+
+        static void SetDaftarTeks(Object komponen, string nama, params string[] nilai)
+        {
+            var p = new SerializedObject(komponen);
+            var daftar = p.FindProperty(nama);
+            daftar.arraySize = nilai.Length;
+            for (int i = 0; i < nilai.Length; i++) daftar.GetArrayElementAtIndex(i).stringValue = nilai[i];
+            p.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // Malam 3 (K17-B): Raka berjalan dari rumah keluarga ke rumah Bu Sumi (pintu di (7,5; 73,5), menghadap jalan) dan kembali.

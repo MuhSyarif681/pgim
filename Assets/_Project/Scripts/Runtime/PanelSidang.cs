@@ -22,7 +22,7 @@ namespace TheSending.Runtime
 
         void Awake()
         {
-            var akar = UiTk.BuatDokumen(transform, "Sidang", 22);   // di atas panel dialog
+            var akar = UiTk.BuatDokumen(transform, "Sidang", 46);   // di atas panel dialog
             panel = UiTk.Kotak(akar);
             panel.style.position = Position.Absolute;
             panel.style.left = panel.style.top = panel.style.right = panel.style.bottom = 0;
