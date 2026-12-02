@@ -116,7 +116,7 @@ namespace TheSending.Runtime
             if (s != null) Pasang(s);
             else KondisiIbu.SetelahTertangkap(State);
             // Malam 3 (M3-8): tertangkap mengembalikan paku dan tang; disimpan supaya "Lanjutkan" mulai di gudang.
-            if (State.MalamKe == 3 && State.MediaDitemukan[Kode.M2])
+            if (State.MalamKe == 3 && State.MediaDitemukan[Kode.M2] && !TujuhPaku.Selesai(State))
             {
                 TujuhPaku.UlangSetelahTertangkap(State);
                 State.BaruTertangkapMalam3 = true;

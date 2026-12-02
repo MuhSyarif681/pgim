@@ -45,7 +45,7 @@ namespace TheSending.Core
         public static void Hapus(GameState s, string id)
         {
             Wajib(id);
-            if (s.Barang.Remove(id)) s.Umumkan(Perubahan.Barang);
+            s.Barang.Remove(id);   // tanpa Umumkan: HUD menafsirkan Barang sebagai "barang baru masuk"
         }
 
         static string[] Cari(string id)

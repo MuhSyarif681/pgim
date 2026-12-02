@@ -26,6 +26,7 @@ namespace TheSending.Tests
             s.BuktiKunci[Kode.B4] = true;
             s.StatusKatanya[Kode.K3] = StatusInfo.Terbantahkan;
             s.TujuanSelesai.Add("CabutPaku");
+            s.BaruTertangkapMalam3 = true;
 
             var hasil = SaveData.DariJson(SaveData.KeJson(s));
 
@@ -37,6 +38,7 @@ namespace TheSending.Tests
             Assert.IsTrue(hasil.BuktiKunci[Kode.B4]);
             Assert.AreEqual(StatusInfo.Terbantahkan, hasil.StatusKatanya[Kode.K3]);
             CollectionAssert.AreEqual(new[] { "CabutPaku" }, hasil.TujuanSelesai);
+            Assert.IsTrue(hasil.BaruTertangkapMalam3);
         }
 
         [TestCase("")]
