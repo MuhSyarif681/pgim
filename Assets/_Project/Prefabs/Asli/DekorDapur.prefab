@@ -29,8 +29,44 @@ Transform:
   m_LocalScale: {x: 0.26022047, y: 0.26022047, z: 0.26022047}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1497774860964986498}
+  - {fileID: 7107614560755899328}
   m_Father: {fileID: 5879183555952132120}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &576855499094711255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7107614560755899328}
+  m_Layer: 0
+  m_Name: KitchenDecorPack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7107614560755899328
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576855499094711255}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4337852497579763017}
+  - {fileID: 1819085079706069015}
+  - {fileID: 1215041566067543728}
+  - {fileID: 8665931991772831961}
+  - {fileID: 987979257313431506}
+  m_Father: {fileID: 820305270783092658}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2136491064953679422
 GameObject:
@@ -63,7 +99,7 @@ Transform:
   m_LocalScale: {x: 66.84522, y: 66.84522, z: 66.84522}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1497774860964986498}
+  m_Father: {fileID: 7107614560755899328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &5344682127972682422
 MeshFilter:
@@ -155,7 +191,7 @@ Transform:
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1497774860964986498}
+  m_Father: {fileID: 7107614560755899328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1193741745974671565
 MeshFilter:
@@ -245,7 +281,7 @@ Transform:
   m_LocalScale: {x: 107.8509, y: 107.8509, z: 107.8509}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1497774860964986498}
+  m_Father: {fileID: 7107614560755899328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2841056792738204954
 MeshFilter:
@@ -373,7 +409,7 @@ Transform:
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1497774860964986498}
+  m_Father: {fileID: 7107614560755899328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1325315100008104674
 MeshFilter:
@@ -432,42 +468,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &8180775736586953908
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1497774860964986498}
-  m_Layer: 0
-  m_Name: KitchenDecorPack
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1497774860964986498
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8180775736586953908}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4337852497579763017}
-  - {fileID: 1819085079706069015}
-  - {fileID: 1215041566067543728}
-  - {fileID: 8665931991772831961}
-  - {fileID: 987979257313431506}
-  m_Father: {fileID: 820305270783092658}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8824677859605060561
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,7 +499,7 @@ Transform:
   m_LocalScale: {x: 48.12966, y: 48.12966, z: 48.12966}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1497774860964986498}
+  m_Father: {fileID: 7107614560755899328}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4487963793386547777
 MeshFilter:

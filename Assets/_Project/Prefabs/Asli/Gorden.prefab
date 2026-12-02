@@ -61,40 +61,8 @@ Transform:
   m_LocalScale: {x: 0.12178271, y: 0.1817272, z: 0.43247786}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2048931880136346753}
+  - {fileID: 2898233712702855287}
   m_Father: {fileID: 9061939343920120786}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &6495956858311456541
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2048931880136346753}
-  m_Layer: 0
-  m_Name: curtains-animated-512
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2048931880136346753
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6495956858311456541}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 112275942621921658}
-  m_Father: {fileID: 6804759713046622249}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7151329374544780373
 GameObject:
@@ -126,7 +94,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2048931880136346753}
+  m_Father: {fileID: 2898233712702855287}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!137 &7666438310490782827
 SkinnedMeshRenderer:
@@ -191,3 +159,35 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.0013122559, y: 4.4, z: -0.014753528}
     m_Extent: {x: 4.926808, y: 4.402203, z: 0.11561286}
   m_DirtyAABB: 0
+--- !u!1 &7542896290752319759
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2898233712702855287}
+  m_Layer: 0
+  m_Name: curtains-animated-512
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2898233712702855287
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7542896290752319759}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 112275942621921658}
+  m_Father: {fileID: 6804759713046622249}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

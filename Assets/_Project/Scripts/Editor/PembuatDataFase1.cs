@@ -15,7 +15,7 @@ namespace TheSending.EditorTools
         const string JalurJurnal = "Assets/_Project/Data/Jurnal.asset";
 
         internal const string Ojek = "Ojek", LarasSambutan = "LarasSambutan", BidanWulan = "BidanWulan",
-            IbuProlog = "IbuProlog", LarasKronologi = "LarasKronologi", IbuSetelahObat = "IbuSetelahObat",
+            IbuProlog = "IbuProlog", MakanBersama = "MakanBersama", IbuSetelahObat = "IbuSetelahObat",
             TeguranObat = "TeguranObat", FotoKeluarga = "FotoKeluarga", PenutupMalam1 = "PenutupMalam1",
             Kalender = "Kalender", TeleponLaras = "TeleponLaras";
 
@@ -64,12 +64,18 @@ namespace TheSending.EditorTools
                 B("Raka", "Ibu kok diam saja... Ya sudah, Bu, istirahat dulu."));
 
             // Malam 1
-            Simpan(LarasKronologi,
+            Simpan(MakanBersama,
+                B("Raka", "Makan dulu, Ras. Kamu kelihatan capek banget."),
+                B("Laras", "Makasih, Mas. Sudah lama aku nggak makan bareng orang."),
+                B("Raka", "Ceritain dari awal. Ibu sakitnya gimana?"),
                 B("Laras", "Ibu mulai sakit dua minggu lalu, Mas. Awalnya cuma lemas, terus nggak mau makan."),
+                B("Laras", "Malamnya Ibu sering ngigau. Manggil nama Bapak, terus nangis sendiri."),
                 B("Raka", "Mungkin cuma kecapekan, Ras. Kamu juga kurang tidur."),
                 B("Laras", "Bukan cuma itu, Mas. Sejak Ibu sakit, orang desa pada bisik-bisik soal Bu Sumi."),
                 B("Raka", "Gosip lagi. Aku nggak percaya hal begitu."),
-                B("Laras", "Terserah Mas. Tapi lihat sendiri dulu keadaan rumah ini, baru bilang."));
+                B("Laras", "Terserah Mas. Tapi lihat sendiri dulu keadaan rumah ini, baru bilang."),
+                B("Laras", "Mas... jangan pergi lagi ya, selama Ibu sakit. Aku takut sendirian."),
+                B("Raka", "Aku di sini, Ras. Nggak ke mana-mana."));
             Simpan(IbuSetelahObat,
                 B("Ibu", "Hadi... ojo didol...", "Hadi... jangan dijual..."));
             Simpan(TeguranObat,

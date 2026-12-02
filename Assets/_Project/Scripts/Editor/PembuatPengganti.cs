@@ -451,6 +451,8 @@ namespace TheSending.EditorTools
                 K("KayuGelap", 0.1f, 0.15f, -0.3f, 0.06f, 0.3f, 0.06f),
             }),
             ("MangkukAnjing", new[] { T("Logam", 0f, 0.04f, 0f, 0.25f, 0.04f, 0.25f) }),
+            ("MangkukMi", new[] { T("Kertas", 0f, 0.04f, 0f, 0.18f, 0.04f, 0.18f) }),   // Malam 1: mi instan di sofa
+            ("TasRansel", new[] { K("KayuGelap", 0f, 0.2f, 0f, 0.4f, 0.4f, 0.2f) }),   // Malam 1: tas Raka di kamarnya
             ("PotBunga", new[]
             {
                 T("Terakota", 0f, 0.3f, 0f, 0.5f, 0.3f, 0.5f),

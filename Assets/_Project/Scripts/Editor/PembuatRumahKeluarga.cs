@@ -59,6 +59,7 @@ namespace TheSending.EditorTools
             var ibu = KamarIbu(rig, prolog, malam1);
             BendaAdegan(malam1);
             var laras = Tokoh(rig, sutradara, prolog, malam1);
+            AktivitasMalam1(rig, malam1);
             SuaraDanJadwal(rig, sutradara, malam1);
             var sosok = PembuatMalam2.Pasang(rig, sutradara, pintuGudang, kalender, laras);
             PembuatMalam3.Pasang(rig, sutradara, sosok, pintuGudang, pintuBelakang, ibu);
@@ -532,9 +533,13 @@ namespace TheSending.EditorTools
 
         static GameObject Tokoh(Rig rig, GameObject sutradara, AlurPrologRumah prolog, AlurMalam1 malam1)
         {
-            var laras = BendaDialog(rig, "Laras", new Vector3(0.8f, 0f, 6.6f), new Vector3(0.5f, 1.7f, 0.5f), 180f, false,
-                PembuatDataFase1.Muat(PembuatDataFase1.LarasKronologi), "Bicara dengan Laras");
-            Set(malam1, "larasRuangTengah", laras.gameObject);
+            // Laras hanya berprompt ("Ajak Laras makan") setelah mi dimasak (AlurMalam1.SelarasAktivitas).
+            var laras = Logika("Laras", new Vector3(0.8f, 0f, 6.6f), new Vector3(0.5f, 1.7f, 0.5f));
+            PembuatPengganti.Pasang("Laras", laras.transform, Vector3.zero, 180f);
+            var larasAlur = laras.AddComponent<InteraktifAlur>();
+            SetTeks(larasAlur, "prompt", "Ajak Laras makan");
+            Set(malam1, "larasMakan", larasAlur);
+            Set(malam1, "larasRuangTengah", laras);
 
             // Bidan Wulan berdiri di ambang pintu kamar Ibu dan menutup jalan sampai ia pamit (AlurPrologRumah).
             var bidan = BendaDialog(rig, "BidanWulan", new Vector3(-3f, 0f, 6f), new Vector3(0.5f, 1.8f, 1f), 90f, false,
@@ -548,7 +553,35 @@ namespace TheSending.EditorTools
             SetAngka(hanyaProlog, "dari", 0);
             SetAngka(hanyaProlog, "sampai", 0);
             SetSatuObjek(hanyaProlog, "sasaran", bidan.gameObject);
-            return laras.gameObject;
+            return laras;
+        }
+
+        // Benda aktivitas Malam 1 (tas, mandi, masak, makan, tidur): objek logika berprompt hanya saat gilirannya
+        // (AlurMalam1). Logika dibuat sedikit lebih besar dari dekor/perabot di bawahnya supaya sinar E mengenainya dulu.
+        static void AktivitasMalam1(Rig rig, AlurMalam1 malam1)
+        {
+            InteraktifAlur Benda(string nama, Vector3 posisi, Vector3 ukuran, string prompt, string visual = null)
+            {
+                var g = Logika(nama, posisi, ukuran);
+                if (visual != null) PembuatPengganti.Pasang(visual, g.transform, Vector3.zero);
+                var a = g.AddComponent<InteraktifAlur>();
+                SetTeks(a, "prompt", prompt);
+                return a;
+            }
+            Set(malam1, "tas", Benda("TasRaka", new Vector3(-5f, 0f, 2.6f), new Vector3(0.45f, 0.45f, 0.25f), "Taruh tas", "TasRansel"));
+            Set(malam1, "bak", Benda("BakMandiLogika", new Vector3(6.435f, 0f, 0.579f), new Vector3(1.15f, 0.95f, 1.15f), "Mandi"));
+            Set(malam1, "kompor", Benda("KomporLogika", new Vector3(-4.209f, 0.85f, 8.5f), new Vector3(0.8f, 0.3f, 0.6f), "Masak mi"));
+            Set(malam1, "ranjang", Benda("RanjangRakaLogika", new Vector3(-6.2f, 0f, 1.12f), new Vector3(1.3f, 0.9f, 2f), "Istirahat"));
+
+            // Makan di sofa: Raka berdiri di depan sofa, Laras di dudukan, kamera dari timur; mangkuk di atas bale-bale.
+            Set(malam1, "titikSofa", Titik("TitikSofaRaka", new Vector3(0.15f, 0.05f, 3.55f), new Vector3(2.8f, 0.05f, 3.55f)));
+            Set(malam1, "titikLarasSofa", Titik("TitikSofaLaras", new Vector3(-0.15f, 0f, 4.5f), new Vector3(2.8f, 0f, 4.5f)));
+            Set(malam1, "bidikSofa", Titik("BidikSofa", new Vector3(1.9f, 1.35f, 3.0f), new Vector3(0.2f, 0.6f, 4.1f)));
+            var mi1 = PembuatPengganti.Pasang("MangkukMi", null, new Vector3(0.76f, 0.381f, 3.75f));
+            var mi2 = PembuatPengganti.Pasang("MangkukMi", null, new Vector3(0.76f, 0.381f, 4.35f));
+            foreach (var m in new[] { mi1, mi2 }) m.SetActive(false);
+            SetDaftar(malam1, "mangkuk", new Object[] { mi1, mi2 });
+            Set(malam1, "dialogMakan", PembuatDataFase1.Muat(PembuatDataFase1.MakanBersama));
         }
 
         static void SuaraDanJadwal(Rig rig, GameObject sutradara, AlurMalam1 malam1)

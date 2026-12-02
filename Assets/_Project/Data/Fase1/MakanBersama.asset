@@ -10,11 +10,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 61c3401c87cca4432bb9854f8b661f1e, type: 3}
-  m_Name: LarasKronologi
+  m_Name: MakanBersama
   m_EditorClassIdentifier: TheSending.Runtime::TheSending.Runtime.DataDialog
   Baris:
+  - Pembicara: Raka
+    Teks: Makan dulu, Ras. Kamu kelihatan capek banget.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: Makasih, Mas. Sudah lama aku nggak makan bareng orang.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Ceritain dari awal. Ibu sakitnya gimana?
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
   - Pembicara: Laras
     Teks: Ibu mulai sakit dua minggu lalu, Mas. Awalnya cuma lemas, terus nggak mau makan.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: Malamnya Ibu sering ngigau. Manggil nama Bapak, terus nangis sendiri.
     Terjemahan: 
     Efek: 
     Akhir: 0
@@ -39,6 +63,18 @@ MonoBehaviour:
     Pilihan: []
   - Pembicara: Laras
     Teks: Terserah Mas. Tapi lihat sendiri dulu keadaan rumah ini, baru bilang.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: Mas... jangan pergi lagi ya, selama Ibu sakit. Aku takut sendirian.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Aku di sini, Ras. Nggak ke mana-mana.
     Terjemahan: 
     Efek: 
     Akhir: 1
