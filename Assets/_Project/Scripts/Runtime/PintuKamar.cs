@@ -20,6 +20,11 @@ namespace TheSending.Runtime
         // Diisi sutradara saat jalan (tidak disimpan). Ada dan false = terkunci: E hanya menampilkan pesan, Sosok tidak membuka.
         public Func<bool> SyaratBuka;
 
+        // Dipicu setiap daun mulai membuka (E, Sosok, atau Atur); AturLangsung tidak memicunya.
+        public event Action Dibuka;
+
+        public void AturPesanTerkunci(string teks) => pesanTerkunci = teks;
+
         Quaternion tertutup;
         bool terbuka = true;
         float sudut, cekBerikut;
@@ -66,8 +71,17 @@ namespace TheSending.Runtime
         {
             if (terbuka == buka) return;
             terbuka = buka;
+            if (buka) Dibuka?.Invoke();
             var klip = buka ? suaraBuka : suaraTutup;
             if (sumber != null && klip != null) sumber.PlayOneShot(klip);
+        }
+
+        // Keadaan awal tanpa suara dan ayunan (dipakai sutradara saat memuat state).
+        public void AturLangsung(bool buka)
+        {
+            terbuka = buka;
+            sudut = buka ? sudutBuka : 0f;
+            transform.localRotation = tertutup * Quaternion.Euler(0f, sudut, 0f);
         }
 
         void Update()

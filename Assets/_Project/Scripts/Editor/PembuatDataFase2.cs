@@ -18,7 +18,7 @@ namespace TheSending.EditorTools
         const int UkuranTabel = 1024;   // tabel Halaman 2 harus terbaca; batas PSX 256 hanya untuk tekstur dunia
 
         internal const string LarasKunciGudang = "LarasKunciGudang", Weton = "Weton", WiryoDatang = "WiryoDatang",
-            WiryoBisikan = "WiryoBisikan", KalenderMalam2 = "KalenderMalam2";
+            WiryoBisikan = "WiryoBisikan", KalenderMalam2 = "KalenderMalam2", LarasKamar = "LarasKamar", LarasObatDulu = "LarasObatDulu";
 
         [MenuItem("The Sending/Buat Data Fase 2")]
         public static void Buat()
@@ -29,7 +29,8 @@ namespace TheSending.EditorTools
             Simpan(LarasKunciGudang,
                 B("Laras", "Mas, kamar Ibu bau anyir dari tadi sore. Aku nggak berani masuk."),
                 B("Raka", "Papan lantai dekat ranjang bunyinya kopong. Kita punya linggis, Ras?"),
-                B("Laras", "Ada di gudang. Ini kuncinya, Mas.", efek: "barang:KunciGudang"));
+                B("Laras", "Ada di gudang. Tapi kuncinya disimpan Bapak di laci. Aku lupa laci yang mana, Mas."),
+                B("Raka", "Ya sudah, aku cari sendiri."));
             Simpan(Weton,
                 B("Raka", "Ra... t... mi. Ratmi. Ini nama Ibu."),
                 B("Raka", "Dan yang ini... Se-la-sa Kli-won."),
@@ -38,22 +39,40 @@ namespace TheSending.EditorTools
             Simpan(WiryoDatang,
                 B("Mbah Wiryo", "Kulonuwun... Mbah dengar ibumu sakit, Le.", "Permisi... Mbah dengar ibumu sakit, Nak."),
                 B("Raka", "Mbah Wiryo? Malam-malam begini?"),
+                B("Mbah Wiryo", "Kabar cepat sampai di desa kecil, Le. Mbah kenal bapakmu dari dulu. Ibumu sudah makan?"),
+                B("Raka", "Sedikit, Mbah. Masih lemas."),
+                B("Mbah Wiryo", "(matanya berhenti di tangan Raka) Lho... itu yang kamu pegang, Le. Dapat dari mana?"),
+                B("Raka", "Dari bawah lantai kamar Ibu, Mbah. Ada tulisan aksaranya, nama Ibu."),
+                B("Mbah Wiryo", "(menghela napas pelan) Wah, ini bukan barang main-main. Hawanya panas."),
                 P(B("Mbah Wiryo", "Barang begini jangan disimpan di rumah, Le. Biar Mbah yang larung ke kali, supaya ibumu tenang."),   // dikutip
-                    ("Serahkan boneka kepada Mbah Wiryo", "serahkan:M1; tujuan:PilihanWiryo", 3),
-                    ("Simpan boneka sendiri", "tujuan:PilihanWiryo", 5)),
+                    ("Serahkan boneka kepada Mbah Wiryo", "serahkan:M1; tujuan:PilihanWiryo", 8),
+                    ("Simpan boneka sendiri", "tujuan:PilihanWiryo", 10)),
                 B("Raka", "Iya, Mbah. Tolong dibuang saja."),
                 B("Mbah Wiryo", "Nah, begitu. Ibumu biar Mbah yang mendoakan.", akhir: true),
                 B("Raka", "Nggak usah, Mbah. Biar saya simpan dulu."),
                 B("Mbah Wiryo", "(tersenyum tipis) Yo wis, sakarepmu, Le.", "Ya sudah, terserah kamu, Nak."));
             Simpan(WiryoBisikan,
                 B("Mbah Wiryo (kepada Laras)", "Ingat ya, Nduk.", "Ingat ya, Nak."));                   // dikutip
+            Simpan(LarasKamar,
+                B("Raka", "Ras? Boleh aku masuk?"),
+                B("Laras", "...Iya, Mas."),
+                B("Raka", "Tadi Mbah Wiryo bilang apa ke kamu? Kamu sampai gemetar."),
+                B("Laras", "Nggak... nggak apa-apa, Mas. Cuma kaget."),
+                B("Raka", "Kamu yakin? Kalau ada apa-apa, cerita sama aku."),
+                B("Laras", "(memeluk lutut) Aku cuma capek, Mas. Rumah ini rasanya beda sejak Ibu sakit."),
+                B("Laras", "Malam-malam aku sering dengar suara di luar. Kayak ada yang jalan muter-muter rumah."),
+                B("Raka", "Paling kucing, Ras. Atau angin."),
+                B("Laras", "Mungkin... Mas tidur di kamar Mas aja. Aku sudah lebih tenang."),
+                B("Raka", "Ya sudah. Kunci pintumu, ya. Aku di kamar sebelah.", efek: "tujuan:TenangkanLaras"));
+            Simpan(LarasObatDulu,
+                B("Laras", "Mas kasih obat Ibu dulu. Aku nggak apa-apa."));
             Simpan(KalenderMalam2,
                 B("Raka", "Rabu, Malam Kamis Kliwon."));
 
             IsiJurnal();
             SiapkanGambarAksara();
             AssetDatabase.SaveAssets();
-            Debug.Log($"Data Fase 2 dibuat: 5 dialog di {Folder}, isi Jurnal Malam 2.");
+            Debug.Log($"Data Fase 2 dibuat: 7 dialog di {Folder}, isi Jurnal Malam 2.");
         }
 
         internal static DataDialog Muat(string nama) =>

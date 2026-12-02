@@ -26,8 +26,14 @@ MonoBehaviour:
     Akhir: 0
     Pilihan: []
   - Pembicara: Laras
-    Teks: Ada di gudang. Ini kuncinya, Mas.
+    Teks: Ada di gudang. Tapi kuncinya disimpan Bapak di laci. Aku lupa laci yang mana, Mas.
     Terjemahan: 
-    Efek: barang:KunciGudang
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Ya sudah, aku cari sendiri.
+    Terjemahan: 
+    Efek: 
     Akhir: 1
     Pilihan: []

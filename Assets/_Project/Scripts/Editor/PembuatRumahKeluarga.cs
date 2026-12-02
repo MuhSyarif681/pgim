@@ -52,11 +52,6 @@ namespace TheSending.EditorTools
             Set(malam1, "dialogTeplok", PembuatDataFase1.Muat(PembuatDataFase1.LarasTeplok));
 
             var (pintuGudang, pintuBelakang) = Bangunan();
-            // Kunci gudang hanya ada di Malam 2; mulai Malam 3 gudang selalu terbuka (pintunya tidak ada).
-            var gudangTerkunci = sutradara.AddComponent<AktifDiMalam>();
-            SetAngka(gudangTerkunci, "dari", 0);
-            SetAngka(gudangTerkunci, "sampai", 2);
-            SetSatuObjek(gudangTerkunci, "sasaran", pintuGudang.gameObject);
             var kalender = Perabot(rig);
             Ukiran(rig);
             SetDaftar(malam1, "lampuListrik", LampuListrik());
@@ -66,7 +61,7 @@ namespace TheSending.EditorTools
             AktivitasMalam1(rig, malam1);
             SuaraDanJadwal(rig, sutradara, malam1);
             var sosok = PembuatMalam2.Pasang(rig, sutradara, pintuGudang, kalender, laras);
-            PembuatMalam3.Pasang(rig, sutradara, sosok, pintuGudang, pintuBelakang, ibu);
+            PembuatMalam3.Pasang(rig, sutradara, sosok, pintuBelakang, ibu);
             PembuatMalam4.Pasang(rig, sutradara, sosok);
             var kainKafan = PembuatMalam5.Pasang(rig, sutradara);
             PembuatMalam6.Pasang(rig, sutradara, ibu, kainKafan);
@@ -84,7 +79,7 @@ namespace TheSending.EditorTools
             Balok("Dinding", new Vector3((x1 + x2) / 2f, Tinggi / 2f, (z1 + z2) / 2f), ukuran, bahan);
         }
 
-        static (InteraktifAlur pintuGudang, GameObject pintuBelakang) Bangunan()
+        static (PintuKamar pintuGudang, GameObject pintuBelakang) Bangunan()
         {
             // Lantai dipecah: ruang tengah dan kamar keramik putih, dapur (x -7..3, z 8..12) berlinoleum tua, gudang kayu.
             Balok("Lantai", new Vector3(0f, -0.1f, 4f), new Vector3(14f, 0.2f, 8f), "Keramik");
@@ -131,10 +126,12 @@ namespace TheSending.EditorTools
             Dinding(-7f, 8f, -0.6f, 8f);
             Dinding(0.6f, 8f, 7f, 8f);
 
-            // Gudang terkunci sampai Malam 2: AlurMalam2 membukanya dengan kunci dari Laras.
-            var pintuGudang = Balok("PintuGudang", new Vector3(3f, 1.05f, 10f), new Vector3(0.1f, 2.1f, 1f), "KayuGelap")
-                .AddComponent<InteraktifAlur>();
-            SetTeks(pintuGudang, "prompt", "Pintu gudang (terkunci)");
+            // Pintu gudang berengsel, mulai tertutup; AlurMalam2 mengatur syarat bukanya (terkunci sampai Malam 2 punya kunci).
+            var pintuGudang = PintuKamar("PintuGudang", "DaunPintu", new Vector3(3f, 0f, 10.5f), Vector3.back, Vector3.right, 1f).GetComponent<PintuKamar>();
+            var soGudang = new SerializedObject(pintuGudang);
+            soGudang.FindProperty("mulaiTertutup").boolValue = true;
+            soGudang.FindProperty("pesanTerkunci").stringValue = "Gudang terkunci. Kuncinya disimpan Bapak di laci, kata Laras.";
+            soGudang.ApplyModifiedPropertiesWithoutUndo();
 
             // Empat saka guru dan blandar ruang tengah.
             foreach (float x in new[] { -1.5f, 1.5f })
@@ -185,8 +182,8 @@ namespace TheSending.EditorTools
             Balok("DindingMandiUtara", new Vector3(5f, 0.75f, 3.905f), new Vector3(3.85f, 1.5f, 0.02f), "DindingMandi");   // edit manual tim
             PembuatPengganti.Pasang("MejaMakan", null, new Vector3(MejaMakan.x, 0f, MejaMakan.z));   // tempat benda ritual dan teh (Malam 3/5)
 
-            // Pintu kamar berengsel (PintuKamar, E buka/tutup, mulai terbuka 90° ke dalam kamar). Gudang dilewati: PintuGudang
-            // terkunci di Malam 0-2. Engsel di tepi celah; daun tertutup memanjang ke `tutup`, membuka ke arah `buka`.
+            // Pintu kamar berengsel (PintuKamar, E buka/tutup, mulai terbuka 90° ke dalam kamar). Pintu gudang dibuat di Bangunan.
+            // Engsel di tepi celah; daun tertutup memanjang ke `tutup`, membuka ke arah `buka`.
             PintuKamar("PintuKamarRaka", "DaunPintu", new Vector3(-3f, 0f, 2.5f), Vector3.back, Vector3.left, 1f);
             PintuKamar("PintuKamarIbu", "DaunPintu", new Vector3(-3f, 0f, 6.5f), Vector3.back, Vector3.left, 1f);
             PintuKamar("PintuKamarMandi", "DaunPintu", new Vector3(3f, 0f, 2.5f), Vector3.back, Vector3.right, 1f);

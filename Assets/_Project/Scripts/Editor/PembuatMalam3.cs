@@ -22,7 +22,7 @@ namespace TheSending.EditorTools
         // Ukiran tujuh paku dari atas ke bawah; sengaja tidak urut supaya pemain membaca ukirannya.
         static readonly Hari[] UkiranPaku = { Hari.Selasa, Hari.Jumat, Hari.Minggu, Hari.Kamis, Hari.Sabtu, Hari.Rabu, Hari.Senin };
 
-        internal static void Pasang(Rig rig, GameObject sutradara, SosokSantet sosok, InteraktifAlur pintuGudang, GameObject pintuBelakang,
+        internal static void Pasang(Rig rig, GameObject sutradara, SosokSantet sosok, GameObject pintuBelakang,
             Transform ibu)
         {
             var alur = sutradara.AddComponent<AlurMalam3>();
@@ -32,7 +32,6 @@ namespace TheSending.EditorTools
             Set(alur, "hud", rig.Hud);
             Set(alur, "pemain", rig.Pemain);
             Set(alur, "dialogPakde", PembuatDataFase3.Muat(PembuatDataFase3.PakdeDatang));
-            Set(alur, "pintuGudang", pintuGudang);
             Set(alur, "sosok", sosok);
             Set(alur, "ibu", ibu);
             Set(alur, "titikMulai", Titik("TitikMulaiMalam3", new Vector3(0f, 0.05f, 4f), new Vector3(0f, 0.05f, 0f)));

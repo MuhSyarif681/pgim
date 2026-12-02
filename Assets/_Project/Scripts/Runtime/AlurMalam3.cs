@@ -27,7 +27,7 @@ namespace TheSending.Runtime
         [SerializeField] Transform ibu;   // visual Ibu di ranjang; diguncang saat menjerit
         [SerializeField] GameObject pakde, buahTangan, dempul, pakuSaka;
         [SerializeField] PakuDiSaka[] paku = new PakuDiSaka[0];
-        [SerializeField] InteraktifAlur pintuGudang, pintuDepan;
+        [SerializeField] InteraktifAlur pintuDepan;
         [SerializeField] SosokSantet sosok;
         [SerializeField] Suara suaraMotorDatang, suaraMotorPergi, suaraKetuk, suaraDentang, suaraJerit, suaraCabut, suaraPintuDepan;
         [SerializeField] Suara suaraStinger, suaraDetak, musikTegang;
@@ -75,7 +75,6 @@ namespace TheSending.Runtime
         // Isi rumah mengikuti state: awal malam, kembali dari rumah Bu Sumi, "Lanjutkan", atau muat ulang setelah tertangkap.
         void KeadaanSesuaiState(GameState s)
         {
-            pintuGudang.gameObject.SetActive(false);   // gudang sudah dibuka di Malam 2
             pakde.SetActive(false);
             buahTangan.SetActive(TujuanMalam.Sudah(s, TujuanMalam.PakdeDatang));
             TampilkanPaku(s.MediaDitemukan[Kode.M2]);
