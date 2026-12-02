@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace TheSending.Runtime
@@ -10,18 +11,28 @@ namespace TheSending.Runtime
         const float KecepatanSudut = 180f, JarakOtomatis = 1.5f, JedaCek = 0.3f;
 
         [SerializeField] float sudutBuka = 90f;
-        [SerializeField] AudioSource derit;
+        [SerializeField] AudioSource sumber;
+        [SerializeField] AudioClip suaraBuka, suaraTutup;
+        [SerializeField] bool mulaiTertutup;
+        [SerializeField] string pesanTerkunci = "Pintu ini terkunci.";
+        [SerializeField] Hud hud;
+
+        // Diisi sutradara saat jalan (tidak disimpan). Ada dan false = terkunci: E hanya menampilkan pesan, Sosok tidak membuka.
+        public Func<bool> SyaratBuka;
 
         Quaternion tertutup;
         bool terbuka = true;
         float sudut, cekBerikut;
 
-        public override string Prompt => terbuka ? "Tutup pintu" : "Buka pintu";
+        public override string Prompt => Terkunci ? "Pintu terkunci" : terbuka ? "Tutup pintu" : "Buka pintu";
+
+        bool Terkunci => !terbuka && SyaratBuka != null && !SyaratBuka();
 
         void Awake()
         {
             tertutup = transform.localRotation;
-            sudut = sudutBuka;
+            terbuka = !mulaiTertutup;
+            sudut = terbuka ? sudutBuka : 0f;
             transform.localRotation = tertutup * Quaternion.Euler(0f, sudut, 0f);
         }
 
@@ -29,6 +40,12 @@ namespace TheSending.Runtime
         public override void Interaksi()
         {
             if (terbuka && PemainDiAyunan()) return;
+            if (Terkunci)
+            {
+                if (hud == null) hud = FindFirstObjectByType<Hud>();
+                if (hud != null) hud.Tampilkan(pesanTerkunci);
+                return;
+            }
             Atur(!terbuka);
         }
 
@@ -45,10 +62,12 @@ namespace TheSending.Runtime
             return false;
         }
 
-        void Atur(bool buka)
+        public void Atur(bool buka)
         {
+            if (terbuka == buka) return;
             terbuka = buka;
-            if (derit != null && derit.clip != null) derit.Play();
+            var klip = buka ? suaraBuka : suaraTutup;
+            if (sumber != null && klip != null) sumber.PlayOneShot(klip);
         }
 
         void Update()
@@ -62,7 +81,7 @@ namespace TheSending.Runtime
             if (terbuka || Time.time < cekBerikut) return;
             cekBerikut = Time.time + JedaCek;
             foreach (var s in FindObjectsByType<SosokSantet>(FindObjectsSortMode.None))
-                if ((s.transform.position - transform.position).sqrMagnitude < JarakOtomatis * JarakOtomatis)
+                if ((s.transform.position - transform.position).sqrMagnitude < JarakOtomatis * JarakOtomatis && !Terkunci)
                 {
                     Atur(true);
                     return;

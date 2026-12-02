@@ -278,6 +278,8 @@ namespace TheSending.EditorTools
 
         // Daun pintu `prefab` dilebarkan pas `lebar` celah; collider padat (bukan trigger) supaya bisa dibidik E dan menghalangi
         // saat tertutup. Derit: Audio/SFX/PintuBerderit jika ada (belum ada = senyap).
+        // Engsel (x lokal 0) dan buka: Raka (-3,2.5) ke -X; Ibu (-3,6.5) ke -X; Mandi (3,2.5) ke +X; Laras (3,6.5) ke +X;
+        // daun tertutup memanjang ke -Z. Gagang selalu di ujung -Z (jauh dari engsel), dijamin oleh cek di PintuKamar().
         // Pintu kamar Laras: PembuatMalam5 menggantinya dengan pintu terkunci di Malam 5.
         internal static GameObject PintuLaras;
 
@@ -287,6 +289,16 @@ namespace TheSending.EditorTools
             g.transform.SetPositionAndRotation(engsel, Quaternion.LookRotation(Vector3.Cross(tutup, Vector3.up), Vector3.up));   // tegak: FromToRotation(right, left) membalik pintu dapur
             var daun = PembuatPengganti.Pasang(prefab, g.transform, new Vector3(lebar / 2f, 0f, 0f), 180f);   // gagang jauh dari engsel
             BentukPintuRaka(daun.transform);   // semua pintu kamar berbentuk sama (pintu Laras/Raka)
+            // Gagang (Cube.002) harus di sisi jauh dari engsel: bandingkan dengan daun kayu (Cube.001) di ruang lokal engsel;
+            // jika di sisi engsel, putar daun 180° (Y) pada pusat daun kayu. Engsel selalu di x lokal 0 (tepi celah), daun ke +x.
+            float XLokal(string n) => g.transform.InverseTransformPoint(Batas(Anak(daun.transform, n).gameObject).center).x;
+            if (XLokal("Cube.002") < XLokal("Cube.001"))
+            {
+                var sebelum = Batas(Anak(daun.transform, "Cube.001").gameObject).center;
+                daun.transform.Rotate(0f, 180f, 0f, Space.Self);
+                daun.transform.position += sebelum - Batas(Anak(daun.transform, "Cube.001").gameObject).center;
+                Debug.Log($"[Pintu] {nama}: gagang di sisi engsel, daun diputar 180°.");
+            }
             var b = Batas(daun);
             var kotak = g.AddComponent<BoxCollider>();
             var ukuranLokal = g.transform.InverseTransformVector(b.size);
@@ -302,8 +314,9 @@ namespace TheSending.EditorTools
             derit.maxDistance = 14f;
             derit.rolloffMode = AudioRolloffMode.Linear;
             derit.outputAudioMixerGroup = GrupMixer("SFX");
-            derit.clip = PembuatPengganti.Klip(Sfx, "PintuBerderit");
-            Set(pintu, "derit", derit);
+            Set(pintu, "sumber", derit);
+            Set(pintu, "suaraBuka", PembuatPengganti.Klip(Sfx, "DoorOpening"));
+            Set(pintu, "suaraTutup", PembuatPengganti.Klip(Sfx, "DoorClosing"));
             return g;
         }
 
