@@ -23,5 +23,11 @@ MonoBehaviour:
     Teks: Bapak nulis cara mencabut paku santet dan menetralkan medianya. Bisa kubaca lagi di Jurnal.
     Terjemahan: 
     Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: '"Cabut mulai dari hari ini menurut kalender, lalu berurutan." Hari ini hari apa, ya? Aku sampai lupa.'
+    Terjemahan: 
+    Efek: 
     Akhir: 1
     Pilihan: []

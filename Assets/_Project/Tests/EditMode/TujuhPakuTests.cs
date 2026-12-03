@@ -13,6 +13,21 @@ namespace TheSending.Tests
             return s;
         }
 
+        [Test]
+        public void TertangkapMengembalikanSemuaPakuDanTang()
+        {
+            var s = SakaDitemukan();
+            Inventaris.Tambah(s, Inventaris.Tang);
+            TujuhPaku.Cabut(s, Hari.Jumat); TujuhPaku.Cabut(s, Hari.Sabtu);
+            int kondisi = s.KondisiIbu;
+            TujuhPaku.UlangSetelahTertangkap(s);
+            Assert.AreEqual(0, s.PakuDicabut);
+            Assert.IsFalse(Inventaris.Punya(s, Inventaris.Tang));
+            Assert.IsTrue(s.MediaDitemukan[Kode.M2]);
+            Assert.AreEqual(kondisi, s.KondisiIbu);
+            Assert.AreEqual(HasilCabut.Benar, TujuhPaku.Cabut(s, Hari.Jumat));
+        }
+
         [TestCase(0, false)]
         [TestCase(1, false)]
         [TestCase(2, false)]

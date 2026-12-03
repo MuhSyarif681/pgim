@@ -26,6 +26,7 @@ namespace TheSending.EditorTools
         const string TeksturBeton = Pihak3 + "/YughuesConcrete/Textures/T_YFCM_";
         const string TeksturLinoleum = "Assets/ALP_Assets/Old Floor Linoleum FREE/Textures/OldFloor01_a.png";
         const string Pocong = Pihak3 + "/pocong-scary/";
+        internal const float TinggiSosok = 1.8f;   // M2-6: dulu 2,2 m; skala seragam dari batas renderer (Tokoh), kaki di lantai
         const string SofaTua = Pihak3 + "/old-sofas/";
         // Paket tim di luar Art/ThirdParty. Materialnya tidak dipakai (diganti material proyek lewat Kayu), jadi tanpa konversi URP.
         const string LampuJalanVendor = "Assets/Sat Productions/G-01/Street Lights Pack 01/Prefabs/Street_Light_A_05.prefab";   // satu kepala lampu di (-0,69; 2,94; 0)
@@ -96,8 +97,8 @@ namespace TheSending.EditorTools
                 Kayu(Vendor(Kabin + "wood_props_night_stand_drawer.fbx", r, Vector3.zero, 0f, 1f), "KayuTua");
             }, true);
             Prefab("MejaKayu", r => Kayu(Taruh(Kabin + "wood_props_table.fbx", r, Vector3.zero, new Vector3(1.0f, 0.75f, 0.6f), 0f), "KayuTua"), true);
-            // Sosok Santet (K9-A): pocong-scary, sekitar 30.000 segitiga, tanpa rig; meluncur tanpa animasi.
-            Prefab("SosokSantet", r => Kayu(Tokoh(Pocong + "Model/pocong.fbx", r, 2.2f, 0f, -90f), "Kafan"), false);   // FBX berbaring (sumbu Z ke atas): ditegakkan
+            // Sosok Santet (K9-A; tinggi 1,8 m sejak finishing-1, satu konstanta untuk semua pemasangan prefab): pocong-scary, sekitar 30.000 segitiga, tanpa rig; meluncur tanpa animasi.
+            Prefab("SosokSantet", r => Kayu(Tokoh(Pocong + "Model/pocong.fbx", r, TinggiSosok, 0f, -90f), "Kafan"), false);   // FBX berbaring (sumbu Z ke atas): ditegakkan
             // Sofa ruang tengah (K22-A): sofa tiga dudukan dari old-sofas, satu tekstur.
             Prefab("Sofa", r => Kayu(Taruh(SofaTua + "Model/old sofas.obj", r, Vector3.zero, new Vector3(1.9f, 0.8f, 0.8f), 0f,
                 hanya: SofaTigaDudukan), "Sofa"), true);

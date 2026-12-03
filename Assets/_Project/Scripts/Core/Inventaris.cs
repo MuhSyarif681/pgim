@@ -42,6 +42,12 @@ namespace TheSending.Core
             s.Umumkan(Perubahan.Barang);
         }
 
+        public static void Hapus(GameState s, string id)
+        {
+            Wajib(id);
+            s.Barang.Remove(id);   // tanpa Umumkan: HUD menafsirkan Barang sebagai "barang baru masuk"
+        }
+
         static string[] Cari(string id)
         {
             foreach (var b in Daftar)

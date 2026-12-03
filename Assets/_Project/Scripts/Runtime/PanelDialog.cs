@@ -28,7 +28,7 @@ namespace TheSending.Runtime
 
         void Awake()
         {
-            var akar = UiTk.BuatDokumen(transform, "Dialog", 20);
+            var akar = UiTk.BuatDokumen(transform, "Dialog", 45);   // di atas kartu hitam (40): dialog telepon Prolog
             kotak = UiTk.Kotak(akar);
             kotak.pickingMode = PickingMode.Ignore;
             kotak.style.position = Position.Absolute;

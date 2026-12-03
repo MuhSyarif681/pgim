@@ -31,7 +31,7 @@ Transform:
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5778934530513840613}
+  m_Father: {fileID: 1339446461877077074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1049517246858861122
 MeshFilter:
@@ -121,7 +121,7 @@ Transform:
   m_LocalScale: {x: -100, y: -100, z: -100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5778934530513840613}
+  m_Father: {fileID: 1339446461877077074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6803475276651829684
 MeshFilter:
@@ -211,7 +211,7 @@ Transform:
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5778934530513840613}
+  m_Father: {fileID: 1339446461877077074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2258295763860802665
 MeshFilter:
@@ -270,7 +270,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &3254632877562689850
+--- !u!1 &1245189490138845215
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -278,7 +278,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5778934530513840613}
+  - component: {fileID: 1339446461877077074}
   m_Layer: 0
   m_Name: PortalDoor
   m_TagString: Untagged
@@ -286,13 +286,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5778934530513840613
+--- !u!4 &1339446461877077074
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3254632877562689850}
+  m_GameObject: {fileID: 1245189490138845215}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -304,9 +304,9 @@ Transform:
   - {fileID: 1487727807793202597}
   - {fileID: 3793693213883705967}
   - {fileID: 1912543525707224760}
-  m_Father: {fileID: 4786214835824431376}
+  m_Father: {fileID: 1024064134154049377}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3821541270501141988
+--- !u!1 &1673505474401202460
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -314,7 +314,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4786214835824431376}
+  - component: {fileID: 1024064134154049377}
   m_Layer: 0
   m_Name: PortalDoor
   m_TagString: Untagged
@@ -322,20 +322,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4786214835824431376
+--- !u!4 &1024064134154049377
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3821541270501141988}
+  m_GameObject: {fileID: 1673505474401202460}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.000000029802322, y: -0.00000035762787, z: 0.000000007450581}
   m_LocalScale: {x: 0.3534483, y: 0.3534483, z: 0.3534483}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5778934530513840613}
+  - {fileID: 1339446461877077074}
   m_Father: {fileID: 4191773540603131870}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3853456039551716044
@@ -367,7 +367,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4786214835824431376}
+  - {fileID: 1024064134154049377}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8684618533967655318
@@ -401,7 +401,7 @@ Transform:
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5778934530513840613}
+  m_Father: {fileID: 1339446461877077074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &522328779568978161
 MeshFilter:
@@ -491,7 +491,7 @@ Transform:
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5778934530513840613}
+  m_Father: {fileID: 1339446461877077074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &7545764235133510440
 MeshFilter:

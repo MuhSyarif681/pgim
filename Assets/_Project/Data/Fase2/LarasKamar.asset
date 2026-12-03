@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61c3401c87cca4432bb9854f8b661f1e, type: 3}
+  m_Name: LarasKamar
+  m_EditorClassIdentifier: TheSending.Runtime::TheSending.Runtime.DataDialog
+  Baris:
+  - Pembicara: Raka
+    Teks: Ras? Boleh aku masuk?
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: ...Iya, Mas.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Tadi Mbah Wiryo bilang apa ke kamu? Kamu sampai gemetar.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: Nggak... nggak apa-apa, Mas. Cuma kaget.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Kamu yakin? Kalau ada apa-apa, cerita sama aku.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: (memeluk lutut) Aku cuma capek, Mas. Rumah ini rasanya beda sejak Ibu sakit.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: Malam-malam aku sering dengar suara di luar. Kayak ada yang jalan muter-muter rumah.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Paling kucing, Ras. Atau angin.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: Mungkin... Mas tidur di kamar Mas aja. Aku sudah lebih tenang.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Ya sudah. Kunci pintumu, ya. Aku di kamar sebelah.
+    Terjemahan: 
+    Efek: tujuan:TenangkanLaras
+    Akhir: 1
+    Pilihan: []

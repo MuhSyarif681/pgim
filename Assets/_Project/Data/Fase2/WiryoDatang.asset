@@ -26,6 +26,36 @@ MonoBehaviour:
     Akhir: 0
     Pilihan: []
   - Pembicara: Mbah Wiryo
+    Teks: Kabar cepat sampai di desa kecil, Le. Mbah kenal bapakmu dari dulu. Ibumu sudah makan?
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Sedikit, Mbah. Masih lemas.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Mbah Wiryo
+    Teks: (matanya berhenti di tangan Raka) Lho... itu yang kamu pegang, Le. Dapat dari mana?
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Dari bawah lantai kamar Ibu, Mbah. Ada tulisan aksaranya, nama Ibu.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Mbah Wiryo
+    Teks: (menghela napas pelan) Wah, ini bukan barang main-main. Hawanya panas.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Mbah Wiryo
     Teks: Barang begini jangan disimpan di rumah, Le. Biar Mbah yang larung ke kali, supaya ibumu tenang.
     Terjemahan: 
     Efek: 
@@ -33,10 +63,10 @@ MonoBehaviour:
     Pilihan:
     - Teks: Serahkan boneka kepada Mbah Wiryo
       Efek: serahkan:M1; tujuan:PilihanWiryo
-      LompatKe: 3
+      LompatKe: 8
     - Teks: Simpan boneka sendiri
       Efek: tujuan:PilihanWiryo
-      LompatKe: 5
+      LompatKe: 10
   - Pembicara: Raka
     Teks: Iya, Mbah. Tolong dibuang saja.
     Terjemahan: 

@@ -23,5 +23,17 @@ MonoBehaviour:
     Teks: Ras, sudah. Besok kita bawa Ibu ke rumah sakit, mau nggak mau.
     Terjemahan: 
     Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Raka
+    Teks: Kamu istirahat di kamarmu, ya. Biar aku yang jaga Ibu malam ini.
+    Terjemahan: 
+    Efek: 
+    Akhir: 0
+    Pilihan: []
+  - Pembicara: Laras
+    Teks: Mas yakin? ...Ya sudah. Aku doain Ibu dari kamar.
+    Terjemahan: 
+    Efek: 
     Akhir: 1
     Pilihan: []

@@ -15,7 +15,7 @@ namespace TheSending.EditorTools
         const string Folder = "Assets/_Project/Data/Fase3";
         const string JalurJurnal = "Assets/_Project/Data/Jurnal.asset";
 
-        internal const string PakdeDatang = "PakdeDatang", KotakSepatu = "KotakSepatu", Halaman4 = "Halaman4",
+        internal const string PakdeDatang = "PakdeDatang", LarasSetelahPakde = "LarasSetelahPakde", KotakSepatu = "KotakSepatu", Halaman4 = "Halaman4",
             KalenderMalam3 = "KalenderMalam3", SumiPintu = "SumiPintu", SumiMenunggu = "SumiMenunggu",
             SumiTerimaKasih = "SumiTerimaKasih", SumiPamit = "SumiPamit", SumiCerita = "SumiCerita";
 
@@ -28,21 +28,32 @@ namespace TheSending.EditorTools
             // Rumah keluarga
             Simpan(PakdeDatang,
                 B("Pakde Darmo", "Le, Raka! Pakde dengar ibumu sakit. Ini, Pakde bawakan buah."),
-                B("Raka", "Terima kasih, Pakde."),
-                B("Pakde Darmo", "Ibumu harus dibawa ke rumah sakit kota. Biayanya besar, Le. Pakde sudah ada pembeli untuk tanah di tepi sungai itu. Orangnya sudah siap bayar.",
-                    efek: "katanya:K4"),
+                B("Raka", "Terima kasih, Pakde. Repot-repot."),
+                B("Pakde Darmo", "Ibumu gimana? Sudah dibawa ke dokter?"),
+                B("Raka", "Ibu nggak mau, Pakde. Tiap diajak ke rumah sakit, Ibu marah."),
+                B("Pakde Darmo", "Ibumu harus dibawa ke rumah sakit kota. Biayanya besar, Le. Pakde sudah ada pembeli untuk tanah di tepi sungai itu. Orangnya sudah siap bayar."),
                 B("Raka", "Itu tanah peninggalan Bapak, Pakde. Bapak dulu nggak mau menjualnya."),
                 B("Pakde Darmo", "Kamu itu masih anak kecil, Le. Nggak ngerti keadaan. Tanah itu dijual, ibumu bisa berobat, kalian bisa hidup enak."),   // dikutip
                 B("Raka", "Maaf, Pakde. Tanahnya nggak akan dijual."),
-                B("Pakde Darmo", "(menghela napas keras) Ya sudah. Nanti kamu menyesal sendiri.", efek: "tujuan:PakdeDatang"));
+                B("Pakde Darmo", "(menghela napas keras) Ya sudah. Nanti kamu menyesal sendiri.", efek: "katanya:K4; tujuan:PakdeDatang"));
+            Simpan(LarasSetelahPakde,
+                B("Laras", "Pakde tiap datang ujungnya pasti soal tanah, Mas."),
+                B("Raka", "Dari dulu begitu?"),
+                B("Laras", "Dulu Bapak sama Pakde pernah ribut besar. Aku cuma dengar dari dapur, nggak jelas soal apa."),
+                B("Laras", "Habis ribut itu, Bapak sering masuk ke kamar Mas. Nyimpen sesuatu di kotak sepatu lama Mas."),
+                B("Raka", "Kotak sepatu? Kenapa di kamarku?"),
+                B("Laras", "Nggak tahu. Mungkin biar nggak ketemu Ibu. Coba Mas lihat."));
             Simpan(KotakSepatu,
                 B("Raka", "Kotak sepatu lama... isinya surat-surat Bapak. Di dasarnya nyelip selembar halaman buku harian.", efek: "halaman:H3"),
                 B("Raka", "Pakde Darmo marah besar, bilang Bapak bakal menyesal... Persis omongan Pakde tadi."));
             Simpan(Halaman4,
                 B("Raka", "Ada halaman buku harian Bapak nyelip di rak alat.", efek: "halaman:H4"),
-                B("Raka", "Bapak nulis cara mencabut paku santet dan menetralkan medianya. Bisa kubaca lagi di Jurnal."));
+                B("Raka", "Bapak nulis cara mencabut paku santet dan menetralkan medianya. Bisa kubaca lagi di Jurnal."),
+                B("Raka", "\"Cabut mulai dari hari ini menurut kalender, lalu berurutan.\" Hari ini hari apa, ya? Aku sampai lupa."));
             Simpan(KalenderMalam3,
-                B("Raka", "Kamis. Malam ini malam Jumat Legi."));
+                B("Raka", "Kamis. Malam ini malam Jumat Legi."),
+                B("Raka", "Tapi sekarang sudah lewat magrib. Kata Bapak dulu, hari Jawa berganti waktu magrib."),
+                B("Raka", "Jadi malam ini sudah terhitung hari Jumat. Paku pertama: Jumat, lalu urut ke hari berikutnya."));
 
             // Rumah Bu Sumi
             Simpan(SumiPintu,
@@ -81,7 +92,7 @@ namespace TheSending.EditorTools
 
             IsiJurnal();
             AssetDatabase.SaveAssets();
-            Debug.Log($"Data Fase 3 dibuat: 9 dialog di {Folder}, isi Jurnal Malam 3.");
+            Debug.Log($"Data Fase 3 dibuat: 10 dialog di {Folder}, isi Jurnal Malam 3.");
         }
 
         internal static DataDialog Muat(string nama) =>

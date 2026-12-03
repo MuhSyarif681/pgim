@@ -113,13 +113,15 @@ namespace TheSending.Runtime
         public void Tertangkap()
         {
             var s = Checkpoint.MuatSetelahTertangkap(Folder);
-            if (s != null)
+            if (s != null) Pasang(s);
+            else KondisiIbu.SetelahTertangkap(State);
+            // Malam 3 (M3-8): tertangkap mengembalikan paku dan tang; disimpan supaya "Lanjutkan" mulai di gudang.
+            if (State.MalamKe == 3 && State.MediaDitemukan[Kode.M2] && !TujuhPaku.Selesai(State))
             {
-                Pasang(s);
-                return;
+                TujuhPaku.UlangSetelahTertangkap(State);
+                State.BaruTertangkapMalam3 = true;
             }
-            KondisiIbu.SetelahTertangkap(State);
-            SimpanCheckpoint();
+            if (s == null || State.BaruTertangkapMalam3) SimpanCheckpoint();
         }
 
         // Dialog, Jurnal, kartu teks, dan menu memanggil Jeda(true) saat dibuka dan Jeda(false) saat ditutup.
@@ -175,6 +177,7 @@ namespace TheSending.Runtime
         {
             int malamLama = State != null ? State.MalamKe : s.MalamKe;
             if (State != null) State.Berubah -= Teruskan;
+            TujuanMalam.SelaraskanSaveLama(s);
             State = s;
             State.Berubah += Teruskan;
             StateDiganti?.Invoke();

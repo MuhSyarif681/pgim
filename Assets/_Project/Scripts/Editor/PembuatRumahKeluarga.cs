@@ -46,22 +46,22 @@ namespace TheSending.EditorTools
             Set(prolog, "malam1", malam1);
             Set(prolog, "titikMulai", Titik("TitikMulaiProlog", new Vector3(0f, 0.05f, 1.2f), new Vector3(0f, 0.05f, 6f)));
             Set(malam1, "dialogPenutup", PembuatDataFase1.Muat(PembuatDataFase1.PenutupMalam1));
+            Set(malam1, "dialogPanik", PembuatDataFase1.Muat(PembuatDataFase1.LarasPanik));
+            Set(malam1, "dialogIbuDiam", PembuatDataFase1.Muat(PembuatDataFase1.IbuDiam));
+            Set(malam1, "dialogListrik", PembuatDataFase1.Muat(PembuatDataFase1.LarasListrik));
+            Set(malam1, "dialogTeplok", PembuatDataFase1.Muat(PembuatDataFase1.LarasTeplok));
 
             var (pintuGudang, pintuBelakang) = Bangunan();
-            // Kunci gudang hanya ada di Malam 2; mulai Malam 3 gudang selalu terbuka (pintunya tidak ada).
-            var gudangTerkunci = sutradara.AddComponent<AktifDiMalam>();
-            SetAngka(gudangTerkunci, "dari", 0);
-            SetAngka(gudangTerkunci, "sampai", 2);
-            SetSatuObjek(gudangTerkunci, "sasaran", pintuGudang.gameObject);
             var kalender = Perabot(rig);
             Ukiran(rig);
             SetDaftar(malam1, "lampuListrik", LampuListrik());
             var ibu = KamarIbu(rig, prolog, malam1);
             BendaAdegan(malam1);
             var laras = Tokoh(rig, sutradara, prolog, malam1);
+            AktivitasMalam1(rig, malam1);
             SuaraDanJadwal(rig, sutradara, malam1);
             var sosok = PembuatMalam2.Pasang(rig, sutradara, pintuGudang, kalender, laras);
-            PembuatMalam3.Pasang(rig, sutradara, sosok, pintuGudang, pintuBelakang, ibu);
+            PembuatMalam3.Pasang(rig, sutradara, sosok, pintuBelakang, ibu);
             PembuatMalam4.Pasang(rig, sutradara, sosok);
             var kainKafan = PembuatMalam5.Pasang(rig, sutradara);
             PembuatMalam6.Pasang(rig, sutradara, ibu, kainKafan);
@@ -79,7 +79,7 @@ namespace TheSending.EditorTools
             Balok("Dinding", new Vector3((x1 + x2) / 2f, Tinggi / 2f, (z1 + z2) / 2f), ukuran, bahan);
         }
 
-        static (InteraktifAlur pintuGudang, GameObject pintuBelakang) Bangunan()
+        static (PintuKamar pintuGudang, GameObject pintuBelakang) Bangunan()
         {
             // Lantai dipecah: ruang tengah dan kamar keramik putih, dapur (x -7..3, z 8..12) berlinoleum tua, gudang kayu.
             Balok("Lantai", new Vector3(0f, -0.1f, 4f), new Vector3(14f, 0.2f, 8f), "Keramik");
@@ -126,10 +126,12 @@ namespace TheSending.EditorTools
             Dinding(-7f, 8f, -0.6f, 8f);
             Dinding(0.6f, 8f, 7f, 8f);
 
-            // Gudang terkunci sampai Malam 2: AlurMalam2 membukanya dengan kunci dari Laras.
-            var pintuGudang = Balok("PintuGudang", new Vector3(3f, 1.05f, 10f), new Vector3(0.1f, 2.1f, 1f), "KayuGelap")
-                .AddComponent<InteraktifAlur>();
-            SetTeks(pintuGudang, "prompt", "Pintu gudang (terkunci)");
+            // Pintu gudang berengsel, mulai tertutup; AlurMalam2 mengatur syarat bukanya (terkunci sampai Malam 2 punya kunci).
+            var pintuGudang = PintuKamar("PintuGudang", "DaunPintu", new Vector3(3f, 0f, 10.5f), Vector3.back, Vector3.right, 1f).GetComponent<PintuKamar>();
+            var soGudang = new SerializedObject(pintuGudang);
+            soGudang.FindProperty("mulaiTertutup").boolValue = true;
+            soGudang.FindProperty("pesanTerkunci").stringValue = "Gudang terkunci. Kuncinya disimpan Bapak di laci, kata Laras.";
+            soGudang.ApplyModifiedPropertiesWithoutUndo();
 
             // Empat saka guru dan blandar ruang tengah.
             foreach (float x in new[] { -1.5f, 1.5f })
@@ -180,8 +182,8 @@ namespace TheSending.EditorTools
             Balok("DindingMandiUtara", new Vector3(5f, 0.75f, 3.905f), new Vector3(3.85f, 1.5f, 0.02f), "DindingMandi");   // edit manual tim
             PembuatPengganti.Pasang("MejaMakan", null, new Vector3(MejaMakan.x, 0f, MejaMakan.z));   // tempat benda ritual dan teh (Malam 3/5)
 
-            // Pintu kamar berengsel (PintuKamar, E buka/tutup, mulai terbuka 90° ke dalam kamar). Gudang dilewati: PintuGudang
-            // terkunci di Malam 0-2. Engsel di tepi celah; daun tertutup memanjang ke `tutup`, membuka ke arah `buka`.
+            // Pintu kamar berengsel (PintuKamar, E buka/tutup, mulai terbuka 90° ke dalam kamar). Pintu gudang dibuat di Bangunan.
+            // Engsel di tepi celah; daun tertutup memanjang ke `tutup`, membuka ke arah `buka`.
             PintuKamar("PintuKamarRaka", "DaunPintu", new Vector3(-3f, 0f, 2.5f), Vector3.back, Vector3.left, 1f);
             PintuKamar("PintuKamarIbu", "DaunPintu", new Vector3(-3f, 0f, 6.5f), Vector3.back, Vector3.left, 1f);
             PintuKamar("PintuKamarMandi", "DaunPintu", new Vector3(3f, 0f, 2.5f), Vector3.back, Vector3.right, 1f);
@@ -278,6 +280,8 @@ namespace TheSending.EditorTools
 
         // Daun pintu `prefab` dilebarkan pas `lebar` celah; collider padat (bukan trigger) supaya bisa dibidik E dan menghalangi
         // saat tertutup. Derit: Audio/SFX/PintuBerderit jika ada (belum ada = senyap).
+        // Engsel (x lokal 0) dan buka: Raka (-3,2.5) ke -X; Ibu (-3,6.5) ke -X; Mandi (3,2.5) ke +X; Laras (3,6.5) ke +X;
+        // daun tertutup memanjang ke -Z. Gagang selalu di ujung -Z (jauh dari engsel), dijamin oleh cek di PintuKamar().
         // Pintu kamar Laras: PembuatMalam5 menggantinya dengan pintu terkunci di Malam 5.
         internal static GameObject PintuLaras;
 
@@ -287,6 +291,16 @@ namespace TheSending.EditorTools
             g.transform.SetPositionAndRotation(engsel, Quaternion.LookRotation(Vector3.Cross(tutup, Vector3.up), Vector3.up));   // tegak: FromToRotation(right, left) membalik pintu dapur
             var daun = PembuatPengganti.Pasang(prefab, g.transform, new Vector3(lebar / 2f, 0f, 0f), 180f);   // gagang jauh dari engsel
             BentukPintuRaka(daun.transform);   // semua pintu kamar berbentuk sama (pintu Laras/Raka)
+            // Gagang (Cube.002) harus di sisi jauh dari engsel: bandingkan dengan daun kayu (Cube.001) di ruang lokal engsel;
+            // jika di sisi engsel, putar daun 180° (Y) pada pusat daun kayu. Engsel selalu di x lokal 0 (tepi celah), daun ke +x.
+            float XLokal(string n) => g.transform.InverseTransformPoint(Batas(Anak(daun.transform, n).gameObject).center).x;
+            if (XLokal("Cube.002") < XLokal("Cube.001"))
+            {
+                var sebelum = Batas(Anak(daun.transform, "Cube.001").gameObject).center;
+                daun.transform.Rotate(0f, 180f, 0f, Space.Self);
+                daun.transform.position += sebelum - Batas(Anak(daun.transform, "Cube.001").gameObject).center;
+                Debug.Log($"[Pintu] {nama}: gagang di sisi engsel, daun diputar 180°.");
+            }
             var b = Batas(daun);
             var kotak = g.AddComponent<BoxCollider>();
             var ukuranLokal = g.transform.InverseTransformVector(b.size);
@@ -302,8 +316,9 @@ namespace TheSending.EditorTools
             derit.maxDistance = 14f;
             derit.rolloffMode = AudioRolloffMode.Linear;
             derit.outputAudioMixerGroup = GrupMixer("SFX");
-            derit.clip = PembuatPengganti.Klip(Sfx, "PintuBerderit");
-            Set(pintu, "derit", derit);
+            Set(pintu, "sumber", derit);
+            Set(pintu, "suaraBuka", PembuatPengganti.Klip(Sfx, "DoorOpening"));
+            Set(pintu, "suaraTutup", PembuatPengganti.Klip(Sfx, "DoorClosing"));
             return g;
         }
 
@@ -430,6 +445,7 @@ namespace TheSending.EditorTools
             var kursi = PembuatPengganti.Pasang("Kursi", null, new Vector3(-3.6f, 0f, 4.6f), 135f).AddComponent<KursiTunggu>();   // diputar tim
             Set(kursi, "kartu", rig.Kartu);
             SetTeks(kursi, "prompt", "Kursi");
+            Set(malam1, "kursi", kursi);
 
             // Ibu: objek logika di atas kasur (permukaan kasur y = 0.54). Adegan hanya mengguncang visualnya.
             var ibu = Logika("Ibu", new Vector3(-6.2f, 0.54f, 6f), new Vector3(1.1f, 0.5f, 1.9f));
@@ -439,6 +455,7 @@ namespace TheSending.EditorTools
             Set(obat, "panel", rig.Dialog);
             Set(obat, "dialogSetelahObat", PembuatDataFase1.Muat(PembuatDataFase1.IbuSetelahObat));
             Set(malam1, "ibu", visualIbu.transform);
+            Set(malam1, "pemberiObat", obat);
             // K14-A: wajah Ibu memucat mengikuti Kondisi Ibu. Hanya renderer kepala model tokoh.
             var kulit = System.Array.FindAll(visualIbu.GetComponentsInChildren<Renderer>(), r => r.name == "head");
             if (kulit.Length > 0) SetDaftar(visualIbu.AddComponent<WajahIbu>(), "kulit", kulit);
@@ -459,29 +476,29 @@ namespace TheSending.EditorTools
 
             Set(prolog, "zonaKamarIbu", Zona("ZonaKamarIbu", new Vector3(-4.2f, 1.2f, 6f), new Vector3(1.4f, 2.4f, 2.4f)));
             Set(malam1, "titikMulai", Titik("TitikSampingRanjang", new Vector3(-4.6f, 0.05f, 6f), new Vector3(-6.2f, 0.05f, 6f)));
+            // Bangun di samping ranjang Raka (ranjang di x -6,2; z 1,12), menghadap pintu kamar.
+            Set(malam1, "titikBangun", Titik("TitikBangunRaka", new Vector3(-4.9f, 0.05f, 1.5f), new Vector3(-3f, 0.05f, 2f)));
             var bidikIbu = Titik("BidikIbu", new Vector3(-4.3f, 1.7f, 5.2f), new Vector3(-6.2f, 0.7f, 6f));
             Set(prolog, "bidikIbu", bidikIbu);
-            Set(malam1, "bidikIbu", bidikIbu);
-            Cutscene23(rig, malam1, bidikIbu);
+            // Ambang pintu kamar Ibu (pintu di x -3, z 6): masuk zona memicu Cutscene23 Malam 1.
+            Set(malam1, "zonaAmbang", Zona("ZonaAmbangKamarIbu", new Vector3(-3.2f, 1.2f, 6f), new Vector3(0.5f, 2.4f, 1.6f)));
+            Cutscene23(rig, malam1);
             return visualIbu.transform;   // Malam 3: Ibu menjerit (diguncang AlurMalam3)
         }
 
-        // Timeline Malam1_Cutscene23 (11,5 detik), urutan sama dengan Game Story Malam 1:
-        // 0 kejang + batuk (3 detik), 3 paku + darah, 5 listrik padam, 6,5 potong ke plafon + langkah di atap.
-        static void Cutscene23(Rig rig, AlurMalam1 malam1, Transform bidikIbu)
+        // Timeline Malam1_Cutscene23 (2,5 detik): kamera di ambang pintu kamar Ibu menatap ranjang, mendekat sedikit.
+        // Kejang + batuk di awal, darah + paku jatuh pada 0,8 detik. Padam dan langkah di atap dipicu kode (AlurMalam1).
+        static void Cutscene23(Rig rig, AlurMalam1 malam1)
         {
-            var dekat = Titik("BidikIbuDekat", new Vector3(-4.8f, 1.6f, 5.5f), new Vector3(-6.2f, 0.7f, 6f));
-            var atap = Titik("BidikAtap", new Vector3(-5f, 1f, 5.5f), new Vector3(-5.5f, 3f, 6.5f));
-            var c = PembuatTimeline.Buat("Malam1_Cutscene23", 11.5f);
-            // Kamera mendekat pelan ke ranjang, lalu potong ke plafon dan diam di sana.
-            PembuatTimeline.Gerak(c.Tl, c.Director, rig.KameraCutscene.gameObject,
-                (0f, bidikIbu), (6.49f, dekat), (6.5f, atap), (11.5f, atap));
-            PembuatTimeline.Sinyal(c.Tl, 0.05f, AlurMalam1.SinyalKejang);
-            PembuatTimeline.Sinyal(c.Tl, 3f, AlurMalam1.SinyalPaku);
-            PembuatTimeline.Sinyal(c.Tl, 5f, AlurMalam1.SinyalPadam);
-            PembuatTimeline.Sinyal(c.Tl, 6.5f, AlurMalam1.SinyalLangkah);
+            var ambang = Titik("BidikAmbangIbu", new Vector3(-3.1f, 1.6f, 6f), new Vector3(-6.2f, 0.6f, 6f));
+            var dekat = Titik("BidikAmbangIbuDekat", new Vector3(-3.6f, 1.55f, 6f), new Vector3(-6.2f, 0.6f, 6f));
+            var c = PembuatTimeline.Buat("Malam1_Cutscene23", 2.5f);
+            PembuatTimeline.Gerak(c.Tl, c.Director, rig.KameraCutscene.gameObject, (0f, ambang), (2.5f, dekat));
+            PembuatTimeline.Sinyal(c.Tl, 0.05f, AlurMalam1.SinyalKejang);   // 0,05: marker di 0 tepat bisa terlewat
+            PembuatTimeline.Sinyal(c.Tl, 0.8f, AlurMalam1.SinyalPaku);
             PembuatTimeline.Simpan(c.Tl);
             Set(malam1, "timeline23", c.Pemutar);
+            Set(malam1, "bidikAmbang", ambang);
         }
 
         // Objek yang baru dinyalakan AlurMalam1 pada cutscene 23.00. Semuanya dibuat nonaktif.
@@ -519,9 +536,13 @@ namespace TheSending.EditorTools
 
         static GameObject Tokoh(Rig rig, GameObject sutradara, AlurPrologRumah prolog, AlurMalam1 malam1)
         {
-            var laras = BendaDialog(rig, "Laras", new Vector3(0.8f, 0f, 6.6f), new Vector3(0.5f, 1.7f, 0.5f), 180f, false,
-                PembuatDataFase1.Muat(PembuatDataFase1.LarasKronologi), "Bicara dengan Laras");
-            Set(malam1, "larasRuangTengah", laras.gameObject);
+            // Laras hanya berprompt ("Ajak Laras makan") setelah mi dimasak (AlurMalam1.SelarasAktivitas).
+            var laras = Logika("Laras", new Vector3(0.8f, 0f, 6.6f), new Vector3(0.5f, 1.7f, 0.5f));
+            PembuatPengganti.Pasang("Laras", laras.transform, Vector3.zero, 180f);
+            var larasAlur = laras.AddComponent<InteraktifAlur>();
+            SetTeks(larasAlur, "prompt", "Ajak Laras makan");
+            Set(malam1, "larasMakan", larasAlur);
+            Set(malam1, "larasRuangTengah", laras);
 
             // Bidan Wulan berdiri di ambang pintu kamar Ibu dan menutup jalan sampai ia pamit (AlurPrologRumah).
             var bidan = BendaDialog(rig, "BidanWulan", new Vector3(-3f, 0f, 6f), new Vector3(0.5f, 1.8f, 1f), 90f, false,
@@ -535,7 +556,47 @@ namespace TheSending.EditorTools
             SetAngka(hanyaProlog, "dari", 0);
             SetAngka(hanyaProlog, "sampai", 0);
             SetSatuObjek(hanyaProlog, "sasaran", bidan.gameObject);
-            return laras.gameObject;
+            return laras;
+        }
+
+        // Benda aktivitas Malam 1 (tas, mandi, masak, makan, tidur): objek logika berprompt hanya saat gilirannya
+        // (AlurMalam1). Logika dibuat sedikit lebih besar dari dekor/perabot di bawahnya supaya sinar E mengenainya dulu.
+        static void AktivitasMalam1(Rig rig, AlurMalam1 malam1)
+        {
+            var logika = new System.Collections.Generic.List<Object>();
+            InteraktifAlur Benda(string nama, Vector3 posisi, Vector3 ukuran, string prompt, string visual = null)
+            {
+                var g = Logika(nama, posisi, ukuran);
+                logika.Add(g);
+                if (visual != null) PembuatPengganti.Pasang(visual, g.transform, Vector3.zero);
+                var a = g.AddComponent<InteraktifAlur>();
+                SetTeks(a, "prompt", prompt);
+                return a;
+            }
+            Set(malam1, "tas", Benda("TasRaka", new Vector3(-5f, 0f, 2.6f), new Vector3(0.45f, 0.45f, 0.25f), "Taruh tas", "TasRansel"));
+            Set(malam1, "bak", Benda("BakMandiLogika", new Vector3(6.435f, 0f, 0.579f), new Vector3(1.15f, 0.95f, 1.15f), "Mandi"));
+            Set(malam1, "kompor", Benda("KomporLogika", new Vector3(-4.209f, 0.85f, 8.5f), new Vector3(0.8f, 0.3f, 0.6f), "Masak mi"));
+            Set(malam1, "ranjang", Benda("RanjangRakaLogika", new Vector3(-6.2f, 0f, 1.12f), new Vector3(1.3f, 0.9f, 2f), "Istirahat"));
+            // Kotak saklar PCB pengganti di dinding dekat pintu depan (sisi dalam, z 0,1); logika sedikit lebih besar dari kotak.
+            var kotakSaklar = Balok("KotakSaklar", new Vector3(1.4f, 1.25f, 0.06f), new Vector3(0.22f, 0.3f, 0.06f), "Logam");
+            Object.DestroyImmediate(kotakSaklar.GetComponent<Collider>());
+            Set(malam1, "saklar", Benda("SaklarListrikLogika", new Vector3(1.4f, 1.05f, 0.1f), new Vector3(0.32f, 0.4f, 0.12f), "Nyalakan saklar"));
+
+            // Makan di sofa: Raka berdiri di depan sofa, Laras di dudukan, kamera dari timur; mangkuk di atas bale-bale.
+            Set(malam1, "titikSofa", Titik("TitikSofaRaka", new Vector3(0.15f, 0.05f, 3.55f), new Vector3(2.8f, 0.05f, 3.55f)));
+            Set(malam1, "titikLarasSofa", Titik("TitikSofaLaras", new Vector3(-0.15f, 0f, 4.5f), new Vector3(2.8f, 0f, 4.5f)));
+            Set(malam1, "bidikSofa", Titik("BidikSofa", new Vector3(1.9f, 1.35f, 3.0f), new Vector3(0.2f, 0.6f, 4.1f)));
+            var mi1 = PembuatPengganti.Pasang("MangkukMi", null, new Vector3(0.76f, 0.381f, 3.75f));
+            var mi2 = PembuatPengganti.Pasang("MangkukMi", null, new Vector3(0.76f, 0.381f, 4.35f));
+            foreach (var m in new[] { mi1, mi2 }) m.SetActive(false);
+            SetDaftar(malam1, "mangkuk", new Object[] { mi1, mi2 });
+            Set(malam1, "dialogMakan", PembuatDataFase1.Muat(PembuatDataFase1.MakanBersama));
+
+            // Benda aktivitas hanya ada di Malam 1: collider-nya tidak boleh menghalangi sinar E/Q malam lain (kotak sepatu, kotak kayu).
+            var hanyaMalam1 = malam1.gameObject.AddComponent<AktifDiMalam>();
+            SetAngka(hanyaMalam1, "dari", 1);
+            SetAngka(hanyaMalam1, "sampai", 1);
+            SetDaftar(hanyaMalam1, "sasaran", logika.ToArray());
         }
 
         static void SuaraDanJadwal(Rig rig, GameObject sutradara, AlurMalam1 malam1)

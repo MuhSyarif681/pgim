@@ -125,7 +125,7 @@ namespace TheSending.Runtime
 
         // Layar memudar ke hitam, teks memudar masuk, tunggu Spasi, teks memudar keluar, lalu layar memudar ke transparan.
         // Cutscene yang butuh layar tetap hitam sesudahnya memanggil KeHitam() lagi.
-        public IEnumerator Tampilkan(string teksJudul, string teksIsi, float detik)
+        public IEnumerator Tampilkan(string teksJudul, string teksIsi, float detik, bool tetapHitam = false)
         {
             if (Tampil)
             {
@@ -152,7 +152,7 @@ namespace TheSending.Runtime
             // Tanpa keyboard tidak ada yang bisa menekan Spasi, jadi kartu jangan menggantung.
             while (kartuAktif == kartu && Keyboard.current != null && !Keyboard.current.spaceKey.wasPressedThisFrame) yield return null;
             if (kartuAktif == kartu) yield return Pudar(1f, 0f, kartu, null, konten);
-            if (kartuAktif == kartu) yield return Pudar(1f, 0f, kartu, kartuMalam ? musik : null);
+            if (kartuAktif == kartu && !tetapHitam) yield return Pudar(1f, 0f, kartu, kartuMalam ? musik : null);   // tetapHitam: layar tetap hitam untuk adegan sesudahnya
             if (kartuMalam && musik != null && kartuAktif == kartu) musik.Stop();
             if (kartuAktif == kartu) LepasJeda();
         }

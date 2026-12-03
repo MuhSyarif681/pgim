@@ -70,3 +70,4 @@ Catat setiap aset pihak ketiga di sini saat dimasukkan ke proyek. Aset berlisens
 | Jendela kayu | `Assets/_Project/Art/ThirdParty/wooden-window/` | cek lisensi (isi tim) | cek lisensi (isi tim) | cek lisensi (isi tim) | **(isi)** |
 | Remote TV, foto keluarga, toilet-wall, floor-tile-toilet | `Assets/_Project/Art/ThirdParty/props-lepas/` | cek lisensi (isi tim) | cek lisensi (isi tim) | cek lisensi (isi tim) | **(isi)** |
 | Kalender dinding vintage (atlas tekstur `calendar.jpg`, satu lembar dipakai sebagai kalender dapur) | `Assets/_Project/Art/ThirdParty/kalender-dinding-vintage/` | **(isi nama pembuat)** | **(isi URL)** | **(isi lisensi; folder tanpa file lisensi)** | **(isi)** |
+| Suara pintu buka/tutup (DoorOpening.mp3, DoorClosing.mp3) | `Assets/_Project/Audio/SFX/` | disediakan tim (2 Des 2026) | disediakan tim | isi tim | **(isi)** |
